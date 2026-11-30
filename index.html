@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1511">
+<meta name="theme-color" content="#0f1511">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Battle Music</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Germania+One&family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a game-night table tool, confident and quick to read across a table
    IDEA: the felt playmat, each seat a card frame lit by its commander's colours
    PICTURE: the board itself, life totals huge, the active seat glowing
    COLOUR and TYPE: deep felt green, bone ink, chartreuse for "your turn"; Cinzel titles, Barlow Condensed numbers
    LAYOUT: seats face their players around a centre hub; setup is one calm column of cards */
-:root{color-scheme:dark;--bg:#0b1511;--felt:#10201a;--panel:#16221d;--panel2:#1c2b25;--line:#2a3a33;--ink:#eee8da;--dim:#9fa89f;--acc:#c9f26a;--accInk:#16200a;--bad:#ff7a5c;--ok:#7fd99a;
---W:#efe3bd;--U:#3f8fe6;--B:#9a86b3;--R:#e5533a;--G:#3fb06c;--C:#b9b2a5;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#0f1511;--felt:#10201a;--panel:#16221d;--panel2:#1c2b25;--line:#2a3a33;--ink:#eee8da;--dim:#9fa89f;--acc:#c9f26a;--accInk:#16200a;--bad:#ff7a5c;--ok:#7fd99a;
+--W:#fffbd5;--U:#aae0fa;--B:#cbc2bf;--R:#f9aa8f;--G:#9bd3ae;--C:#ccc2c0;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{overflow-x:clip}
@@ -54,16 +54,23 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin
 .stepper{display:inline-flex;align-items:center;gap:4px}
 .stepper button{width:40px;height:40px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:22px;line-height:1}
 .stepper b{min-width:96px;text-align:center;font-weight:600}
-.prow{display:grid;grid-template-columns:34px minmax(0,.8fr) minmax(0,1.2fr) 56px minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .prow:first-child{border-top:0}
-.seat{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-family:"Barlow Condensed";font-size:18px;background:var(--seat,var(--panel2));color:#111;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.seat{padding:0;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-family:"Barlow Condensed";font-size:18px;background:var(--seat,var(--panel2));color:#111;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
 .chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px dashed #44564d;color:var(--dim);font-size:14px;text-align:left;line-height:1.2;overflow:hidden}
 .chip.set{border-style:solid;border-color:#3c5a3f;color:var(--ink);background:#1a2c22}
 .chip .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 .chip small{display:block;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pips{display:inline-flex;gap:3px;flex:none}
 .pip{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
-@media(max-width:600px){.prow{grid-template-columns:34px 56px minmax(0,1fr);row-gap:8px}.prow .pname,.prow .pcmdr{grid-column:2/4}.prow .artb{grid-column:2}.prow .chip{grid-column:3}}
+@media(max-width:600px){.prow{grid-template-columns:34px minmax(0,1fr);row-gap:8px}.prow .pchip,.prow .cmdrs,.prow .themes{grid-column:2}}
+.cmdrs,.themes{display:grid;gap:6px;align-content:start}
+.linkb{color:var(--acc);font-weight:600;font-size:14px;text-align:left;min-height:32px;padding:0 4px;justify-self:start}
+.rmp{width:44px;flex:none;padding:0}
+.thumb{width:44px;height:32px;border-radius:6px;background:var(--panel2) center/cover;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pchip.set{background:#1d2a33;border-color:#3e5566}
+.artprev{width:100%;aspect-ratio:16/7;border-radius:12px;border:1px dashed #44564d;background:var(--bg) center/cover;color:var(--dim);font-weight:600;display:grid;place-items:center}
+.artprev.set{border-style:solid;color:transparent}
 .artb{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel2) center/cover;font-size:13px;font-weight:600;color:var(--dim)}
 .artb:disabled{opacity:.4}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin-top:12px}
@@ -88,17 +95,35 @@ details summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:12px;
 #board{height:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);gap:6px;padding:calc(6px + var(--safeT)) 6px calc(6px + var(--safeB))}
 #board.single{grid-template-rows:auto minmax(0,1fr)}
 .tile{position:relative;border-radius:18px;overflow:hidden;background:var(--panel);box-shadow:inset 0 0 0 2px rgba(255,255,255,.04);transition:box-shadow .25s}
-.tile .inner{position:absolute;inset:0;container-type:size}
-.tile.flip .inner{transform:rotate(180deg)}
+.tile{container-type:size}
+.tile .inner{position:absolute;left:50%;top:50%;width:100cqw;height:100cqh;container-type:size;transform:translate(-50%,-50%) rotate(var(--rot,0deg));transition:transform .3s ease}
+.tile.side .inner{width:100cqh;height:100cqw}
+@media (prefers-reduced-motion:reduce){.tile .inner{transition:none}}
+.rotb{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;width:min(96px,38cqmin);height:min(96px,38cqmin);border-radius:50%;background:var(--acc);color:var(--accInk);place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.rotb svg{width:46%;height:46%;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arrange .rotb{display:grid}
+.arrange .zone,.arrange .endturn,.arrange .foot,.arrange .life{opacity:.25;pointer-events:none}
+.arrange .tile{box-shadow:inset 0 0 0 2px var(--acc)}
 .art{position:absolute;inset:0;background:var(--grad);background-size:cover;background-position:center 30%}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,11,.5),rgba(8,14,11,.18) 45%,rgba(8,14,11,.72))}
 .tile.active{box-shadow:inset 0 0 0 3px var(--acc),0 0 28px rgba(201,242,106,.35)}
 .tile.out .art{filter:grayscale(1) brightness(.5)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:8;transition:box-shadow .25s}
+.tile.active::after{box-shadow:inset 0 0 0 3px var(--acc)}
+.tile.winner::after{box-shadow:inset 0 0 0 5px #f5c542,inset 0 0 0 7px rgba(138,90,0,.6)}
+.tile.winner,.tile.winner.active{animation:none;box-shadow:0 0 36px rgba(245,197,66,.55)}
+.crown{display:none;position:absolute;left:50%;top:calc(50% - min(40cqh,29cqw));transform:translate(-50%,-50%);width:min(28cqh,21cqw);z-index:2;pointer-events:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.crown svg{display:block;width:100%;height:auto}
+.tile.winner .crown{display:block}
+@media (prefers-reduced-motion:no-preference){.tile.winner .crown{animation:crownIn .6s cubic-bezier(.2,1.6,.4,1) both}.tile.winner{animation:winGlow 2.6s ease-in-out infinite}
+@keyframes crownIn{from{transform:translate(-50%,-20%) scale(.3);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes winGlow{50%{box-shadow:0 0 60px rgba(245,197,66,.85)}}}
 .who{position:absolute;left:12px;right:12px;top:10px;z-index:2;line-height:1.15;pointer-events:none}
 .who b{display:block;font-size:clamp(14px,6cqh,20px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who span{display:block;font-family:Cinzel,serif;font-size:clamp(12px,4.6cqh,15px);color:#d8d2c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .life{position:absolute;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none}
-.lv{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:min(46cqh,34cqw);line-height:1;text-shadow:0 4px 24px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.lv{position:relative;z-index:1;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:min(46cqh,34cqw);line-height:1;text-shadow:0 4px 24px rgba(0,0,0,.6);font-variant-numeric:tabular-nums;color:color-mix(in srgb,#ff3a2f calc(var(--danger,0) * 100%),var(--ink));transition:color .35s}
+.life::before{content:"";position:absolute;left:50%;top:50%;width:min(120cqh,95cqw);height:min(120cqh,95cqw);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,45,30,.9),rgba(190,20,20,.5) 45%,rgba(120,0,0,0) 100%);opacity:var(--glow,0);transition:opacity .35s;pointer-events:none}
 .dl{position:absolute;top:calc(50% - min(30cqh,22cqw));left:50%;transform:translateX(min(22cqh,17cqw));font-family:"Barlow Condensed";font-weight:700;font-size:min(13cqh,9cqw);opacity:0;transition:opacity .3s}
 .dl.show{opacity:1}.dl.neg{color:var(--bad)}.dl.pos{color:var(--ok)}
 .zone{position:absolute;top:0;bottom:0;width:50%;z-index:1;display:flex;align-items:center;font-size:min(14cqh,10cqw);color:rgba(255,255,255,.22);font-family:"Barlow Condensed";font-weight:700;padding:0 6%}
@@ -127,6 +152,14 @@ details summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:12px;
 .tmr.paused b{color:var(--bad)}
 .tag.tm{font-variant-numeric:tabular-nums;pointer-events:none}
 .tag .sh{display:none}
+.prof{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.prof:first-child{border-top:0}
+.prof .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prof .hd b{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seatb{width:40px;height:40px;border-radius:50%;background:var(--seat);color:#111;font-weight:700;font-family:"Barlow Condensed";font-size:18px}
+.seatb[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 @container (max-width:300px){.foot{flex-wrap:nowrap;gap:4px}.tag{font-size:12px;padding:3px 7px;min-height:32px}.tag .lg{display:none}.tag .sh{display:inline}.np{display:none}}
 #npl{flex-basis:100%;text-align:center;font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:18px}
 #npl.bad{color:var(--bad)}
@@ -150,38 +183,673 @@ details summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:12px;
 .pipbtn[aria-pressed=true]{opacity:1;border-color:#fff}
 .mact{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 #toast{position:fixed;left:50%;bottom:calc(90px + var(--safeB));transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 16px;border-radius:10px;font-weight:600;z-index:30;max-width:90vw;text-align:center}
+
+/* ================= Material 3 skin =================
+   Dark scheme generated with Google's material-color-utilities (tonal spot, seed #4A7FD0).
+   Brand typeface (display, headline): Cinzel. Plain typeface (title, body, label): Roboto.
+   Shape scale: 4 / 8 / 12 / 16 / 28 / full. Custom colours: gold (winner), green (poison). */
+:root{
+  --md-sys-color-primary:#94d5a8;--md-sys-color-on-primary:#00391e;--md-sys-color-primary-container:#0e5130;--md-sys-color-on-primary-container:#aff1c3;
+  --md-sys-color-secondary:#b6ccb9;--md-sys-color-on-secondary:#213527;--md-sys-color-secondary-container:#374b3d;--md-sys-color-on-secondary-container:#d1e8d5;
+  --md-sys-color-tertiary:#a3cddb;--md-sys-color-tertiary-container:#214c58;--md-sys-color-on-tertiary-container:#beeaf7;
+  --md-sys-color-error:#ffb4ab;--md-sys-color-on-error:#690005;--md-sys-color-error-container:#93000a;--md-sys-color-on-error-container:#ffdad6;
+  --md-sys-color-surface:#0f1511;--md-sys-color-on-surface:#dfe4dd;--md-sys-color-on-surface-variant:#c0c9c0;
+  --md-sys-color-surface-container-lowest:#0a0f0c;--md-sys-color-surface-container-low:#181d19;--md-sys-color-surface-container:#1c211d;--md-sys-color-surface-container-high:#262b27;--md-sys-color-surface-container-highest:#313631;
+  --md-sys-color-outline:#8a938b;--md-sys-color-outline-variant:#414942;--md-sys-color-inverse-surface:#dfe4dd;--md-sys-color-inverse-on-surface:#2c322d;--md-sys-color-inverse-primary:#2c6a46;
+  --md-custom-gold:#e8c266;--md-custom-poison:#c1e239;--md-danger:#ff5449;
+  --md-sys-shape-xs:4px;--md-sys-shape-sm:8px;--md-sys-shape-md:12px;--md-sys-shape-lg:16px;--md-sys-shape-xl:28px;--md-sys-shape-full:999px;
+  --md-elev-1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);--md-elev-3:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);
+  --brand:Cinzel,"Trajan Pro",Georgia,serif;--plain:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* map the app's older variable names onto M3 roles */
+  --bg:var(--md-sys-color-surface);--felt:var(--md-sys-color-surface-container-lowest);--panel:var(--md-sys-color-surface-container);--panel2:var(--md-sys-color-surface-container-high);
+  --line:var(--md-sys-color-outline-variant);--ink:var(--md-sys-color-on-surface);--dim:var(--md-sys-color-on-surface-variant);
+  --acc:var(--md-sys-color-primary);--accInk:var(--md-sys-color-on-primary);--bad:var(--md-sys-color-error);--ok:var(--md-custom-poison);
+  --gold:var(--md-custom-gold);--goldHi:var(--md-custom-gold);--display:var(--brand);--serif:var(--plain);--sans:var(--plain)}
+body{background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font:400 16px/24px var(--plain);letter-spacing:.03px}
+h1,h2,h3{font-family:var(--brand);font-weight:600;letter-spacing:0}
+:focus-visible{outline:2px solid var(--md-sys-color-primary);outline-offset:2px}
+
+/* ---------- setup ---------- */
+#setup{background:var(--md-sys-color-surface)}
+.top h1{color:var(--md-sys-color-on-surface);font-size:clamp(32px,5.5vw,45px);line-height:1.15}
+.top h1::after{content:none}
+.top p{color:var(--md-sys-color-on-surface-variant);font-size:16px;line-height:24px}
+.card{position:relative;background:var(--md-sys-color-surface-container);border:0;border-radius:var(--md-sys-shape-md);box-shadow:none;padding:20px}
+.card::before{content:none}
+.card h2{color:var(--md-sys-color-on-surface);font-size:22px;line-height:28px}
+.lbl{font:500 14px/20px var(--plain);letter-spacing:.1px;color:var(--md-sys-color-on-surface-variant);margin:16px 0 8px}
+.note{color:var(--md-sys-color-on-surface-variant);font-size:14px;line-height:20px;letter-spacing:.25px}
+.inp{min-height:48px;padding:10px 16px;background:transparent;border:1px solid var(--md-sys-color-outline);border-radius:var(--md-sys-shape-xs);color:var(--md-sys-color-on-surface);font:400 16px/24px var(--plain)}
+.inp:hover{border-color:var(--md-sys-color-on-surface)}
+.inp:focus{outline:none;border-color:var(--md-sys-color-primary);box-shadow:inset 0 0 0 1px var(--md-sys-color-primary)}
+.inp::placeholder{color:var(--md-sys-color-on-surface-variant)}
+select.inp option{background:var(--md-sys-color-surface-container-high)}
+/* buttons: outlined by default, filled for primary actions, text for low emphasis */
+.btn{min-height:40px;padding:0 24px;border-radius:var(--md-sys-shape-full);background:transparent;border:1px solid var(--md-sys-color-outline);color:var(--md-sys-color-primary);font:500 14px/20px var(--plain);letter-spacing:.1px;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .15s}
+.btn:hover{background:color-mix(in srgb,var(--md-sys-color-primary) 8%,transparent);border-color:var(--md-sys-color-outline)}
+.btn:active{background:color-mix(in srgb,var(--md-sys-color-primary) 12%,transparent)}
+.btn.pri{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);border:0}
+.btn.pri:hover{background:color-mix(in srgb,var(--md-sys-color-on-primary) 8%,var(--md-sys-color-primary));box-shadow:var(--md-elev-1)}
+.btn.warn{color:var(--md-sys-color-error)}
+.btn.sm{min-height:32px;padding:0 16px}
+.btn:disabled{opacity:.38;cursor:default;background:transparent}
+.linkb{min-height:40px;padding:0 12px;border-radius:var(--md-sys-shape-full);color:var(--md-sys-color-primary);font:500 14px/20px var(--plain);letter-spacing:.1px}
+.linkb:hover{background:color-mix(in srgb,var(--md-sys-color-primary) 8%,transparent)}
+/* segmented buttons */
+.seg{display:inline-flex;flex-wrap:nowrap;max-width:100%;padding:0;background:transparent;border:1px solid var(--md-sys-color-outline);border-radius:var(--md-sys-shape-full);overflow:hidden}
+.seg button{flex:1 1 auto;min-height:40px;padding:0 14px;border-radius:0;color:var(--md-sys-color-on-surface);font:500 14px/20px var(--plain);letter-spacing:.1px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg button+button{border-left:1px solid var(--md-sys-color-outline)}
+.seg button:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}
+.seg button[aria-pressed=true]{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);box-shadow:none}
+.seg button[aria-pressed=true]::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.stepper button{width:40px;height:40px;border-radius:var(--md-sys-shape-full);background:transparent;border:1px solid var(--md-sys-color-outline);color:var(--md-sys-color-on-surface-variant);font-size:20px}
+.stepper button:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}
+.stepper b{font:500 16px/24px var(--plain);letter-spacing:.15px}
+/* seat avatars */
+.seat,.seatb{width:40px;height:40px;background:var(--seat);color:#10131a;font:500 16px/24px var(--plain);text-shadow:none;box-shadow:none}
+.seatb[aria-pressed=true]{box-shadow:0 0 0 2px var(--md-sys-color-surface-container-high),0 0 0 4px var(--md-sys-color-primary)}
+.prow{grid-template-columns:40px minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:600px){.prow{grid-template-columns:40px minmax(0,1fr)}}
+.prow,.prof,.cnt{border-top:1px solid var(--md-sys-color-outline-variant)}
+/* selectable rows (player and theme pickers): outlined cards with a state layer */
+.chip{min-height:56px;padding:8px 12px;border:1px solid var(--md-sys-color-outline-variant);border-radius:var(--md-sys-shape-sm);background:transparent;color:var(--md-sys-color-on-surface);font:500 14px/20px var(--plain)}
+.chip:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}
+.chip.set,.pchip.set{background:var(--md-sys-color-surface-container-high);border-color:transparent;color:var(--md-sys-color-on-surface)}
+.chip small{color:var(--md-sys-color-on-surface-variant);font:400 12px/16px var(--plain);letter-spacing:.4px}
+.chip:disabled{opacity:.38;cursor:default}
+.thumb{border-radius:var(--md-sys-shape-xs);background-color:var(--md-sys-color-surface-container-highest);box-shadow:none}
+.artprev{background-color:transparent;border:1px solid var(--md-sys-color-outline-variant);border-radius:var(--md-sys-shape-md);color:var(--md-sys-color-on-surface-variant);font:500 14px/20px var(--plain)}
+.artprev.set{border-color:transparent}
+.status{background:transparent;border:1px solid var(--md-sys-color-outline-variant);border-radius:var(--md-sys-shape-md);font-size:14px;line-height:20px}
+code{background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface);border-radius:var(--md-sys-shape-xs)}
+ol.steps{color:var(--md-sys-color-on-surface-variant);font-size:14px;line-height:20px}
+ol.steps b{color:var(--md-sys-color-on-surface)}
+ol.steps a,details summary{color:var(--md-sys-color-primary)}
+details summary{font:500 14px/20px var(--plain)}
+/* switches */
+.toggle{font-size:16px}
+.toggle input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:52px;height:32px;margin:0;border-radius:var(--md-sys-shape-full);border:2px solid var(--md-sys-color-outline);background:var(--md-sys-color-surface-container-highest);cursor:pointer;transition:background-color .2s,border-color .2s}
+.toggle input::before{content:"";position:absolute;top:50%;left:6px;width:16px;height:16px;border-radius:50%;background:var(--md-sys-color-outline);transform:translateY(-50%);transition:all .2s cubic-bezier(.2,0,0,1)}
+.toggle input:checked{background:var(--md-sys-color-primary);border-color:var(--md-sys-color-primary)}
+.toggle input:checked::before{left:22px;width:24px;height:24px;background:var(--md-sys-color-on-primary)}
+/* extended FABs */
+.startbar{background:none;justify-content:flex-end;padding:16px max(4vw,16px) calc(16px + var(--safeB))}
+.startbar .btn{min-height:56px;padding:0 20px;border-radius:var(--md-sys-shape-lg);font:600 16px/24px var(--brand);letter-spacing:.02em;box-shadow:var(--md-elev-3);border:0}
+.startbar .btn.pri{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.startbar .btn:not(.pri){background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-primary)}
+/* dialogs and snackbar */
+#ov{background:rgba(0,0,0,.32)}
+#mod{position:relative;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);border:0;border-radius:var(--md-sys-shape-xl);padding:24px;box-shadow:var(--md-elev-3)}
+#mod::before{content:none}
+#mod h3{color:var(--md-sys-color-on-surface);font-size:24px;line-height:32px;margin-bottom:8px}
+.cnt .stepper b{font:500 22px/28px var(--brand)}
+.ri{background:transparent;border:0;border-radius:var(--md-sys-shape-md);min-height:56px;padding:8px 12px}
+.ri:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}
+.ri img,.ri .ph{width:40px;height:40px;border-radius:var(--md-sys-shape-xs);background:var(--md-sys-color-surface-container-highest)}
+.ri .t{font:400 16px/24px var(--plain)}
+.ri small{color:var(--md-sys-color-on-surface-variant);font-size:14px;line-height:20px}
+.cur{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);border:0;border-radius:var(--md-sys-shape-md)}
+.cur small{color:var(--md-sys-color-on-secondary-container)!important;opacity:.8}
+.cur.none{background:transparent;border:1px solid var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface-variant)}
+.kind{background:transparent;color:var(--md-sys-color-on-surface-variant);border:1px solid var(--md-sys-color-outline);border-radius:var(--md-sys-shape-sm);font:500 11px/16px var(--plain);letter-spacing:.5px;padding:2px 8px}
+.ac{border-radius:var(--md-sys-shape-md)}
+.ac[aria-pressed=true]{border-color:var(--md-sys-color-primary)}
+.ac span{font:500 11px/16px var(--plain)}
+#toast{background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);border:0;border-radius:var(--md-sys-shape-xs);padding:14px 16px;font:400 14px/20px var(--plain);letter-spacing:.25px;text-align:left;box-shadow:var(--md-elev-3);bottom:calc(24px + var(--safeB))}
+.dot{background:var(--md-sys-color-outline)}
+.dot.ok{background:var(--md-sys-color-primary)}
+.dot.bad{background:var(--md-sys-color-error)}
+
+/* ---------- game board ---------- */
+#game{background:var(--md-sys-color-surface-container-lowest)}
+#board{gap:8px;padding:calc(8px + var(--safeT)) 8px calc(8px + var(--safeB))}
+.tile{border-radius:var(--md-sys-shape-lg);background:var(--md-sys-color-surface-container);border:0;box-shadow:none}
+.art{filter:none}
+.art::after{background:linear-gradient(180deg,rgba(15,21,17,.72),rgba(15,21,17,.16) 40%,rgba(15,21,17,.3) 62%,rgba(15,21,17,.9))}
+.tile.out .art{filter:grayscale(1) brightness(.4)}
+.who b{font:600 clamp(16px,6.5cqh,22px)/1.25 var(--brand);letter-spacing:0}
+.who span{font:400 clamp(12px,4.2cqh,14px)/1.4 var(--plain);font-style:normal;color:var(--md-sys-color-on-surface-variant);letter-spacing:.25px}
+.lv{font-family:var(--brand);font-weight:500;font-size:min(46cqh,32cqw);text-shadow:0 2px 16px rgba(0,0,0,.6);color:color-mix(in srgb,var(--md-danger) calc(var(--danger,0) * 100%),var(--md-sys-color-on-surface))}
+.life::before{background:radial-gradient(closest-side,rgba(255,84,73,.85),rgba(147,0,10,.5) 45%,rgba(147,0,10,0) 100%)}
+.dl{font-family:var(--brand);font-weight:500}
+.dl.neg{color:var(--md-danger)}.dl.pos{color:var(--md-sys-color-primary)}
+.zone{font-family:var(--plain);font-weight:400;color:color-mix(in srgb,var(--md-sys-color-on-surface) 22%,transparent)}
+.zone:active{background:color-mix(in srgb,var(--md-sys-color-on-surface) 10%,transparent)}
+.tag{min-height:32px;padding:0 10px;border-radius:var(--md-sys-shape-sm);background:color-mix(in srgb,var(--md-sys-color-surface-container-high) 85%,transparent);border:1px solid var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface);font:500 14px/20px var(--plain);letter-spacing:.1px}
+.tag.hot{border-color:var(--md-sys-color-error);color:var(--md-sys-color-error)}
+@container (max-width:300px){.tag{font-size:12px;padding:0 7px;min-height:30px}}
+.np{font:400 12px/16px var(--plain);letter-spacing:.4px;font-style:normal;color:var(--md-sys-color-on-surface-variant)}
+.endturn{min-height:40px;padding:0 16px;border-radius:var(--md-sys-shape-full);background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);border:0;font:500 14px/20px var(--plain);letter-spacing:.1px;box-shadow:var(--md-elev-1)}
+.outlbl{font-family:var(--brand);letter-spacing:.06em;color:var(--md-sys-color-error);text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.tile.active{animation:none;box-shadow:none;background:var(--md-sys-color-surface-container-high)}
+.tile.active::after{box-shadow:inset 0 0 0 3px var(--md-sys-color-primary)}
+.tile.winner,.tile.winner.active{animation:none;box-shadow:0 0 28px color-mix(in srgb,var(--md-custom-gold) 35%,transparent)}
+.tile.winner::after{box-shadow:inset 0 0 0 3px var(--md-custom-gold)}
+.crown{filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.arrange .tile::after{box-shadow:inset 0 0 0 2px var(--md-sys-color-primary)}
+/* hub: tonal icon buttons, a tonal timer and an extended FAB for Pass turn */
+#hub{gap:8px;padding:4px 0}
+.hb{width:48px;height:48px;border-radius:var(--md-sys-shape-full);background:var(--md-sys-color-surface-container-highest);border:0;box-shadow:none}
+.hb:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,var(--md-sys-color-surface-container-highest))}
+.hb svg{width:24px;height:24px;stroke:var(--md-sys-color-on-surface-variant);stroke-width:2}
+.tmr{min-height:48px;min-width:72px;padding:4px 12px;border-radius:var(--md-sys-shape-md);background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);border:0;box-shadow:none}
+.tmr b{font:500 18px/22px var(--brand)}
+.tmr small{font:500 11px/16px var(--plain);letter-spacing:.5px;font-style:normal;color:var(--md-sys-color-on-secondary-container);opacity:.8}
+.tmr.paused b{color:var(--md-sys-color-error)}
+#passB{min-height:56px;padding:4px 20px;border-radius:var(--md-sys-shape-lg);background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);border:0;font-family:var(--brand);font-weight:600;letter-spacing:.02em;box-shadow:var(--md-elev-3)}
+#passB span{font-size:16px;line-height:24px}
+#passB small{font:500 11px/16px var(--plain);letter-spacing:.5px;font-style:normal;color:var(--md-sys-color-on-primary-container);opacity:.8}
+#npl{font:400 12px/16px var(--plain);letter-spacing:.4px;font-style:normal;color:var(--md-sys-color-on-surface-variant)}
+#npl.bad{color:var(--md-sys-color-error)}
+#npl button{color:var(--md-sys-color-primary);font-weight:500;text-decoration:none}
+.rotb{width:56px;height:56px;border-radius:var(--md-sys-shape-lg);background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);border:0;box-shadow:var(--md-elev-3)}
+.rotb svg{width:24px;height:24px;stroke-width:2}
+/* commander damage label + track in M3 roles */
+.cdring .trk{stroke:color-mix(in srgb,var(--md-sys-color-on-surface) 12%,transparent)}
+.cdlbl{font:500 12px/16px var(--plain);letter-spacing:.5px}
+
+/* poison: the Poison chip glows green, stronger with each counter */
+.tag.pz.tox{border-color:color-mix(in srgb,var(--md-custom-poison) calc(45% + var(--tox,0) * 55%),transparent);color:var(--md-custom-poison);box-shadow:0 0 calc(2px + var(--tox,0) * 8px) rgba(110,230,120,calc(.2 + var(--tox,0) * .35));transition:box-shadow .4s,border-color .4s}
+
+/* commander damage: a stamina-wheel ring toward 21 in the attacker's colour; each commander's damage on its own chip */
+.cdring{position:absolute;left:50%;top:50%;width:min(82cqh,60cqw);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-90deg);opacity:0;transition:opacity .4s;pointer-events:none;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--atk,#c9aa6e) 70%,transparent))}
+.cdring circle{fill:none;stroke-width:3.2}
+.cdring .trk{stroke:rgba(236,230,216,.12)}
+.cdring .bar{stroke:var(--atk,#c9aa6e);stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--cd,0));transition:stroke-dashoffset .5s ease}
+.cdlbl{position:absolute;left:50%;top:calc(50% + min(27cqh,20cqw));transform:translateX(-50%);z-index:1;white-space:nowrap;font-size:clamp(11px,4.2cqh,14px);font-weight:600;color:color-mix(in srgb,var(--atk,#c9aa6e) 50%,#fff);opacity:0;transition:opacity .4s;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+.cdon .cdring,.cdon .cdlbl{opacity:1}
+.tile.out .cdlbl{opacity:0}
+@media (prefers-reduced-motion:no-preference){.cdcrit .cdring{animation:cdpulse 1s ease-in-out infinite}@keyframes cdpulse{50%{opacity:.4}}}
+
+@media(max-width:480px){#hub{gap:6px}.hb{width:44px;height:44px}.tmr{min-width:64px;padding:4px 10px}#passB{padding:4px 14px}}
+
+.cds{display:contents}
+.foot{flex-wrap:wrap}
+@container (max-width:300px){.foot{flex-wrap:wrap}}
+.tag.cd{gap:6px}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--atk);flex:none;display:inline-block}
+.tag.cd.hot{border-color:var(--md-sys-color-error);color:var(--md-sys-color-error)}
+
+/* mana symbols */
+.ms{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.ms svg{width:72%;height:72%;fill:#161616;display:block}
+.ms-lg{width:32px;height:32px}
+.pips{gap:3px}
+.pipbtn{width:44px;height:44px;border-radius:50%;background:transparent;border:2px solid transparent;display:grid;place-items:center;opacity:.35;padding:0}
+.pipbtn[aria-pressed=true]{opacity:1;border-color:var(--md-sys-color-primary)}
+.who .wpips{display:inline-flex;gap:2px;margin-right:6px;vertical-align:-2px}
+.who .wpips .ms{display:inline-grid;width:14px;height:14px}
+
+/* ================= type: Germania One (hero) + Instrument Sans (everything else) =================
+   Blackletter is ceremonial and rare: the app title, player names on the board, and "Fallen".
+   Instrument Sans carries the interface, headings and the big numbers. */
+:root{--hero:"Germania One","UnifrakturMaguntia",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--plain:var(--sans);--brand:var(--sans);--display:var(--sans);--serif:var(--sans)}
+body{font-family:var(--sans)}
+h1,h2,h3{font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
+.top h1{font-family:var(--hero);font-weight:400;font-size:clamp(44px,8vw,72px);line-height:1;letter-spacing:.01em}
+.top p{max-width:52ch}
+.card h2{font-size:20px;line-height:28px;letter-spacing:-.01em}
+#mod h3{font-size:24px;line-height:32px;letter-spacing:-.015em}
+.who b{font-family:var(--hero);font-weight:400;font-size:clamp(20px,8cqh,28px);letter-spacing:.01em;line-height:1.1}
+.lv{font-family:var(--sans);font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.dl{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
+.outlbl{font-family:var(--hero);font-weight:400;letter-spacing:.04em;font-size:min(13cqh,10cqw)}
+.tmr b{font-family:var(--sans);font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#passB,.startbar .btn{font-family:var(--sans);font-weight:600;letter-spacing:0}
+.cnt .stepper b{font-family:var(--sans);font-weight:600;font-variant-numeric:tabular-nums}
+.stepper b,.lbl,.btn,.seg button,.tag,.chip,.inp,.note,#toast,.kind,.cdlbl,.np,#npl{font-family:var(--sans)}
+
+/* ================= poster type (inspired by A24's The Green Knight posters) =================
+   Condensed, stacked, all-caps sans for titles and big numbers; blackletter as the small ceremonial voice. */
+:root{--hero-field:var(--md-sys-color-primary-container);--hero-title:var(--md-sys-color-primary);--hero-ink:var(--md-sys-color-on-primary-container)}
+.cond{font-stretch:75%}
+.hero{position:relative;margin:calc(-20px - var(--safeT)) calc(-1 * max(4vw,14px)) 28px;padding:calc(56px + var(--safeT)) 24px 48px;max-width:none;text-align:center;background:var(--hero-field);color:var(--hero-ink);overflow:hidden}
+.hero h1{font-family:var(--sans);font-stretch:75%;font-weight:700;text-transform:uppercase;font-size:clamp(84px,21vw,168px);line-height:.8;letter-spacing:-.015em;color:var(--hero-title);margin:18px 0 22px}
+.hero h1::after{content:none}
+.hero .tagline{font-family:var(--hero);font-size:clamp(17px,2.4vw,21px);line-height:1.25;color:var(--hero-ink);margin:0}
+.hero .sub{font-family:var(--sans);font-size:15px;line-height:22px;color:color-mix(in srgb,var(--hero-ink) 82%,transparent);max-width:44ch;margin:0 auto}
+.vt{position:absolute;top:50%;font-family:var(--hero);font-size:16px;letter-spacing:.08em;color:var(--hero-ink);opacity:.85;white-space:nowrap;display:none}
+.vl{left:22px;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;left:34px}
+.vr{right:34px;transform:translate(50%,-50%) rotate(90deg)}
+@media(min-width:720px){.vt{display:block}}
+/* headings: condensed caps */
+.card h2,#mod h3{font-family:var(--sans);font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.005em}
+.card h2{font-size:26px;line-height:28px}
+#mod h3{font-size:30px;line-height:32px}
+/* big numbers and the hero buttons */
+.lv{font-family:var(--sans);font-stretch:75%;font-weight:700;letter-spacing:-.02em;font-size:min(56cqh,40cqw)}
+.dl{font-stretch:75%;font-weight:700}
+.tmr b{font-stretch:75%;font-weight:700;font-size:21px}
+.cnt .stepper b{font-stretch:75%;font-weight:700;font-size:26px}
+#passB span,.startbar .btn{font-family:var(--sans);font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+#passB span{font-size:19px}
+.startbar .btn{font-size:20px}
+/* blackletter, sparingly: player names and Fallen */
+.who b{font-family:var(--hero);font-weight:400;font-size:clamp(20px,8cqh,28px);letter-spacing:.01em}
+.outlbl{font-family:var(--hero);font-weight:400;letter-spacing:.04em}
+.cdlbl{font-stretch:87.5%}
+
+.hero p{max-width:none}
+.hero .sub{max-width:44ch;margin:0 auto}
+.outlbl{padding-top:min(74cqh,54cqw);font-size:min(14cqh,10cqw)}
+
+/* ================= v2 · poster skin =================
+   Flat poster colourways, ornamental art frames, hairline ornaments, micro caps labels.
+   Fields: per-commander colourway (W gold, U blue, B plum-black, R vermilion, G green, C stone). Ink is near-black, cream on dark fields. */
+body{background:#0b0a09}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#setup,#game{background:#0b0a09}
+
+/* ---- paper panels: re-scope the M3 roles to the panel's own field (--f) and ink (--k) ---- */
+.pp{--k:#17130f;--f:#EFE6CF;
+  --md-sys-color-surface:var(--f);
+  --md-sys-color-surface-container-lowest:color-mix(in srgb,var(--k) 4%,var(--f));
+  --md-sys-color-surface-container-low:color-mix(in srgb,var(--k) 6%,var(--f));
+  --md-sys-color-surface-container:color-mix(in srgb,var(--k) 8%,var(--f));
+  --md-sys-color-surface-container-high:color-mix(in srgb,var(--k) 11%,var(--f));
+  --md-sys-color-surface-container-highest:color-mix(in srgb,var(--k) 15%,var(--f));
+  --md-sys-color-on-surface:var(--k);--md-sys-color-on-surface-variant:color-mix(in srgb,var(--k) 74%,var(--f));
+  --md-sys-color-outline:color-mix(in srgb,var(--k) 62%,var(--f));--md-sys-color-outline-variant:color-mix(in srgb,var(--k) 24%,var(--f));
+  --md-sys-color-primary:var(--k);--md-sys-color-on-primary:var(--f);
+  --md-sys-color-primary-container:color-mix(in srgb,var(--k) 12%,var(--f));--md-sys-color-on-primary-container:var(--k);
+  --md-sys-color-secondary-container:color-mix(in srgb,var(--k) 12%,var(--f));--md-sys-color-on-secondary-container:var(--k);
+  --md-sys-color-error:#a3201b;
+  --bg:var(--md-sys-color-surface-container-low);--panel:var(--md-sys-color-surface-container);--panel2:var(--md-sys-color-surface-container-high);
+  --line:var(--md-sys-color-outline-variant);--ink:var(--k);--dim:var(--md-sys-color-on-surface-variant);--acc:var(--k);--accInk:var(--f);--bad:#a3201b;
+  color:var(--k)}
+.card.pp{background:var(--f);border-radius:28px}
+#podCard{--f:#EFE6CF}
+#spCard{--f:#3C9A5B;--k:#0c1a11}
+#rulesCard{--f:#8FB9D6;--k:#14171a}
+.pp .chip{border:1px dashed var(--md-sys-color-outline);color:var(--k)}
+.pp .chip.set{border-style:solid}
+.pp .cur{background:var(--panel);border:1px solid var(--line);color:var(--k)}
+.pp .cur.none{background:transparent;border:1px dashed var(--md-sys-color-outline)}
+.pp .kind{background:var(--k);color:var(--f)}
+.pp .artprev{border-color:var(--md-sys-color-outline);background-color:var(--panel);color:var(--dim)}
+.pp .seg button[aria-pressed=true]{background:var(--k);color:var(--f);box-shadow:none}
+.pp .inp{border-color:var(--md-sys-color-outline);color:var(--k)}
+.pp .inp:focus{outline:2px solid var(--k);outline-offset:-1px}
+.pp .btn{border-color:var(--k);color:var(--k)}
+.pp .btn.pri{background:var(--k);color:var(--f)}
+.pp .lbl,.mic{font:600 11px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.pp .note{color:var(--dim)}
+.pp .toggle input{accent-color:var(--k)}
+
+/* dialog: an arched panel with a micro label */
+#ov{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(8,7,6,.55)}
+#mod.pp{background:var(--f);border-radius:140px 140px 28px 28px;padding:56px 28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.6);outline:1px solid color-mix(in srgb,var(--k) 30%,var(--f));outline-offset:-10px}
+#mod.pp::before{content:"✦  Battle Music  ✦";display:block;text-align:center;font:600 10px/14px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:-24px 0 8px}
+#mod.pp h3{text-align:center}
+
+/* ---- hero: green field, hairline arches, sparkles, corner micro labels ---- */
+.hero{--hero-field:#1f6a41;--hero-title:#EFE6CF;--hero-ink:#d9ecd9;border-radius:0 0 40px 40px}
+.hero h1{position:relative;z-index:1}
+.hero .tagline,.hero .sub{position:relative;z-index:1}
+.hero .vt{display:none!important}
+.hero .mic{position:absolute;color:var(--hero-ink);opacity:.85;z-index:1}
+.m-tl{left:24px;top:calc(18px + var(--safeT))}.m-tr{right:24px;top:calc(18px + var(--safeT))}
+.m-bl{left:24px;bottom:16px}.m-br{right:24px;bottom:16px}
+.arch{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--hero-ink) 55%,transparent);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.a1{width:min(620px,82%);top:calc(40px + var(--safeT))}
+.a2{width:min(644px,86%);top:calc(28px + var(--safeT));border-color:color-mix(in srgb,var(--hero-ink) 28%,transparent)}
+.spk{position:absolute;width:22px;height:22px;background:var(--hero-ink);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);z-index:1}
+.s-t{left:50%;top:calc(17px + var(--safeT));transform:translateX(-50%)}
+.s-l{left:calc(50% - min(322px,43%) - 11px);top:62%}.s-r{left:calc(50% + min(322px,43%) - 11px);top:62%}
+.startbar .btn.pri{background:#EFE6CF;color:#17130f;border-radius:999px}
+.startbar .btn{border-radius:999px}
+
+/* ================= player cards: poster field + ornamental frame ================= */
+#board{gap:10px}
+.tile{background:var(--f);border-radius:22px;color:var(--k);transition:background-color .4s}
+.tile .art{display:none}
+.inner{color:var(--k)}
+/* the frame sits between the name row and the chip row */
+.frame{position:absolute;left:0;right:0;top:max(50px,15cqh);bottom:max(44px,13cqh);z-index:0;pointer-events:none}
+.frame svg{width:100%;height:100%;display:block;overflow:visible}
+.frame .wbg{fill:color-mix(in srgb,var(--k) 16%,var(--f))}
+.frame .wglyph{fill:var(--k);opacity:.12}
+.frame .wl{fill:none;stroke:var(--k);stroke-width:1.6}
+.frame .o1{fill:none;stroke:var(--k);stroke-width:1.5;stroke-linecap:round}
+.frame .o2{fill:none;stroke:var(--a);stroke-width:5;stroke-linejoin:round}
+.frame .o2t{fill:none;stroke:var(--a);stroke-width:3.2;stroke-linecap:round}
+.frame .ol{fill:none;stroke:#fff6e6;stroke-opacity:.55;stroke-width:1}
+.frame .sp{fill:var(--k)}
+.tile:not(.hasart) .frame .ol{stroke:var(--k);stroke-opacity:.25}
+.tile.out .frame .wimg{filter:grayscale(1) brightness(.55)}
+/* starburst behind the winner's frame */
+.burst{position:absolute;left:50%;top:50%;width:min(130cqh,94cqw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;display:none;pointer-events:none}
+.burst path{fill:none;stroke:var(--k);stroke-width:.5;opacity:.5}
+.tile.winner .burst{display:block}
+@media (prefers-reduced-motion:no-preference){.tile.winner .burst{animation:spin 60s linear infinite}@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}}
+.tile.winner{--a:#c9a24a}
+.tile.winner .frame .o2,.tile.winner .frame .o2t{stroke:#e8c266}
+.tile.winner::after{box-shadow:inset 0 0 0 3px #e8c266,inset 0 0 0 7px var(--f),inset 0 0 0 8px #e8c266}
+
+/* name row: blackletter name, micro caps commander line, seat index */
+.who{left:16px;right:84px;top:12px}
+.who b{color:var(--k);font-size:clamp(20px,8cqh,30px)}
+.who span{color:color-mix(in srgb,var(--k) 78%,var(--f));font:600 11px/16px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.who .wpips .ms{box-shadow:0 0 0 1px color-mix(in srgb,var(--k) 45%,transparent)}
+.idx{position:absolute;right:16px;top:10px;z-index:2;text-align:right;font:700 clamp(22px,8cqh,30px)/1 var(--sans);font-stretch:75%;color:var(--k);pointer-events:none}
+.idx small{display:block;font:600 9px/12px var(--sans);font-stretch:100%;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.tile.active .idx{display:none}
+.tile.active .who{right:120px}
+.endturn{background:var(--k);color:var(--f);border-radius:999px;font:700 14px/20px var(--sans);font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;box-shadow:none;top:12px;right:14px}
+
+/* life: big condensed numeral. Over art it is cream with a shadow; without art it is ink. */
+.lv{font-size:min(44cqh,30cqw);color:var(--k);text-shadow:none}
+.tile.hasart .lv{color:color-mix(in srgb,#ff5449 calc(var(--danger,0) * 100%),#fff6e6);text-shadow:0 2px 3px rgba(0,0,0,.45),0 6px 30px rgba(0,0,0,.55)}
+.tile:not(.hasart) .lv{color:color-mix(in srgb,#8e1410 calc(var(--danger,0) * 70%),var(--k))}
+.life::before{width:min(76cqh,54cqw);height:min(76cqh,54cqw)}
+.tile:not(.hasart) .life::before{mix-blend-mode:multiply}
+.outlbl{color:var(--k)}
+.tile.hasart .outlbl{color:#fff6e6;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.cdring{width:min(72cqh,52cqw)}
+.cdring .trk{stroke:rgba(0,0,0,.3)}
+.tile.hasart .cdlbl{color:#fff6e6}
+.tile:not(.hasart) .cdlbl{color:var(--k);text-shadow:none}
+
+/* plus / minus: outlined circles on the field, tied to the frame by a hairline */
+.zone{color:var(--k);padding:0 max(10px,3cqw);font-size:0}
+.zone i{display:grid;place-items:center;width:min(13cqh,9cqw);min-width:34px;aspect-ratio:1;border-radius:50%;border:1px solid var(--k);background:var(--f);font:400 min(9cqh,6.5cqw)/1 var(--sans);font-style:normal;color:var(--k);opacity:.85}
+.zone:active{background:color-mix(in srgb,var(--k) 6%,transparent)}
+
+/* chip row: outline pills in ink, micro caps */
+.tag{background:transparent;border:1px solid color-mix(in srgb,var(--k) 70%,var(--f));color:var(--k);border-radius:999px;font:600 12px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;min-height:30px;padding:0 11px}
+.tag.pz.tox{background:#17130f;color:var(--md-custom-poison);border-color:#17130f}
+.tag.cd.hot{background:#8e1410;color:#fff6e6;border-color:#8e1410}
+.np{color:var(--k);font:600 10px/14px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.sdot{box-shadow:0 0 0 1px color-mix(in srgb,var(--k) 50%,transparent)}
+
+/* turn spotlight: the active player's poster is at full strength, the rest recede */
+.tile:not(.active):not(.winner) .inner{filter:saturate(.72) brightness(.8)}
+.tile.out .inner{filter:none!important}
+.tile.active::after{box-shadow:inset 0 0 0 3px #fff6e6,inset 0 0 0 7px var(--f),inset 0 0 0 8px var(--k)}
+.tile.active{box-shadow:none;animation:none}
+.arrange .tile .inner{filter:none}
+
+/* hub on black: cream outlines */
+.hb,.tmr{background:transparent;border:1px solid rgba(239,230,207,.45);color:#EFE6CF}
+#passB{background:#EFE6CF;color:#17130f;border-radius:999px}
+#passB small{color:#17130f}
+.tile,.tile.active,.tile.winner,.tile.winner.active{background:var(--f)}
+.outlbl{padding-top:min(58cqh,42cqw)}
+.frame{top:max(60px,17cqh)}
+.tile.dark:not(.hasart) .life::before{mix-blend-mode:normal}
+.tile.dark:not(.hasart) .lv{color:color-mix(in srgb,#ff6a5c calc(var(--danger,0) * 100%),var(--k))}
+.tile.winner .who b,.tile.winner .who span{color:var(--k)}
+#npl{color:rgba(239,230,207,.7);letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+
+/* ================= v3 · full-bleed ticket cards =================
+   Art fills the card; corners are scooped like a ticket; chips sit in black tabs cut into the bottom edge.
+   Ink is chosen from the art: --nk for the name, --mk for the life total. */
+#board{gap:12px}
+.tile,.tile.active,.tile.winner,.tile.winner.active{background:#151311;border-radius:14px;
+  -webkit-mask:radial-gradient(30px at 0 0,#0000 98%,#000) top left,radial-gradient(30px at 100% 0,#0000 98%,#000) top right,radial-gradient(30px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(30px at 100% 100%,#0000 98%,#000) bottom right;
+  -webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat;
+  mask:radial-gradient(30px at 0 0,#0000 98%,#000) top left,radial-gradient(30px at 100% 0,#0000 98%,#000) top right,radial-gradient(30px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(30px at 100% 100%,#0000 98%,#000) bottom right;
+  mask-size:51% 51%;mask-repeat:no-repeat}
+.tile{--nk:#fff6e6;--mk:#fff6e6;--nsh:0 1px 2px rgba(0,0,0,.5),0 2px 14px rgba(0,0,0,.55);--msh:0 2px 4px rgba(0,0,0,.35),0 6px 34px rgba(0,0,0,.55)}
+.tile[data-tn=l]{--nk:#121212;--nsh:0 0 12px rgba(255,255,255,.65),0 0 2px rgba(255,255,255,.6)}
+.tile[data-tm=l]{--mk:#111;--msh:0 0 28px rgba(255,255,255,.6),0 0 60px rgba(255,255,255,.35)}
+.tile.out,.tile.out[data-tn=l],.tile.out[data-tm=l]{--nk:#d8d0c4;--mk:#fff6e6;--nsh:0 2px 10px rgba(0,0,0,.6);--msh:0 4px 30px rgba(0,0,0,.6)}
+.frame,.burst,.idx{display:none!important}
+.tile .art{display:block;position:absolute;inset:0;background:var(--f) center 30%/cover no-repeat;filter:none}
+.tile .art::after{content:none}
+.tile .art svg{position:absolute;left:50%;top:50%;width:min(80cqh,56cqw);transform:translate(-50%,-50%);fill:var(--k);opacity:.1}
+.tile.out .art{filter:grayscale(1) brightness(.42)}
+
+/* name: plain Instrument Sans, commander line in caps */
+.who{left:40px;right:120px;top:10px}
+.who b{font-family:var(--sans);font-weight:400;font-size:clamp(22px,10cqh,38px);letter-spacing:-.01em;line-height:1.15;color:var(--nk);text-shadow:var(--nsh)}
+.who span{color:var(--nk);opacity:.92;text-shadow:var(--nsh);font:700 12px/18px var(--sans);letter-spacing:.06em}
+.who .wpips{margin-right:8px}.who .wpips .ms{width:17px;height:17px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.tile.active .who{right:150px}
+.tile.winner .who b,.tile.winner .who span{color:var(--nk)}
+
+/* life: heavy grotesk, normal width, centred; ink from the art */
+.lv{font-family:var(--sans);font-stretch:100%;font-weight:700;letter-spacing:-.045em;font-size:min(50cqh,34cqw)}
+.tile .lv,.tile.hasart .lv,.tile:not(.hasart) .lv,.tile.dark:not(.hasart) .lv{color:color-mix(in srgb,#e3271b calc(var(--danger,0) * 100%),var(--mk));text-shadow:var(--msh)}
+.tile[data-tm=l] .lv{color:color-mix(in srgb,#b3140c calc(var(--danger,0) * 100%),var(--mk))}
+.life::before,.tile:not(.hasart) .life::before,.tile.dark:not(.hasart) .life::before{mix-blend-mode:normal;width:min(80cqh,58cqw);height:min(80cqh,58cqw)}
+.outlbl,.tile.hasart .outlbl{color:#fff6e6;font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:min(7cqh,5cqw);text-shadow:0 2px 10px rgba(0,0,0,.7);padding-top:min(62cqh,44cqw)}
+.cdlbl,.tile.hasart .cdlbl,.tile:not(.hasart) .cdlbl{color:#fff6e6;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+
+/* minus / plus: outlined circles hugging the number */
+.zone{color:var(--mk);font-size:0;padding:0}
+.zone.minus{justify-content:flex-end;padding-right:min(33cqh,23cqw)}
+.zone.plus{justify-content:flex-start;padding-left:min(33cqh,23cqw)}
+.zone i{width:min(17cqh,12cqw);min-width:36px;aspect-ratio:1;border:1.5px solid var(--mk);background:transparent;color:var(--mk);opacity:.9;font:400 min(11cqh,8cqw)/1 var(--sans);font-style:normal;box-shadow:var(--msh);text-shadow:var(--msh)}
+.tile[data-tm=l] .zone i{box-shadow:none;text-shadow:none;background:rgba(255,255,255,.18)}
+.tile:not([data-tm=l]) .zone i{background:rgba(0,0,0,.14)}
+.zone:active{background:rgba(255,255,255,.06)}
+
+/* black tabs cut into the bottom edge */
+.foot{left:0;right:auto;bottom:0;padding:10px 16px 10px 14px;background:#0b0a09;border-top-right-radius:26px;gap:8px;flex-wrap:nowrap;max-width:calc(100% - 120px)}
+.foot::before,.foot::after,.np::before{content:"";position:absolute;width:24px;height:24px;pointer-events:none;background:radial-gradient(circle at 100% 0,#0000 23.5px,#0b0a09 24px)}
+.foot::before{left:0;top:-24px}
+.foot::after{right:-24px;bottom:0}
+.np{position:absolute;right:0;bottom:0;z-index:2;background:#0b0a09;border-top-left-radius:22px;padding:12px 18px 12px 18px;color:#EFE6CF;font:600 11px/16px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:1;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.np::before{left:-24px;bottom:0;transform:scaleX(-1)}
+.np:empty{display:none}
+@container (max-width:340px){.np{display:none}.foot{max-width:100%}}
+.tag,.tag.cd{background:transparent;border:1.5px solid #2f7d4f;color:#6fc18e;border-radius:999px;font:700 13px/18px var(--sans);letter-spacing:.06em;text-transform:uppercase;min-height:34px;padding:0 12px;flex:none}
+.inner:has(.cds .tag.cd:nth-child(2)) .np{display:none}
+.inner:has(.cds .tag.cd:nth-child(2)) .foot{max-width:calc(100% - 30px)}
+.inner:has(.cds .tag.cd:nth-child(3)) .tag .lg{display:none}
+.tag.pz.tox{background:var(--md-custom-poison);color:#111;border-color:var(--md-custom-poison);box-shadow:0 0 calc(4px + var(--tox,0) * 12px) rgba(193,226,57,calc(.25 + var(--tox,0) * .4))}
+.tag.cd.hot{background:#c62a1f;border-color:#c62a1f;color:#fff6e6}
+.sdot{box-shadow:none}
+
+/* turn + end states */
+.endturn{background:#EFE6CF;color:#111;top:12px;right:40px;font-stretch:100%;font-size:13px;letter-spacing:.1em;padding:0 18px}
+.tile:not(.active):not(.winner) .inner{filter:brightness(.72) saturate(.85)}
+.tile.active::after{box-shadow:inset 0 0 0 3px #EFE6CF}
+.tile.winner::after{box-shadow:inset 0 0 0 4px #e8c266}
+.crown{filter:drop-shadow(0 3px 10px rgba(0,0,0,.7))}
+.cdring .trk{stroke:rgba(0,0,0,.32)}
+/* keep tab contents clear of the 30px corner scoops */
+.foot{padding:10px 16px 12px 34px}
+.np{padding:12px 36px 14px 18px;max-width:min(46%,260px);box-sizing:border-box}
+.who{left:42px}
+.endturn{right:42px}
+/* medium cards (small tablets, phones in landscape): drop the theme tab and labels, let chips wrap inside the tab */
+@container (max-width:460px){
+  .np{display:none}
+  .foot,.inner:has(.cds .tag.cd:nth-child(2)) .foot{max-width:calc(100% - 28px);flex-wrap:wrap;row-gap:6px;padding:8px 12px 10px 28px}
+  .tag .lg{display:none}.tag .sh{display:inline}
+  .tag,.tag.cd{font-size:12px;min-height:30px;padding:0 10px}
+}
+/* narrow cards (phones, 4+ players): full-width chip bar, name below the corner scoop, +/- at the edges.
+   End turn is hidden here; Pass turn in the hub does the same job. */
+@container (max-width:300px){
+  .foot,.inner:has(.cds .tag.cd:nth-child(2)) .foot{left:0;right:0;max-width:none;border-radius:16px 16px 0 0;justify-content:center;padding:7px 8px 9px;gap:5px}
+  .foot::before,.foot::after{display:none}
+  .tag,.tag.cd{font-size:11px;min-height:26px;padding:0 8px;letter-spacing:.03em}
+  .who,.tile.active .who{left:16px;right:16px;top:30px}
+  .who b{font-size:clamp(18px,10cqw,24px)}
+  .who span{font-size:10px;line-height:14px;letter-spacing:.04em}
+  .endturn{display:none!important}
+  .lv{font-size:min(40cqh,44cqw)}
+  .zone.minus{justify-content:flex-start;padding:0 0 0 8px}
+  .zone.plus{justify-content:flex-end;padding:0 8px 0 0}
+  .zone i{width:32px;min-width:32px}
+}
+/* short cards (phones in landscape): one row of chips that scrolls sideways instead of spilling,
+   commander line and End turn hidden, life total sized to the gap between name and chips */
+@container (max-height:200px){
+  .foot,.inner:has(.cds .tag.cd:nth-child(2)) .foot{left:0;right:0;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;border-radius:14px 14px 0 0;padding:5px 28px 6px;gap:5px}
+  .foot::-webkit-scrollbar{display:none}
+  .foot::before,.foot::after{display:none}
+  .tag,.tag.cd{font-size:11px;min-height:24px;padding:0 8px;letter-spacing:.03em}
+  .who,.tile.active .who{left:34px;right:34px;top:6px}
+  .who b{font-size:18px;line-height:22px}
+  .who span{display:none}
+  .endturn{display:none!important}
+  .life{inset:22px 0 36px 0}
+  .lv{font-size:min(52cqh,30cqw);line-height:1}
+  .cdlbl,.outlbl{display:none}
+  .zone.minus{justify-content:flex-start;padding:0 0 0 10px}
+  .zone.plus{justify-content:flex-end;padding:0 10px 0 0}
+  .zone i{width:30px;min-width:30px}
+}
+
+    /* ---- frame ornaments in the gutters ---- */
+    #board{position:relative;gap:20px;padding:12px}
+    #orn{position:absolute;left:0;top:0;pointer-events:none;z-index:4;overflow:visible}
+    #orn .ofr{fill:none;stroke:rgba(239,230,207,.28);stroke-width:1}
+    #orn .ofr.act{stroke:rgba(239,230,207,.85)}
+    #orn .ok{fill:#0b0a09}
+    #orn .os{fill:#EFE6CF;opacity:.85}
+    #orn .ot{font:600 7.5px/1 var(--sans);letter-spacing:.24em;fill:rgba(239,230,207,.72)}
+    @media (max-width:520px){#board{gap:14px;padding:8px}#orn .ot{display:none}}
+    
+/* ---- turn time: top-right of the card ---- */
+.tm{position:absolute;top:16px;right:42px;z-index:3;display:flex;align-items:center;gap:6px;color:var(--nk);text-shadow:var(--nsh);font:600 15px/20px var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.02em;pointer-events:none}
+.tm .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.tile[data-tn=l] .tm .ic{filter:drop-shadow(0 0 4px rgba(255,255,255,.7))}
+@container (min-width:461px){.who{right:130px}}
+@container (min-width:301px) and (max-width:460px) and (min-height:201px){.who{right:96px}}
+/* ---- poison / cmdr icons until damage is applied ---- */
+.tag .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+.tag.pz:not(.ico) .ic{width:15px;height:15px;margin-right:2px}
+.tag.ico{width:40px;min-width:40px;padding:0;justify-content:center}
+.tag.ico[aria-expanded=true],.tag.cd[aria-expanded=true]{background:#6fc18e;color:#0b0a09;border-color:#6fc18e}
+.tag.pz.tox[aria-expanded=true]{box-shadow:0 0 0 2px #0b0a09,0 0 0 4px var(--md-custom-poison)}
+/* ---- inline damage tray, grows up out of the chip tab ---- */
+.foot.open{border-top-right-radius:0}
+.tray{position:absolute;left:0;z-index:4;width:min(360px,calc(100% - 28px));max-height:calc(100% - 70px);overflow:auto;overscroll-behavior:contain;background:#0b0a09;border-radius:0 22px 0 0;padding:10px 12px 8px 30px;color:#EFE6CF;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.tray[hidden]{display:none}
+.thead{display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 10px/14px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(239,230,207,.7);padding:0 0 6px}
+.tmore{background:none;border:0;color:#6fc18e;font:700 11px/16px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:6px 0 6px 10px;cursor:pointer}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid rgba(239,230,207,.1)}
+.tname{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 14px/18px var(--sans);min-width:0}
+.tname small{flex-basis:100%;font:500 11px/14px var(--sans);color:rgba(239,230,207,.55);margin-left:0}
+.tname .sdot{width:9px;height:9px;border-radius:50%;background:var(--atk);flex:none}
+.tname .ic{width:16px;height:16px;fill:none;stroke:var(--md-custom-poison);stroke-width:2;stroke-linecap:round}
+.tray .stepper{display:flex;align-items:center;gap:6px;flex:none}
+.tray .stepper button{width:40px;height:40px;border-radius:50%;border:1.5px solid #2f7d4f;background:transparent;color:#6fc18e;font:400 22px/1 var(--sans);display:grid;place-items:center;cursor:pointer}
+.tray .stepper button:active{background:#2f7d4f;color:#0b0a09}
+.tray .stepper b{min-width:30px;text-align:center;font:700 20px/1 var(--sans);font-variant-numeric:tabular-nums}
+@container (max-width:460px){.tm{font-size:13px}}
+@container (max-width:300px){.tm{top:8px;right:30px;font-size:12px}.tm .ic{width:14px;height:14px}.tray{width:100%;border-radius:16px 16px 0 0;padding:8px 10px}.tray .stepper button{width:36px;height:36px}.tag.ico{width:34px;min-width:34px}}
+@container (max-height:200px){.tm{top:6px;right:34px;font-size:12px}.who,.tile.active .who{right:100px}.tray{max-height:calc(100% - 40px);padding-top:6px}.thead{display:none}}
+
+/* ---- name + commander moved out of the card, onto the frame line above it ---- */
+.who{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap}
+#ornl{position:absolute;inset:0;pointer-events:none;z-index:5}
+.olab{position:absolute;transform-origin:0 50%;display:flex;align-items:center;gap:0;white-space:nowrap;background:#0b0a09;padding:2px 8px;line-height:1.25;
+  font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(239,230,207,.9)}
+.olab .on{flex:none}
+.olab .oc{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:rgba(239,230,207,.72)}
+.olab .oc i{font-style:normal;padding:0 .55em;color:rgba(239,230,207,.5)}
+.olab.act{color:#EFE6CF}.olab.act .oc{color:rgba(239,230,207,.9)}
+.olab.out{opacity:.5}
+
+/* ================= brand: pink #ED176D + neon green #2CFF40 =================
+   Chrome tokens regenerated with material-color-utilities (tonal spot, seed #ED176D, dark).
+   Pink = primary: setup hero, Pass turn, End turn, Start game, the active card, chips, trays, links.
+   Neon green = sparing accent only: hero sparkles and the Spotify connected dot.
+   Poison stays acid chartreuse; danger stays red. Seat colours avoid pink and green. */
+:root{
+  --pink:#ED176D;--pink-text:#FF5C9E;--pink-line:#A8124F;--on-pink:#FFFFFF;
+  --go:#2CFF40;--on-go:#06210A;
+  --md-sys-color-primary:#ED176D;--md-sys-color-on-primary:#FFFFFF;--md-sys-color-primary-container:#713342;--md-sys-color-on-primary-container:#ffd9df;
+  --md-sys-color-secondary:#e4bdc3;--md-sys-color-on-secondary:#43292f;--md-sys-color-secondary-container:#5b3f45;--md-sys-color-on-secondary-container:#ffd9df;
+  --md-sys-color-tertiary:#ecbe91;--md-sys-color-tertiary-container:#60401d;--md-sys-color-on-tertiary-container:#ffdcbd;
+  --md-sys-color-surface:#191113;--md-sys-color-on-surface:#efdee0;--md-sys-color-on-surface-variant:#d6c2c4;
+  --md-sys-color-surface-container-lowest:#140c0e;--md-sys-color-surface-container-low:#22191b;--md-sys-color-surface-container:#261d1f;--md-sys-color-surface-container-high:#312829;--md-sys-color-surface-container-highest:#3c3234;
+  --md-sys-color-outline:#9f8c8f;--md-sys-color-outline-variant:#524345;--md-sys-color-inverse-primary:#8d495a}
+/* setup hero: pink field, white type, green sparkles (the logo's pairing) */
+.hero{--hero-field:var(--pink);--hero-title:#FFFFFF;--hero-ink:#FFFFFF}
+.hero .arch{border-color:rgba(255,255,255,.5)}.hero .a2{border-color:rgba(255,255,255,.25)}
+.hero .spk{background:var(--go)}
+#spCard{--f:#312829;--k:#efdee0}
+#spCard .btn.pri,#spCard .seg button[aria-pressed=true]{background:var(--pink);color:var(--on-pink);border-color:var(--pink)}
+.startbar .btn.pri{background:var(--pink);color:var(--on-pink)}
+/* turn = pink (primary) */
+#passB{background:var(--pink);color:var(--on-pink)}
+#passB small{color:var(--on-pink);opacity:.85}
+.endturn{background:var(--pink);color:var(--on-pink)}
+.tile.active::after{box-shadow:inset 0 0 0 3px #FFFFFF}
+#orn .ofr.act{stroke:#FFFFFF}
+.olab.act .on{color:var(--pink-text)}
+/* green: accent only, used sparingly (hero sparkles, Spotify connected dot) */
+.status .dot.ok{background:var(--go);box-shadow:0 0 8px rgba(44,255,64,.5)}
+/* chips, trays = pink */
+.tag,.tag.cd{border-color:var(--pink-line);color:var(--pink-text)}
+.tag.ico[aria-expanded=true],.tag.cd[aria-expanded=true]{background:var(--pink);color:var(--on-pink);border-color:var(--pink)}
+.tmore{color:var(--pink-text)}
+.tray .stepper button{border-color:var(--pink-line);color:var(--pink-text)}
+.tray .stepper button:active{background:var(--pink);color:var(--on-pink)}
+
+/* ---- End turn + turn timer: one pill on the active card ---- */
+.endturn{display:none;align-items:center;gap:7px;padding:0 16px 0 14px;min-height:40px;font-variant-numeric:tabular-nums}
+.tile.active .endturn{display:flex}
+.endturn .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;flex:none;display:block}
+.endturn .ett{margin-left:1px}
+.endturn .ett{font:700 15px/1 var(--sans);letter-spacing:.02em}
+.endturn .etl{padding-left:10px;border-left:1px solid rgba(255,255,255,.45);font:700 13px/18px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.tile .endturn,.tile.active .endturn{background:#0B0A09;color:var(--pink-text);border:1.5px solid var(--pink);box-shadow:none}
+.endturn .etl{border-left-color:rgba(237,23,109,.55)}
+.endturn:active{background:var(--pink);color:var(--on-pink)}
+/* the plain corner clock hides on the active card wherever the combined button shows */
+@container (min-width:301px) and (min-height:201px){.tile.active .tm{display:none}}
+
+/* ---- top-right tab: holds the clock, or End turn + timer on the active card ---- */
+.ttab{position:absolute;top:0;right:0;z-index:4;display:flex;align-items:center;gap:8px;background:#0b0a09;border-bottom-left-radius:22px;padding:9px 34px 10px 14px}
+.ttab::before,.ttab::after{content:"";position:absolute;width:24px;height:24px;pointer-events:none;background:radial-gradient(circle at 0 100%,#0000 23.5px,#0b0a09 24px)}
+.ttab::before{left:-24px;top:0}
+.ttab::after{right:0;bottom:-24px}
+.ttab .tm{position:static;color:#EFE6CF;text-shadow:none;padding:6px 2px}
+.ttab .tm .ic,.tile[data-tn=l] .ttab .tm .ic{filter:none}
+.ttab .endturn{position:static}
+@container (max-width:460px){.ttab{padding:7px 30px 8px 12px;border-bottom-left-radius:18px}}
+@container (max-width:300px){.ttab{padding:5px 26px 6px 10px;border-bottom-left-radius:14px}.ttab::before,.ttab::after{width:18px;height:18px;background:radial-gradient(circle at 0 100%,#0000 17.5px,#0b0a09 18px)}.ttab::before{left:-18px}.ttab::after{bottom:-18px}.ttab .tm{padding:3px 0}}
+@container (max-height:200px){.ttab{padding:3px 30px 4px 10px;border-bottom-left-radius:12px}.ttab::before,.ttab::after{width:14px;height:14px;background:radial-gradient(circle at 0 100%,#0000 13.5px,#0b0a09 14px)}.ttab::before{left:-14px}.ttab::after{bottom:-14px}.ttab .tm{padding:2px 0}}
 </style>
 </head>
 <body>
 
 <section id="setup" class="screen">
-  <header class="top">
-    <h1>Battle Music</h1>
-    <p>A Commander life counter that plays each commander's theme on your speaker when their turn starts, with shared background music for everyone else.</p>
+  <header class="top hero">
+    <span class="mic m-tl">✦ Commander</span><span class="mic m-tr">Life · Music ✦</span>
+    <span class="mic m-bl">No. 001</span><span class="mic m-br">Est. at your table</span>
+    <span class="arch a1" aria-hidden="true"></span><span class="arch a2" aria-hidden="true"></span>
+    <i class="spk s-l" aria-hidden="true"></i><i class="spk s-r" aria-hidden="true"></i><i class="spk s-t" aria-hidden="true"></i>
+    <span class="vt vl" aria-hidden="true">an original commander life counter</span>
+    <span class="vt vr" aria-hidden="true">music by your pod</span>
+    <p class="tagline">When life was forty.<br>When the music was yours.</p>
+    <h1>Battle<br>Music</h1>
+    <p class="sub">A Commander life counter that plays each player's music on your speaker when their turn starts, with shared background music in between.</p>
   </header>
   <div class="cols">
-    <div class="card" id="podCard">
+    <div class="card pp" id="podCard">
       <div class="row between">
         <h2>Your pod</h2>
         <div class="stepper"><button id="cMinus" aria-label="Fewer players">−</button><b id="cLbl">4 players</b><button id="cPlus" aria-label="More players">+</button></div>
       </div>
-      <p class="note" id="sampleNote">Sample pod. Swap in your own players and commanders.</p>
+      <p class="note">Tap a seat to choose who's sitting there. Commanders are picked fresh each game.</p>
       <div id="rows" style="margin-top:8px"></div>
+      <div class="mact" style="margin-top:12px"><button class="btn pri" id="addPB">Add player</button><button class="btn" id="profB">Players &amp; backup</button></div>
       <span class="lbl">Starting life</span>
       <div class="seg" id="lifeSeg"></div>
     </div>
     <div class="stackcol">
-      <div class="card" id="spCard"></div>
-      <div class="card">
+      <div class="card pp" id="spCard"></div>
+      <div class="card pp" id="rulesCard">
         <h2>Music rules</h2>
         <span class="lbl">Shared background music</span>
         <button class="chip" id="bgChip"></button>
-        <span class="lbl">A commander's theme plays for</span>
+        <span class="lbl">A player's music plays for</span>
         <div class="seg" id="modeSeg"></div>
-        <p class="note">After that, or for players with no theme, the background takes over.</p>
+        <p class="note">Then the shared background takes over. It also plays for players with no music. If a commander has its own theme, that plays instead of the player's music. Playlists play one song per turn.</p>
         <label class="toggle"><span>Dip the volume while switching songs</span><input type="checkbox" id="dipT"></label>
         <span class="lbl">Seats</span>
         <div class="seg" id="layoutSeg"></div>
+        <p class="note">Face players turns the far side upside down, for a phone lying flat in the middle of the table.</p>
         <label class="toggle"><span>Pick a random first player</span><input type="checkbox" id="rndT"></label>
       </div>
     </div>
@@ -193,7 +861,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:12px;
   <div id="board"></div>
 </section>
 
-<div id="ov" hidden><div id="mod" role="dialog" aria-modal="true"></div></div>
+<div id="ov" hidden><div id="mod" class="pp" role="dialog" aria-modal="true"></div></div>
 <div id="toast" hidden></div>
 
 <script>
@@ -210,7 +878,7 @@ const store={
 };
 const slug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const WUBRG=['W','U','B','R','G'];
-const SEATC=['#e5533a','#3f8fe6','#3fb06c','#efe3bd','#9a86b3','#e7a83e'];
+const SEATC=['#ff8d4f', '#59b2f7', '#f2d14a', '#c08b5c', '#aca3e9', '#4fd1c5']; /* harmonized with the green M3 seed */
 const fmtT=ms=>{ms=Math.max(0,ms|0);const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const parseT=str=>{const m=String(str||'').trim().match(/^(\d+)(?::(\d{1,2}))?$/);if(!m)return 0;return m[2]!=null?(+m[1]*60+ +m[2])*1000:+m[1]*1000};
 let toastT;
@@ -219,26 +887,26 @@ const ICON={
   undo:'<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
   pause:'<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>',
   play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',
-  menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+  menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  rot:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>'
 };
 
 /* ================= state ================= */
-const DEF={clientId:'',device:'',startLife:40,count:4,layout:'face',randomFirst:true,turnMode:'whole',dip:true,bg:null};
+const DEF={clientId:'',device:'',startLife:40,count:4,layout:'face',randomFirst:true,turnMode:'song',dip:true,bg:null};
 const S=Object.assign({},DEF,store.get('settings',{}));
-let lib=store.get('lib',null);
-let pod=store.get('pod',null);
+if(S.turnMode==='whole')S.turnMode='song';
+let lib=store.get('lib',null)||{};
 let game=store.get('game',null);
 const positions=store.get('pos',{});
 let hist=[];
-if(!lib){
-  lib={};
-  [['Krenko, Mob Boss','R'],['Talrand, Sky Summoner','U'],['Meren of Clan Nel Toth','BG'],["Atraxa, Praetors' Voice",'WUBG'],['Edgar Markov','WBR'],['Omnath, Locus of Creation','WURG']]
-    .forEach(([n,c])=>lib[slug(n)]={name:n,colors:c.split(''),art:'',theme:null});
-}
-if(!pod){
-  pod={sample:true,rows:[['Player 1','krenko-mob-boss'],['Player 2','talrand-sky-summoner'],['Player 3','meren-of-clan-nel-toth'],['Player 4','atraxa-praetors-voice'],['Player 5','edgar-markov'],['Player 6','omnath-locus-of-creation']].map(([name,cmdr])=>({name,cmdr}))};
-}
-const saveS=()=>store.set('settings',S), saveLib=()=>store.set('lib',lib), savePod=()=>store.set('pod',pod);
+const emptyPod=()=>({rows:Array.from({length:6},()=>({pid:'',cmdr:''}))});
+let pod=store.get('pod2',null)||emptyPod();
+let profiles=store.get('profiles',{});
+Object.entries(profiles).forEach(([k,p])=>{p.id=k});
+const pname=pid=>profiles[pid]?profiles[pid].name:'';
+const gname=p=>p?(pname(p.pid)||p.name||'Player'):'';
+const saveProfiles=()=>store.set('profiles',profiles);
+const saveS=()=>store.set('settings',S), saveLib=()=>store.set('lib',lib), savePod=()=>store.set('pod2',pod);
 let gT;const saveGame=()=>{clearTimeout(gT);gT=setTimeout(()=>store.set('game',game),250)};
 
 /* ================= Spotify ================= */
@@ -315,12 +983,15 @@ async function linkMeta(p){
 function pickImg(a){if(!a||!a.length)return'';return(a[a.length-1]||a[0]).url||''}
 
 /* ================= music controller ================= */
-const M={key:null,src:null,busy:false,queued:false,paused:true,preview:null,stingT:null,stingDone:false,vol:null,dipUntil:0,rep:null,err:'',label:''};
+const M={key:null,src:null,busy:false,queued:false,paused:true,preview:null,stingT:null,stingDone:false,endT:null,endItem:null,vol:null,dipUntil:0,rep:null,err:'',label:''};
 function desired(){
   if(M.preview)return{key:'pv',src:M.preview};
   if(M.paused||!game)return null;
-  const p=game.players[game.active];const c=p&&p.cmdr&&lib[p.cmdr];
-  if(c&&c.theme&&!M.stingDone)return{key:'c:'+p.cmdr,src:c.theme,label:c.name};
+  const p=game.players[game.active];const ct=p&&seatCmdrs(p).find(x=>x.c.theme);const pr=p&&profiles[p.pid];
+  if(!M.stingDone){
+    if(ct)return{key:'c:'+ct.k,src:ct.c.theme,label:ct.c.name};
+    if(pr&&pr.theme)return{key:'p:'+p.pid,src:pr.theme,label:pr.name};
+  }
   if(S.bg&&S.bg.uri)return{key:'bg',src:S.bg,label:'Background'};
   return null;
 }
@@ -331,7 +1002,12 @@ async function snapshot(){
   if(M.key&&M.key!=='pv'&&M.src&&st.item){
     const ctx=st.context&&st.context.uri;
     const match=M.src.kind==='track'?st.item.uri===M.src.uri:ctx===M.src.uri;
-    if(match){positions[M.key]={track:st.item.uri,ms:st.progress_ms||0};store.set('pos',positions)}
+    if(match){
+      const nearEnd=st.item.duration_ms&&(st.progress_ms||0)>=st.item.duration_ms-3000;
+      if(nearEnd&&M.src.kind==='track')delete positions[M.key];
+      else positions[M.key]={track:st.item.uri,ms:nearEnd?0:(st.progress_ms||0)};
+      store.set('pos',positions);
+    }
   }
   return st;
 }
@@ -351,7 +1027,8 @@ async function switchTo(d){
   if(restore!=null&&M.key){M.dipUntil=Date.now()+2500;await SP.api('PUT','/me/player/volume?volume_percent='+Math.round(restore*.35)+dq('&')).catch(()=>{})}
   const pos=d.key==='pv'||d.src.mode==='restart'?null:positions[d.key];
   await startSrc(d.src,pos);
-  const rep=d.src.kind==='track'?'track':'context';
+  const once=isThemeKey(d.key)&&S.turnMode!=='loop';
+  const rep=once?'off':d.src.kind==='track'?'track':'context';
   if(M.rep!==rep){await SP.api('PUT','/me/player/repeat?state='+rep+dq('&')).then(()=>M.rep=rep).catch(()=>{})}
   if(restore!=null&&M.key){await sleep(500);await SP.api('PUT','/me/player/volume?volume_percent='+restore+dq('&')).catch(()=>{})}
 }
@@ -364,13 +1041,15 @@ async function sync(){
       M.queued=false;
       const d=desired();
       if(!d){
+        clearEnd();
         if(M.key){await snapshot();await SP.api('PUT','/me/player/pause'+dq('?')).catch(()=>{});M.key=null;M.src=null}
         M.label='';
       }else if(d.key!==M.key||M.err||M.force){
-        M.force=false;
+        M.force=false;clearEnd();
         await snapshot();
         await switchTo(d);
         M.key=d.key;M.src=d.src;M.label=(d.src.title||'')+(d.label&&d.key!=='pv'?' · '+d.label:'');
+        if(isThemeKey(d.key)&&S.turnMode!=='loop'){const k=d.key;M.endT=setTimeout(()=>armEnd(k,0),1500)}
       }
       M.err='';
     }while(M.queued);
@@ -380,9 +1059,34 @@ async function sync(){
       e.reason==='PREMIUM_REQUIRED'?'Spotify Premium is needed to control playback.':e.message||'Spotify error';
   }finally{M.busy=false;updateNP()}
 }
+/* hand over to the background when a theme song ends */
+const isThemeKey=k=>k.startsWith('c:')||k.startsWith('p:');
+function clearEnd(){clearTimeout(M.endT);M.endT=null;M.endItem=null}
+async function armEnd(key,tries){
+  if(M.key!==key||M.stingDone)return;
+  let st=null;try{st=await SP.api('GET','/me/player')}catch(e){}
+  if(M.key!==key||M.stingDone)return;
+  const src=M.src;
+  const ours=st&&st.item&&src&&(src.kind==='track'?st.item.uri===src.uri:(st.context&&st.context.uri)===src.uri);
+  if(!ours){if(tries<3)M.endT=setTimeout(()=>armEnd(key,tries+1),1500);return}
+  M.endItem=st.item.uri;
+  const left=(st.item.duration_ms||0)-(st.progress_ms||0);
+  M.endT=setTimeout(()=>checkEnd(key),Math.max(1000,left+600));
+}
+async function checkEnd(key){
+  if(M.key!==key||M.stingDone)return;
+  let st=null;try{st=await SP.api('GET','/me/player')}catch(e){}
+  if(M.key!==key||M.stingDone)return;
+  if(st&&st.item&&st.item.uri===M.endItem){
+    const prog=st.progress_ms||0,left=(st.item.duration_ms||0)-prog;
+    const stoppedAtStart=!st.is_playing&&prog<1500;
+    if(left>2500&&!stoppedAtStart){M.endT=setTimeout(()=>checkEnd(key),st.is_playing?left+600:5000);return}
+  }
+  M.stingDone=true;sync();
+}
 function restartSting(){
   clearTimeout(M.stingT);M.stingDone=false;
-  const sec=S.turnMode==='whole'?0:+S.turnMode;
+  const sec=S.turnMode==='30'||S.turnMode==='60'?+S.turnMode:0;
   if(sec)M.stingT=setTimeout(()=>{M.stingDone=true;sync()},sec*1000);
 }
 
@@ -410,12 +1114,25 @@ function ensureCmdr(name){
   }
   return k;
 }
-function gradFor(c){
-  const cols=(c&&c.colors&&c.colors.length?c.colors:['C']).map(x=>'var(--'+(WUBRG.includes(x)?x:'C')+')');
-  const g=cols.length===1?`linear-gradient(135deg,color-mix(in srgb,${cols[0]} 55%,#0b1511),#0b1511)`:`linear-gradient(135deg,${cols.map((v,i)=>`color-mix(in srgb,${v} 50%,#0b1511) ${Math.round(i/(cols.length-1)*100)}%`).join(',')})`;
-  return c&&c.art?`url("${c.art.replace(/"/g,'')}"), ${g}`:g;
+/* a seat's commanders: one, or two partners */
+const shortName=n=>String(n||'').split(',')[0];
+const chipName=n=>{const s=shortName(n);return s.length>10?s.split(' ')[0]:s};
+function seatCmdrs(o){return [o&&o.cmdr,o&&o.cmdr2].filter(k=>k&&lib[k]).map(k=>({k,c:lib[k]}))}
+function cmdrView(o){
+  const list=seatCmdrs(o);if(!list.length)return null;
+  const colors=[...new Set(list.flatMap(x=>x.c.colors||[]))];
+  return{name:list.length>1?list.map(x=>shortName(x.c.name)).join(' & '):list[0].c.name,colors:WUBRG.filter(x=>colors.includes(x)).concat(colors.includes('C')&&!colors.some(x=>WUBRG.includes(x))?['C']:[]),art:(list.find(x=>x.c.art)||{c:{}}).c.art||'',themed:list.find(x=>x.c.theme)};
 }
-function pipsHTML(c){return'<span class="pips">'+(c&&c.colors&&c.colors.length?c.colors:[]).map(x=>`<span class="pip" style="--c:var(--${WUBRG.includes(x)?x:'C'})"></span>`).join('')+'</span>'}
+function gradFor(c,own){
+  const cols=(c&&c.colors&&c.colors.length?c.colors:['C']).map(x=>'var(--'+(WUBRG.includes(x)?x:'C')+')');
+  const g=cols.length===1?`linear-gradient(135deg,color-mix(in srgb,${cols[0]} 55%,#0f1511),#0f1511)`:`linear-gradient(135deg,${cols.map((v,i)=>`color-mix(in srgb,${v} 50%,#0f1511) ${Math.round(i/(cols.length-1)*100)}%`).join(',')})`;
+  const art=own||(c&&c.art);
+  return art?`url("${art.replace(/"/g,'')}"), ${g}`:g;
+}
+/* mana symbols: glyphs from the Mana icon set (32x32), drawn dark on the mana colour like a printed cost */
+const MANA={"W": "M31.915 18.358c-2.189-1.234-3.593-1.852-4.21-1.852-0.448 0-0.799 0.344-1.052 1.032s-0.758 1.031-1.515 1.031c-0.309 0-0.94-0.112-1.895-0.336-0.533 0.814-0.8 1.334-0.8 1.558 0 0.309 0.23 0.673 0.689 1.095s0.846 0.631 1.162 0.631c0.201 0 0.473-0.042 0.817-0.127 0.344-0.083 0.574-0.126 0.689-0.126 0.345 0 0.516 0.632 0.516 1.895 0 1.207-0.28 3.059-0.842 5.558-0.73-2.863-1.502-4.295-2.315-4.295-0.113 0-0.344 0.084-0.695 0.254-0.351 0.168-0.611 0.252-0.779 0.252-0.814 0-1.543-0.743-2.189-2.232-1.291 0.197-1.937 0.857-1.937 1.98 0 0.562 0.259 1.010 0.779 1.347 0.518 0.336 0.779 0.576 0.779 0.716 0 0.759-1.109 1.924-3.327 3.495-1.178 0.842-1.993 1.431-2.441 1.768 0.392-0.505 0.785-1.164 1.179-1.978 0.448-0.926 0.673-1.642 0.673-2.148 0-0.28-0.323-0.674-0.968-1.179s-0.968-1.038-0.968-1.599c0-0.477 0.168-1.066 0.505-1.768-0.365-0.421-0.799-0.632-1.305-0.632-1.123 0-1.684 0.366-1.684 1.095 0-0.505 0-0.127 0 1.137 0.027 0.926-0.674 1.39-2.106 1.39-1.094 0-2.934-0.253-5.515-0.758 2.919-0.73 4.379-1.572 4.379-2.526 0 0.112-0.056-0.224-0.168-1.011-0.113-0.869 0.505-1.656 1.852-2.357-0.253-1.291-0.925-1.938-2.021-1.938-0.168 0-0.478 0.295-0.926 0.883-0.449 0.591-0.87 0.885-1.262 0.885-0.674 0-1.545-0.73-2.61-2.19-0.506-0.729-1.278-1.81-2.316-3.242 0.645 0.338 1.291 0.674 1.937 1.011 0.842 0.392 1.515 0.589 2.021 0.589 0.393 0 0.779-0.344 1.158-1.032s0.877-1.032 1.495-1.032c0.085 0 0.646 0.168 1.684 0.506 0.533-0.814 0.8-1.418 0.8-1.811 0-0.337-0.204-0.723-0.611-1.158s-0.779-0.652-1.116-0.652c-0.141 0-0.358 0.042-0.653 0.126-0.294 0.084-0.512 0.127-0.652 0.127-0.506 0-0.758-0.632-0.758-1.895 0-0.337 0.323-2.259 0.969-5.768-0.029 0.42 0.154 1.207 0.547 2.357 0.477 1.404 1.038 2.105 1.685 2.105 0.111 0 0.336-0.084 0.673-0.253s0.603-0.252 0.8-0.252c0.645 0 1.178 0.365 1.6 1.094l0.632 1.137c0.589 0 1.081-0.21 1.473-0.631s0.59-0.927 0.59-1.516c0-0.617-0.259-1.088-0.779-1.411s-0.78-0.568-0.78-0.737c0-0.59 0.927-1.586 2.779-2.989 1.487-1.122 2.456-1.782 2.906-1.979-1.207 1.628-1.811 2.82-1.811 3.579 0 0.393 0.238 0.815 0.716 1.263 0.589 0.533 0.926 0.912 1.010 1.137 0.28 0.647 0.252 1.53-0.084 2.653 0.758 0.534 1.333 0.8 1.727 0.8 0.813 0 1.221-0.422 1.221-1.263 0-0.084-0.035-0.351-0.105-0.8-0.071-0.449-0.091-0.702-0.064-0.758 0.112-0.393 0.884-0.59 2.316-0.59 0.898 0 2.764 0.253 5.6 0.758-0.618 0.168-1.544 0.42-2.779 0.758-1.123 0.337-1.685 0.716-1.685 1.137 0 0.197 0.070 0.533 0.211 1.010s0.211 0.828 0.211 1.053c0 0.392-0.253 0.758-0.758 1.094l-1.432 1.011c0.337 0.618 0.561 0.983 0.674 1.094 0.28 0.336 0.659 0.505 1.137 0.505 0.337 0 0.645-0.295 0.926-0.884s0.73-0.884 1.347-0.884c0.758 0 1.614 0.702 2.569 2.106 0.532 0.788 1.36 1.98 2.483 3.58zM22.569 15.917c0-1.796-0.66-3.354-1.98-4.674s-2.877-1.979-4.673-1.979c-1.825 0-3.397 0.653-4.716 1.959s-1.993 2.87-2.021 4.694c-0.029 1.796 0.638 3.347 2 4.651 1.362 1.305 2.94 1.959 4.736 1.959 1.909 0 3.501-0.625 4.778-1.874 1.278-1.248 1.902-2.827 1.875-4.736zM21.937 15.917c0 1.712-0.576 3.131-1.727 4.252-1.152 1.124-2.583 1.685-4.295 1.685-1.656 0-3.074-0.575-4.252-1.727-1.178-1.15-1.768-2.554-1.768-4.21 0-1.627 0.596-3.025 1.788-4.189 1.194-1.165 2.604-1.748 4.232-1.748s3.038 0.589 4.232 1.769c1.193 1.179 1.79 2.568 1.79 4.168z", "U": "M23.11 29.095c-1.903 1.937-4.248 2.905-7.033 2.905-3.126 0-5.605-1.070-7.439-3.21-1.733-2.038-2.599-4.637-2.599-7.795 0-3.397 1.478-7.271 4.433-11.62 2.411-3.566 5.248-6.692 8.509-9.375-0.476 2.175-0.713 3.72-0.713 4.637 0 2.107 0.662 4.162 1.986 6.166 1.631 2.378 2.87 4.145 3.72 5.299 1.325 2.005 1.987 3.958 1.987 5.859 0.001 2.82-0.951 5.198-2.852 7.133zM23.058 18.216c-0.509-1.138-1.104-1.893-1.784-2.268 0.102 0.204 0.153 0.493 0.153 0.867 0 0.714-0.204 1.732-0.612 3.057l-0.662 2.038c0 1.189 0.593 1.784 1.783 1.784 1.256 0 1.885-0.833 1.885-2.497 0-0.848-0.254-1.842-0.764-2.981z", "B": "M31.406 15.477c0 2.089-0.76 3.513-2.279 4.273-0.444 0.222-1.836 0.522-4.178 0.902-1.519 0.254-2.278 0.839-2.278 1.756v3.845c0 0.16 0.047 0.649 0.142 1.472l0.143 1.52c0 0.475-0.111 1.251-0.333 2.327-0.601 0.126-1.298 0.268-2.089 0.428-0.254-0.951-0.38-1.599-0.38-1.948 0-0.157 0.040-0.396 0.119-0.712 0.078-0.316 0.12-0.553 0.12-0.713 0-0.22-0.197-0.838-0.59-1.85h-0.736c-0.098 0.158-0.13 0.364-0.098 0.617 0.126 0.538 0.174 0.997 0.143 1.377-0.538 0.38-1.282 0.886-2.232 1.519-0.222-0.063-0.3-0.095-0.238-0.095v-3.371c-0.062-0.157-0.221-0.22-0.475-0.19h-0.569l-0.569 4.462c-0.444 0.032-0.981 0.032-1.614 0-0.223-1.044-0.617-2.594-1.187-4.652h-0.38c-0.349 1.109-0.538 1.711-0.57 1.805 0 0.126 0.039 0.371 0.119 0.735 0.078 0.364 0.118 0.609 0.118 0.736 0 0.095-0.032 0.332-0.095 0.712l-0.143 1.139c-0.064 0.063-0.143 0.095-0.237 0.095-0.949 0-1.583-0.237-1.899-0.711-0.316-0.475-0.444-1.14-0.38-1.995l0.38-5.696c0-0.095 0.031-0.222 0.095-0.38 0.062-0.158 0.095-0.269 0.095-0.332 0-0.254-0.269-0.76-0.807-1.52-0.094-0.031-0.586-0.143-1.471-0.333-0.539-0.126-1.599-0.348-3.181-0.665-2.185-0.41-3.276-2.167-3.276-5.269 0-4.621 1.9-8.466 5.698-11.536 0.157 0.855 0.427 1.993 0.806 3.418 0.285 0.064 0.903 0.206 1.852 0.427 0.191 0.064 1.156 0.412 2.897 1.045-0.887-0.538-2.042-1.408-3.466-2.611-0.538-0.633-0.807-1.692-0.807-3.18 0-0.348 0.602-0.76 1.805-1.236 1.075-0.443 1.883-0.695 2.421-0.759 1.709-0.22 3.022-0.333 3.941-0.333 3.955 0 7.151 1.014 9.588 3.039-0.79 0.918-2.152 1.898-4.082 2.942 0.76 0.032 1.868-0.268 3.323-0.902 1.455-0.632 2.073-0.949 1.852-0.949 0.253 0 0.76 0.507 1.52 1.519 0.569 0.759 1.028 1.441 1.377 2.041 1.012 1.805 1.692 3.751 2.042 5.839 0 0.729 0.015 1.251 0.047 1.567v0.38h0.001zM13.224 16.332c0-1.361-0.594-2.651-1.78-3.87s-2.461-1.827-3.822-1.827c-1.203 0-2.263 0.51-3.181 1.529s-1.377 2.151-1.377 3.393c0 1.082 0.522 1.784 1.567 2.102 0.665 0.192 1.597 0.303 2.801 0.334h2.611c2.119 0.032 3.181-0.522 3.181-1.661zM18.398 22.219v-1.472c-0.221-0.411-0.443-0.838-0.664-1.282-0.19-0.634-0.538-1.52-1.045-2.659l-0.523 5.555c0 0.444-0.095 0.665-0.285 0.665-0.126 0-0.221-0.031-0.285-0.094-0.222-3.355-0.333-4.811-0.333-4.369v-1.661c-0.064-0.096-0.142-0.143-0.237-0.143-1.077 1.109-1.614 2.897-1.614 5.365 0 1.361 0.125 2.2 0.379 2.517 0.254-0.063 0.538-0.174 0.855-0.332 0.126-0.064 0.49-0.095 1.093-0.095 0.6 0 1.329 0.19 2.183 0.569 0.316 0 0.475-0.854 0.475-2.562zM29.127 15.604c0-1.275-0.475-2.413-1.424-3.416s-2.042-1.505-3.275-1.505c-1.329 0-2.572 0.608-3.727 1.827s-1.733 2.492-1.733 3.822c0 1.108 0.538 1.661 1.614 1.661h5.459c2.057-0.031 3.086-0.828 3.086-2.389z", "R": "M30.857 22.306c-1.393 3.322-4.16 4.983-8.304 4.983-0.759 0-1.583 0.095-2.468 0.284-1.329 0.285-1.993 0.681-1.993 1.188 0 0.158 0.11 0.339 0.332 0.545 0.221 0.206 0.412 0.308 0.569 0.308-0.791 0-0.253 0.024 1.613 0.071s3.038 0.071 3.512 0.071c-2.752 1.613-7.356 2.356-13.81 2.23-2.12-0.031-3.939-0.965-5.457-2.8-1.488-1.741-2.231-3.686-2.231-5.837 0-2.277 0.767-4.216 2.302-5.814 1.533-1.596 3.441-2.396 5.718-2.396 0.506 0 1.178 0.111 2.017 0.332s1.4 0.332 1.684 0.332c1.17 0 2.626-0.482 4.367-1.448s2.563-1.448 2.468-1.448c-0.317 3.322-1.424 5.553-3.323 6.691-1.36 0.791-2.040 1.566-2.040 2.325 0 0.475 0.285 0.855 0.854 1.14 0.443 0.222 0.933 0.333 1.471 0.333 0.823 0 1.63-0.506 2.421-1.518 0.79-1.013 1.139-1.93 1.044-2.753-0.095-0.949-0.031-2.089 0.19-3.416 0.063-0.38 0.292-0.846 0.687-1.399s0.752-0.894 1.068-1.021c0 0.284-0.103 0.759-0.309 1.423s-0.308 1.156-0.308 1.471c0 0.696 0.189 1.234 0.569 1.613 0.569-0.221 1.075-0.933 1.519-2.136 0.379-0.917 0.6-1.803 0.664-2.657-1.329-0.063-2.603-0.664-3.82-1.804s-1.827-2.373-1.827-3.701c0-0.221 0.031-0.443 0.095-0.665 0.189 0.285 0.474 0.728 0.853 1.329 0.538 0.791 0.95 1.186 1.235 1.186 0.379 0 0.569-0.396 0.569-1.186 0-1.012-0.27-1.93-0.807-2.752-0.601-0.981-1.377-1.471-2.326-1.471-0.443 0-1.108 0.238-1.992 0.712-0.887 0.474-1.694 0.712-2.42 0.712-0.222 0-1.204-0.286-2.943-0.855 3.068-0.505 4.603-0.964 4.603-1.376 0-1.075-2.104-1.804-6.311-2.183-0.412-0.031-1.171-0.095-2.278-0.19 0.126-0.158 1.028-0.332 2.706-0.522 1.423-0.157 2.42-0.237 2.989-0.237 7.529 0 12.307 3.655 14.332 10.963 0.348-0.288 0.523-0.77 0.523-1.443 0-0.866-0.253-1.957-0.759-3.272-0.191-0.513-0.491-1.283-0.902-2.309 2.594 3.306 3.892 6.438 3.892 9.394 0 1.558-0.365 2.972-1.092 4.243-0.474 0.859-1.361 1.955-2.657 3.29-1.297 1.335-2.183 2.368-2.658 3.099 1.74-0.474 2.88-0.838 3.418-1.092 1.201-0.537 2.293-1.344 3.274-2.42 0 0.412-0.174 1.030-0.522 1.852zM10.166 3.656c0 0.569-0.317 0.933-0.949 1.091l-1.234 0.19c-0.443 0.221-1.092 1.092-1.946 2.61-0.095-0.474-0.237-1.138-0.427-1.993-0.285 0.032-0.759 0.285-1.423 0.759-0.285 0.221-0.744 0.553-1.377 0.996 0.191-1.139 0.823-2.292 1.899-3.464 1.139-1.296 2.246-1.945 3.322-1.945 1.423 0 2.135 0.586 2.135 1.756zM18.424 8.022c0 0.538-0.293 0.989-0.878 1.353s-1.163 0.546-1.732 0.546c-0.759 0-1.44-0.427-2.040-1.282-0.729-1.044-1.472-1.724-2.231-2.042 0.158-0.157 0.348-0.237 0.57-0.237 0.285 0 0.766 0.221 1.447 0.664s1.115 0.665 1.306 0.665c0.158 0 0.419-0.221 0.783-0.665s0.767-0.664 1.21-0.664c1.044 0 1.566 0.554 1.566 1.661z", "G": "M31.729 17.957c0 0.601-0.232 1.14-0.698 1.621s-0.998 0.72-1.598 0.72c-0.959 0-1.666-0.45-2.115-1.35l-2.115-0.090c-0.451 0-1.336 0.196-2.656 0.585-1.41 0.39-2.221 0.705-2.431 0.945-0.33 0.36-0.599 1.2-0.81 2.521-0.181 1.080-0.27 1.875-0.27 2.386 0 0.809 0.127 1.403 0.382 1.778s0.78 0.69 1.575 0.945c0.794 0.255 1.283 0.398 1.463 0.428 0.12 0 0.314-0.015 0.585-0.045h0.54c0.389 0 0.794 0.061 1.215 0.18 0.6 0.18 0.856 0.42 0.766 0.721-0.421-0.060-1.155 0.030-2.205 0.27l1.26 0.63c0 0.36-0.51 0.54-1.53 0.54-0.271 0-0.638-0.060-1.104-0.179-0.465-0.121-0.773-0.18-0.922-0.18h-0.585c-0.030 0.3-0.12 0.749-0.27 1.35-0.511-0.030-1.11-0.331-1.8-0.9s-1.125-0.855-1.305-0.855c-0.181 0-0.436 0.286-0.766 0.855-0.331 0.569-0.495 0.96-0.495 1.17-0.39-0.21-0.719-0.601-0.991-1.17-0.12-0.391-0.255-0.78-0.404-1.17-0.3 0.030-0.856 0.661-1.665 1.891h-0.226c-0.060-0.091-0.286-0.721-0.675-1.891-0.93-0.3-1.8-0.45-2.611-0.45-0.39 0-0.99 0.090-1.8 0.27l-1.26-0.089c0.179-0.18 0.704-0.525 1.575-1.035 1.020-0.6 1.8-0.901 2.34-0.901 0.089 0 0.208 0.015 0.36 0.045 0.149 0.031 0.27 0.045 0.36 0.045 0.208 0 0.547-0.112 1.012-0.338 0.465-0.224 0.735-0.427 0.809-0.607 0.076-0.182 0.114-0.646 0.114-1.396 0-1.71-0.45-2.985-1.351-3.825-0.781-0.75-2.070-1.29-3.871-1.621-0.48 1.71-1.83 2.566-4.050 2.566-0.721 0-1.441-0.435-2.16-1.305s-1.079-1.666-1.079-2.386c0-1.11 0.464-2.025 1.394-2.747-0.749-0.779-1.125-1.574-1.125-2.384 0-0.751 0.232-1.41 0.698-1.982 0.465-0.569 1.073-0.899 1.823-0.99-0.060-0.959 0.255-1.62 0.945-1.98-0.33-0.329-0.495-0.914-0.495-1.754 0-0.99 0.33-1.816 0.99-2.476s1.485-0.991 2.475-0.991c1.081 0 1.966 0.377 2.656 1.126 0.87-2.97 2.746-4.456 5.625-4.456 1.5 0 2.82 0.6 3.961 1.801 0.42 0.45 0.63 0.69 0.63 0.719-0.36 0-0.179-0.068 0.54-0.202s1.244-0.203 1.576-0.203c1.169 0 2.205 0.435 3.105 1.305 0.78 0.78 1.32 1.77 1.621 2.97 0.209 0.030 0.54 0.12 0.99 0.269 0.659 0.332 0.99 0.9 0.99 1.711 0 0.151-0.121 0.436-0.36 0.855 1.92 1.080 2.88 2.58 2.88 4.501 0 0.54-0.21 1.291-0.63 2.251 0.78 0.449 1.17 1.11 1.17 1.98zM13.186 19.937v-0.585c0-0.69-0.337-1.32-1.012-1.89s-1.358-0.855-2.048-0.855c-0.841 0-1.62 0.195-2.341 0.584 1.59-0.089 3.391 0.826 5.4 2.746zM12.377 14.357c-0.45-0.511-0.84-1.036-1.171-1.576-1.26 0.33-1.89 0.705-1.89 1.124 0.36-0.029 0.885 0.038 1.575 0.203s1.186 0.248 1.486 0.248zM15.123 12.961v-1.98c-0.721-0.12-1.157-0.18-1.305-0.18v0.675l1.305 1.486zM20.973 11.701c-0.36-0.15-1.036-0.45-2.025-0.9v3.87c1.41-0.811 2.084-1.801 2.025-2.97zM23.447 17.012l-0.989-1.215c-0.6 0.42-1.208 0.848-1.823 1.283s-1.148 0.923-1.597 1.463c1.35-0.721 2.821-1.23 4.41-1.531z", "C": "M13.407 5.933c1.013-1.434 1.676-3.071 2.587-4.569 0.88 1.447 1.519 3.030 2.483 4.426 2.052 3.033 4.694 5.67 7.727 7.722 1.401 0.967 2.987 1.608 4.434 2.495-1.456 0.868-3.038 1.512-4.436 2.478-3.081 2.085-5.76 4.771-7.821 7.869-0.919 1.357-1.536 2.886-2.389 4.279-0.882-1.444-1.521-3.028-2.486-4.424-2.054-3.030-4.687-5.678-7.725-7.724-1.396-0.962-2.977-1.603-4.419-2.493 1.5-0.899 3.129-1.569 4.564-2.575 2.924-2.006 5.47-4.566 7.481-7.486zM7.373 15.999c3.358 2.334 6.29 5.258 8.617 8.621 2.339-3.356 5.256-6.3 8.631-8.617-3.366-2.334-6.295-5.263-8.631-8.624-2.334 3.356-5.256 6.288-8.617 8.619z"};
+const manaSym=(x,cls='ms')=>{const k=WUBRG.includes(x)?x:'C';return `<span class="${cls}" style="--c:var(--${k})" role="img" aria-label="${({W:'White',U:'Blue',B:'Black',R:'Red',G:'Green',C:'Colorless'})[k]}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="${MANA[k]}"/></svg></span>`};
+function pipsHTML(c){return'<span class="pips">'+(c&&c.colors&&c.colors.length?c.colors:[]).map(x=>manaSym(x)).join('')+'</span>'}
 
 /* ================= setup screen ================= */
 function segHTML(el,opts,val,cb){
@@ -425,17 +1142,23 @@ function segHTML(el,opts,val,cb){
 let acT;
 function renderRows(){
   $('#cLbl').textContent=S.count+' players';
-  $('#sampleNote').hidden=!pod.sample;
   $('#rows').innerHTML=pod.rows.slice(0,S.count).map((r,i)=>{
-    const c=lib[r.cmdr];const th=c&&c.theme;
+    const c=lib[r.cmdr];const c2=lib[r.cmdr2];const pl=profiles[r.pid];
     return `<div class="prow" data-i="${i}">
-      <span class="seat" style="--seat:${SEATC[i]}">${i+1}</span>
-      <input class="inp pname" aria-label="Player ${i+1} name" value="${esc(r.name)}" maxlength="24">
-      <input class="inp pcmdr" aria-label="Player ${i+1} commander" placeholder="Commander" list="dl${i}" value="${esc(c?c.name:'')}" autocomplete="off">
-      <datalist id="dl${i}"></datalist>
-      <button class="artb" data-art="${i}" ${c?'':'disabled'} aria-label="Background art for player ${i+1}" style="${c&&c.art?'background-image:url(&quot;'+esc(c.art)+'&quot;)':''}">${c&&c.art?'':'Art'}</button>
-      <button class="chip${th?' set':''}" data-theme="${i}" ${c?'':'disabled'}>${pipsHTML(c)}<span style="overflow:hidden"><span class="t">${th?'♪ '+esc(th.title):c?'Add theme':'Pick a commander'}</span>${th?`<small>${esc(th.sub||'')}</small>`:c?'<small>Plays background music</small>':''}</span></button>
+      <button class="seat" data-swap="${i}" style="--seat:${SEATC[i]}" aria-label="Choose the player in seat ${i+1}">${i+1}</button>
+      <button class="chip pchip${pl?' set':''}" data-swap="${i}"><span class="thumb" style="${pl&&pl.art?'background-image:url(&quot;'+esc(pl.art)+'&quot;)':''}"></span><span style="overflow:hidden"><span class="t">${pl?esc(pl.name):'Choose player'}</span><small>${pl?(pl.theme?'♪ '+esc(pl.theme.title):'No music · plays the background'):'Empty seat'}</small></span></button>
+      <div class="cmdrs">
+        <input class="inp pcmdr" data-slot="a" aria-label="Seat ${i+1} commander" placeholder="Commander" list="dl${i}" value="${esc(c?c.name:'')}" autocomplete="off">
+        <datalist id="dl${i}"></datalist>
+        ${r.p2?`<div class="row" style="flex-wrap:nowrap;gap:6px"><input class="inp pcmdr" data-slot="b" aria-label="Seat ${i+1} partner commander" placeholder="Partner commander" list="dl${i}b" value="${esc(c2?c2.name:'')}" autocomplete="off" style="flex:1"><button class="btn rmp" data-rmp="${i}" aria-label="Remove partner">✕</button></div><datalist id="dl${i}b"></datalist>`
+          :`<button class="linkb" data-addp="${i}" ${c?'':'hidden'}>+ Add partner</button>`}
+      </div>
+      <div class="themes">${themeChip(i,'a',c,r.p2&&c2)}${r.p2&&c2?themeChip(i,'b',c2):''}</div>
     </div>`}).join('');
+}
+function themeChip(i,slot,c,named){
+  const th=c&&c.theme;
+  return `<button class="chip${th?' set':''}" data-theme="${i}:${slot}" ${c?'':'disabled'}>${pipsHTML(c)}<span style="overflow:hidden"><span class="t">${th?'♪ '+esc(th.title):c?(slot==='b'||named?shortName(c.name)+' theme':'Commander theme'):'Pick a commander'}</span>${th?`<small>${esc(th.sub||'')}</small>`:c?'<small>Optional · plays instead of the player\'s music</small>':''}</span></button>`;
 }
 function renderBg(){
   const b=S.bg,el=$('#bgChip');
@@ -473,8 +1196,8 @@ function renderSp(){
 function renderSetup(){
   renderRows();renderBg();renderSp();
   segHTML($('#lifeSeg'),[[20,'20'],[30,'30'],[40,'40']],S.startLife,v=>{S.startLife=+v;saveS()});
-  segHTML($('#modeSeg'),[['whole','Their whole turn'],['30','First 30 s'],['60','First 60 s']],S.turnMode,v=>{S.turnMode=v;saveS();if(game){restartSting();sync()}});
-  segHTML($('#layoutSeg'),[['face','Face players (phone flat on table)'],['upright','All upright']],S.layout,v=>{S.layout=v;saveS()});
+  segHTML($('#modeSeg'),[['song','Whole song'],['30','30 s'],['60','60 s'],['loop','Loop']],S.turnMode,v=>{S.turnMode=v;saveS();if(game){restartSting();sync()}});
+  segHTML($('#layoutSeg'),[['face','Face players'],['upright','All upright']],S.layout,v=>{S.layout=v;if(S.rot)Object.keys(S.rot).forEach(k=>{if(k.startsWith(v))delete S.rot[k]});saveS()});
   $('#dipT').checked=S.dip;$('#rndT').checked=S.randomFirst;
   $('#startBtn').textContent=game?'Back to game':'Start game';
   $('#newBtn').hidden=!game;
@@ -484,27 +1207,29 @@ function bindSetup(){
   $('#cPlus').onclick=()=>{S.count=Math.min(6,S.count+1);saveS();renderRows()};
   $('#dipT').onchange=e=>{S.dip=e.target.checked;saveS()};
   $('#rndT').onchange=e=>{S.randomFirst=e.target.checked;saveS()};
-  $('#bgChip').onclick=()=>openTheme('bg');
+  $('#bgChip').onclick=()=>openTheme(themeBg());
   const rows=$('#rows');
   rows.addEventListener('input',e=>{
     const row=e.target.closest('.prow');if(!row)return;const i=+row.dataset.i;
-    if(e.target.classList.contains('pname')){pod.rows[i].name=e.target.value;pod.sample=false;savePod();if(game&&game.players[i]){game.players[i].name=e.target.value;saveGame()}}
     if(e.target.classList.contains('pcmdr')){
       const q=e.target.value.trim();clearTimeout(acT);
       if(q.length<2)return;
       acT=setTimeout(()=>scry('/cards/autocomplete?q='+encodeURIComponent(q)).then(j=>{
-        const dl=$('#dl'+i);if(dl)dl.innerHTML=(j.data||[]).slice(0,12).map(n=>`<option value="${esc(n)}">`).join('');
+        const dl=document.getElementById(e.target.getAttribute('list'));if(dl)dl.innerHTML=(j.data||[]).slice(0,12).map(n=>`<option value="${esc(n)}">`).join('');
       }).catch(()=>{}),220);
     }
   });
   rows.addEventListener('change',e=>{
     if(!e.target.classList.contains('pcmdr'))return;
     const i=+e.target.closest('.prow').dataset.i;
-    pod.rows[i].cmdr=ensureCmdr(e.target.value);pod.sample=false;savePod();
-    if(game&&game.players[i]){game.players[i].cmdr=pod.rows[i].cmdr;saveGame()}
+    const slot=e.target.dataset.slot==='b'?'cmdr2':'cmdr';
+    pod.rows[i][slot]=ensureCmdr(e.target.value);savePod();
+    if(game&&game.players[i]){game.players[i][slot]=pod.rows[i][slot];saveGame()}
     renderRows();
   });
-  rows.addEventListener('click',e=>{const a=e.target.closest('[data-art]');if(a&&!a.disabled){openArt(pod.rows[+a.dataset.art].cmdr);return}const b=e.target.closest('[data-theme]');if(b&&!b.disabled)openTheme(pod.rows[+b.dataset.theme].cmdr)});
+  rows.addEventListener('click',e=>{const sw=e.target.closest('[data-swap]');if(sw){openSwap(+sw.dataset.swap);return}const ap=e.target.closest('[data-addp]');if(ap){const r=pod.rows[+ap.dataset.addp];r.p2=true;savePod();renderRows();const inp=$(`.prow[data-i="${ap.dataset.addp}"] [data-slot="b"]`);if(inp)inp.focus();return}
+    const rp=e.target.closest('[data-rmp]');if(rp){const x=+rp.dataset.rmp,r=pod.rows[x];r.p2=false;r.cmdr2='';savePod();if(game&&game.players[x]){game.players[x].cmdr2='';saveGame()}renderRows();return}
+    const b=e.target.closest('[data-theme]');if(b&&!b.disabled){const [x,slot]=b.dataset.theme.split(':');openTheme(themeCmdr(pod.rows[+x][slot==='b'?'cmdr2':'cmdr']))}});
   $('#spCard').addEventListener('click',async e=>{
     const id=e.target.id;
     if(id==='copyR'){navigator.clipboard.writeText(SP.redirect()).then(()=>toast('Redirect URI copied'),()=>toast('Copy failed. Select the text instead.'))}
@@ -515,8 +1240,11 @@ function bindSetup(){
     if(id==='devR'){try{await loadDevices();renderSp();toast(SP.devices.length?SP.devices.length+' device(s) found':'No devices. Play something on the speaker from Spotify first.')}catch(err){toast(err.message)}}
   });
   $('#spCard').addEventListener('change',e=>{if(e.target.id==='devS'){S.device=e.target.value;saveS();const m=SP.devices.find(d=>d.name===S.device);SP.devId=m?m.id:null;M.err='';}});
-  $('#startBtn').onclick=()=>{if(!game)newGame();showGame()};
-  $('#newBtn').onclick=()=>{newGame();showGame()};
+  const podReady=()=>{const e=pod.rows.slice(0,S.count).findIndex(r=>!profiles[r.pid]);if(e>=0){toast(`Seat ${e+1} is empty. Tap it to choose a player, or lower the player count.`);return false}return true};
+  $('#startBtn').onclick=()=>{if(!game){if(!podReady())return;newGame()}showGame()};
+  $('#addPB').onclick=()=>editPlayer(null,null);
+  $('#profB').onclick=openProfiles;
+  $('#newBtn').onclick=()=>{if(!podReady())return;newGame();showGame()};
 }
 
 /* ================= theme modal ================= */
@@ -524,54 +1252,53 @@ function openModal(html){$('#mod').onclick=null;$('#mod').innerHTML=html;$('#ov'
 function closeModal(){$('#ov').hidden=true;$('#mod').innerHTML='';if(M.preview){M.preview=null;sync()}}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeModal()});
-let themeTarget=null,srT;
-function openTheme(key){
-  themeTarget=key;const isBg=key==='bg';const c=isBg?null:lib[key];if(!isBg&&!c)return;
-  const th=isBg?S.bg:c.theme;
-  const conn=SP.ready();
-  openModal(`<h3>${isBg?'Background music':'Theme for '+esc(c.name)}</h3>
-    <p class="note">${isBg?'Plays whenever no commander theme is playing.':'Plays on the speaker when this commander\'s turn starts.'}</p>
+/* theme targets: what a music picker is editing */
+let T=null,srT;
+const themeBg=()=>({title:'Background music',note:'Plays whenever no player or commander music is playing.',empty:'No background yet. Turns without music will be silent.',get:()=>S.bg,set:t=>{S.bg=t;saveS()},key:'bg'});
+const themeCmdr=k=>{const c=lib[k];return c&&{title:'Theme for '+c.name,note:"Optional. Plays instead of the player's own music while this commander is in play.",empty:"No commander theme. The player's own music plays instead.",get:()=>c.theme,set:t=>{c.theme=t;saveLib()},key:'c:'+k,cmdr:c}};
+const themePlayer=(pl,isNew)=>({title:'Music for '+(pl.name||'new player'),note:"Plays when this player's turn starts.",empty:'No music yet. Their turns play the shared background.',get:()=>pl.theme,set:t=>{pl.theme=t;if(!isNew)saveProfiles()},key:'p:'+pl.id});
+function leave(back){if(M.preview){M.preview=null;sync()}if(back)back();else closeModal()}
+function openTheme(t,back){
+  if(!t)return;T=t;const th=T.get();const conn=SP.ready();const c=T.cmdr;
+  openModal(`<h3>${esc(T.title)}</h3>
+    <p class="note">${esc(T.note)}</p>
     <div id="curT"></div>
-    ${conn?`<span class="lbl">Search Spotify</span><input class="inp" id="sq" placeholder="${isBg?'Try “epic fantasy ambience”':'Song, artist or playlist'}" autocomplete="off"><div class="res" id="sres"></div>`:'<div class="status"><span class="dot"></span><div>Connect Spotify in setup to search. You can still paste a link.</div></div>'}
+    ${conn?`<span class="lbl">Search Spotify</span><input class="inp" id="sq" placeholder="${T.key==='bg'?'Try “epic fantasy ambience”':'Song, artist or playlist'}" autocomplete="off"><div class="res" id="sres"></div>`:'<div class="status"><span class="dot"></span><div>Connect Spotify in setup to search. You can still paste a link.</div></div>'}
     <span class="lbl">Or paste a Spotify link (track, album or playlist)</span>
     <div class="row"><input class="inp" id="lk" style="flex:1 1 200px" placeholder="https://open.spotify.com/track/…" autocomplete="off"><button class="btn" id="lkB">Use link</button></div>
     <div id="opts"></div>
-    ${isBg?'':`<span class="lbl">Colour identity (used for the seat colours if card art can't load)</span><div class="row" id="pipR">${WUBRG.concat('C').map(x=>`<button class="pipbtn" style="--c:var(--${x})" data-c="${x}" aria-pressed="${c.colors.includes(x)}" aria-label="${x}">${x}</button>`).join('')}</div>`}
-    <div class="mact"><button class="btn pri" id="doneB">Done</button><button class="btn" id="pvB" ${conn&&th?'':'disabled'}>Preview on speaker</button><button class="btn warn" id="rmB" ${th?'':'hidden'}>Remove</button></div>`);
+    ${c?`<span class="lbl">Colour identity (used for the seat colours if card art can't load)</span><div class="row" id="pipR">${WUBRG.concat('C').map(x=>`<button class="pipbtn" data-c="${x}" aria-pressed="${c.colors.includes(x)}" aria-label="${({W:'White',U:'Blue',B:'Black',R:'Red',G:'Green',C:'Colorless'})[x]}">${manaSym(x,'ms ms-lg')}</button>`).join('')}</div>`:''}
+    <div class="mact"><button class="btn pri" id="doneB">${back?'Back':'Done'}</button><button class="btn" id="pvB" ${conn&&th?'':'disabled'}>Preview on speaker</button><button class="btn warn" id="rmB" ${th?'':'hidden'}>Remove</button></div>`);
   renderCur();
   const sq=$('#sq');
   if(sq)sq.oninput=()=>{clearTimeout(srT);const q=sq.value.trim();if(q.length<2){$('#sres').innerHTML='';return}srT=setTimeout(()=>doSearch(q),300)};
   $('#lkB').onclick=async()=>{const p=parseLink($('#lk').value);if(!p){toast('Paste a Spotify track, album or playlist link');return}
     const meta=conn?await linkMeta(p):{title:'Spotify '+p.kind,sub:'',img:''};setTheme({uri:p.uri,kind:p.kind,...meta})};
-  $('#doneB').onclick=closeModal;
-  $('#rmB').onclick=()=>{setTheme(null);closeModal()};
-  $('#pvB').onclick=()=>{const t=curTheme();if(!t)return;if(M.preview){M.preview=null;$('#pvB').textContent='Preview on speaker'}else{M.preview=t;M.force=true;$('#pvB').textContent='Stop preview'}M.err='';sync()};
+  $('#doneB').onclick=()=>leave(back);
+  $('#rmB').onclick=()=>{setTheme(null);leave(back)};
+  $('#pvB').onclick=()=>{const t=T.get();if(!t)return;if(M.preview){M.preview=null;$('#pvB').textContent='Preview on speaker'}else{M.preview=t;M.force=true;$('#pvB').textContent='Stop preview'}M.err='';sync()};
   const pr=$('#pipR');
   if(pr)pr.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const x=b.dataset.c;const s=new Set(c.colors);s.has(x)?s.delete(x):s.add(x);c.colors=[...s];b.setAttribute('aria-pressed',s.has(x));saveLib();refresh()};
 }
-const curTheme=()=>themeTarget==='bg'?S.bg:(lib[themeTarget]&&lib[themeTarget].theme);
 function renderCur(){
-  const th=curTheme();const el=$('#curT');if(!el)return;
+  const th=T.get();const el=$('#curT');if(!el)return;
   el.innerHTML=th?`<div class="cur">${th.img?`<img src="${esc(th.img)}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover">`:''}<div style="overflow:hidden"><b>♪ ${esc(th.title)}</b><small style="display:block;color:var(--dim)">${esc(th.sub||th.kind)}</small></div></div>`
-    :`<div class="cur none">${themeTarget==='bg'?'No background yet. Turns without a theme will be silent.':'No theme yet. This commander gets the background music.'}</div>`;
+    :`<div class="cur none">${esc(T.empty)}</div>`;
   const o=$('#opts');
   if(o)o.innerHTML=th?`<span class="lbl">Start at (m:ss)</span><input class="inp" id="stI" style="max-width:140px" inputmode="numeric" placeholder="0:00" value="${th.startMs?fmtT(th.startMs):''}">
     <p class="note">${th.kind==='track'?'Skip the intro and go straight to the good part.':'Applies to the first song.'}</p>
-    <span class="lbl">When this music comes back</span><div class="seg" id="rsSeg"></div>`:'';
+    <span class="lbl">When this music comes back</span><div class="seg" id="rsSeg"></div><p class="note">Resume picks up where it stopped last time. Restart begins again each time.</p>`:'';
   if(th){
-    $('#stI').onchange=e=>{th.startMs=parseT(e.target.value);e.target.value=th.startMs?fmtT(th.startMs):'';delete positions[posKey()];persistTheme()};
-    segHTML($('#rsSeg'),[['resume','Pick up where it stopped'],['restart','Start fresh every time']],th.mode||'resume',v=>{th.mode=v;persistTheme()});
+    $('#stI').onchange=e=>{th.startMs=parseT(e.target.value);e.target.value=th.startMs?fmtT(th.startMs):'';delete positions[T.key];T.set(th);refresh()};
+    segHTML($('#rsSeg'),[['resume','Resume'],['restart','Restart']],th.mode||'resume',v=>{th.mode=v;T.set(th);refresh()});
   }
   const pv=$('#pvB'),rm=$('#rmB');if(pv)pv.disabled=!(SP.ready()&&th);if(rm)rm.hidden=!th;
 }
-const posKey=()=>themeTarget==='bg'?'bg':'c:'+themeTarget;
-function persistTheme(){if(themeTarget==='bg')saveS();else saveLib();refresh()}
 function setTheme(t){
   if(t)t=Object.assign({mode:'resume',startMs:0},t);
-  if(themeTarget==='bg')S.bg=t;else lib[themeTarget].theme=t;
-  delete positions[posKey()];store.set('pos',positions);
-  persistTheme();renderCur();
-  if(M.key===posKey())M.force=true;
+  T.set(t);delete positions[T.key];store.set('pos',positions);
+  refresh();renderCur();
+  if(M.key===T.key)M.force=true;
   sync();
 }
 async function doSearch(q){
@@ -589,22 +1316,22 @@ async function doSearch(q){
 
 /* ================= art picker ================= */
 let artReq=0,lastArtQ='';
-function openArt(key){
-  const c=lib[key];if(!c)return;
-  openModal(`<h3>Background art</h3><p class="note">For ${esc(c.name)}. Pick any printing, or search for any card and use its art.</p>
+function openArt(A,back){
+  openModal(`<h3>Background art</h3><p class="note">For ${esc(A.who)}. Search for any card and pick its art.</p>
     <span class="lbl">Card</span>
-    <div class="row"><input class="inp" id="aq" list="adl" style="flex:1 1 200px" placeholder="Search any card" autocomplete="off" value="${esc(c.artCard||c.name)}"><button class="btn" id="aqB">Show art</button></div><datalist id="adl"></datalist>
-    <div class="agrid" id="ag"></div>
-    <div class="mact"><button class="btn pri" id="doneB">Done</button><button class="btn" id="arB" ${c.artCustom?'':'hidden'}>Use ${esc(c.name.split(',')[0])}'s own art</button></div>`);
+    <div class="row"><input class="inp" id="aq" list="adl" style="flex:1 1 200px" placeholder="Search any card" autocomplete="off" value="${esc(A.start||'')}"><button class="btn" id="aqB">Show art</button></div><datalist id="adl"></datalist>
+    <div class="agrid" id="ag"><p class="note">Type a card name to see its art.</p></div>
+    <div class="mact"><button class="btn pri" id="doneB">${back?'Back':'Done'}</button><button class="btn" id="arB" ${A.art?'':'hidden'}>Remove background</button></div>`);
   const aq=$('#aq');let t;
   aq.oninput=()=>{clearTimeout(t);const q=aq.value.trim();if(q.length<2)return;t=setTimeout(()=>scry('/cards/autocomplete?q='+encodeURIComponent(q)).then(j=>{const d=$('#adl');if(d)d.innerHTML=(j.data||[]).slice(0,12).map(n=>`<option value="${esc(n)}">`).join('')}).catch(()=>{}),220)};
-  aq.onchange=()=>{if(aq.value.trim()!==lastArtQ)loadArts(lastArtQ=aq.value.trim(),c)};
-  aq.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();loadArts(lastArtQ=aq.value.trim(),c)}};
-  $('#aqB').onclick=()=>loadArts(lastArtQ=aq.value.trim(),c);
-  $('#doneB').onclick=closeModal;
-  $('#arB').onclick=()=>{c.art='';c.artCustom=false;c.artCard='';saveLib();ensureCmdr(c.name);closeModal();refresh()};
-  loadArts(lastArtQ=c.artCard||c.name,c);
+  aq.onchange=()=>{if(aq.value.trim()!==lastArtQ)loadArts(lastArtQ=aq.value.trim(),A)};
+  aq.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();loadArts(lastArtQ=aq.value.trim(),A)}};
+  $('#aqB').onclick=()=>loadArts(lastArtQ=aq.value.trim(),A);
+  $('#doneB').onclick=()=>leave(back);
+  $('#arB').onclick=()=>{A.pick({art:'',card:''});leave(back)};
+  if(A.start)loadArts(lastArtQ=A.start,A);
 }
+const artPlayer=(pl,isNew)=>({who:pl.name||'this player',start:pl.artCard||'',get art(){return pl.art||''},pick(a){pl.art=a.art;pl.artCard=a.card;if(!isNew)saveProfiles();refresh()}});
 async function loadArts(name,c){
   const g=$('#ag');if(!g||!name)return;const my=++artReq;
   const btn=$('#aqB');if(btn){btn.disabled=true;btn.textContent='Searching…'}
@@ -632,14 +1359,133 @@ async function loadArts(name,c){
       faces.forEach(f=>{if(f.u.art_crop)arts.push({art:f.u.art_crop,card:cd.name,label:(faces.length>1?f.n+' · ':'')+(cd.set_name||'')+(cd.artist?' · '+cd.artist:'')})});
     });
     g.innerHTML=arts.length?arts.slice(0,80).map((a,i)=>`<button class="ac" data-a="${i}" aria-pressed="${a.art===c.art}" aria-label="${esc(a.label)}"><img src="${esc(a.art)}" alt="" loading="lazy"><span>${esc(a.label)}</span></button>`).join(''):'<p class="note">Scryfall has no art images for that card.</p>';
-    g.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=arts[+b.dataset.a];c.art=a.art;c.artCustom=true;c.artCard=a.card;saveLib();$$('.ac',g).forEach(x=>x.setAttribute('aria-pressed',x===b));const r=$('#arB');if(r)r.hidden=false;refresh();toast('Background updated')};
+    g.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=arts[+b.dataset.a];c.pick(a);$$('.ac',g).forEach(x=>x.setAttribute('aria-pressed',x===b));const r=$('#arB');if(r)r.hidden=false;refresh();toast('Background updated')};
   }finally{done()}
+}
+
+
+/* ================= players + backup ================= */
+let draft=null;
+function editPlayer(id,seat){
+  if(id&&profiles[id])draft={pl:profiles[id],isNew:false,seat};
+  else draft={pl:{id:'p'+Date.now().toString(36)+rand(3),name:'',art:'',artCard:'',theme:null},isNew:true,seat};
+  renderEditor();
+}
+function renderEditor(){
+  const {pl,isNew,seat}=draft;const th=pl.theme;
+  openModal(`<h3>${isNew?'Add player':'Edit player'}</h3>
+    ${isNew&&seat!=null?`<p class="note">They'll go straight into seat ${seat+1}.</p>`:''}
+    <span class="lbl">Name</span><input class="inp" id="peN" maxlength="24" placeholder="Player name" value="${esc(pl.name)}" autocomplete="off">
+    <span class="lbl">Background music</span>
+    <button class="chip${th?' set':''}" id="peM" style="width:100%"><span style="overflow:hidden"><span class="t">${th?'♪ '+esc(th.title):'Choose music'}</span><small>${th?esc(th.sub||th.kind):'Plays on their turn. Optional.'}</small></span></button>
+    <span class="lbl">Background art</span>
+    <button class="artprev${pl.art?' set':''}" id="peA" style="${pl.art?'background-image:url(&quot;'+esc(pl.art)+'&quot;)':''}" aria-label="Choose background art">${pl.art?'':'Choose card art (optional)'}</button>
+    <div class="mact"><button class="btn pri" id="peSave">${isNew?'Add player':'Done'}</button>${isNew?'<button class="btn" id="peCancel">Cancel</button>':'<button class="btn warn" id="peDel">Delete player</button>'}</div>`);
+  const n=$('#peN');
+  n.oninput=()=>{pl.name=n.value};
+  const nameOk=()=>{const v=n.value.trim();if(!v){toast('Give the player a name first');n.focus();return false}
+    if(Object.values(profiles).some(p=>p!==pl&&p.name.toLowerCase()===v.toLowerCase())){toast('You already have a player called '+v);return false}pl.name=v;return true};
+  $('#peM').onclick=()=>{pl.name=n.value.trim();openTheme(themePlayer(pl,isNew),renderEditor)};
+  $('#peA').onclick=()=>{pl.name=n.value.trim();openArt(artPlayer(pl,isNew),renderEditor)};
+  $('#peSave').onclick=()=>{
+    if(!nameOk())return;
+    profiles[pl.id]=pl;saveProfiles();closeModal();
+    if(isNew&&seat!=null)loadInto(pl.id,seat);else{refresh();renderProfiles()}
+    if(isNew)toast('Added '+pl.name+(seat!=null?' to seat '+(seat+1):''));
+    draft=null;
+  };
+  const c=$('#peCancel');if(c)c.onclick=()=>{draft=null;closeModal()};
+  const d=$('#peDel');if(d)d.onclick=()=>{
+    if(d.dataset.arm){delete profiles[pl.id];saveProfiles();pod.rows.forEach(r=>{if(r.pid===pl.id)r.pid=''});savePod();delete positions['p:'+pl.id];draft=null;closeModal();refresh();toast(pl.name+' deleted')}
+    else{d.dataset.arm=1;d.textContent='Tap again to delete'}
+  };
+}
+function seatCount(){return game?game.players.length:S.count}
+function loadInto(pid,seat){
+  const p=profiles[pid];if(!p)return;
+  const j=pod.rows.slice(0,Math.max(S.count,seatCount())).findIndex((r,x)=>x!==seat&&r.pid===pid);
+  const mirror=x=>{if(game&&game.players[x]){game.players[x].pid=pod.rows[x].pid;game.players[x].name=pname(pod.rows[x].pid)||game.players[x].name}};
+  if(j>=0){pod.rows[j].pid=pod.rows[seat].pid;mirror(j)}
+  pod.rows[seat].pid=pid;mirror(seat);
+  savePod();if(game){saveGame();if(built)updateBoard();if(seat===game.active||j===game.active){restartSting();sync()}}
+  refresh();renderProfiles();
+  toast(p.name+' is in seat '+(seat+1));
+}
+function openSwap(i){
+  const row=pod.rows[i];if(!row)return;
+  const list=Object.values(profiles).sort((a,b)=>a.name.localeCompare(b.name));
+  const seatOf=pid=>pod.rows.slice(0,Math.max(S.count,seatCount())).findIndex(r=>r.pid===pid);
+  const cur=profiles[row.pid];
+  openModal(`<h3>Seat ${i+1}</h3>
+    <p class="note">${cur?'Now: <b>'+esc(cur.name)+'</b>. ':'This seat is empty. '}Pick a player${game?'. The seat keeps its commander, life total and counters':''}. If they're already in another seat, the two swap places.</p>
+    <div class="mact" style="margin-top:10px"><button class="btn pri" id="addHere">Add a new player</button></div>
+    <div class="res" id="swList" style="margin-top:10px">${list.length?list.map(p=>{const at=seatOf(p.id);return `<button class="ri" data-k="${esc(p.id)}" ${at===i?'disabled style="opacity:.5"':''}>${p.art?`<img src="${esc(p.art)}" alt="">`:'<span class="ph"></span>'}<span style="overflow:hidden;flex:1"><span class="t">${esc(p.name)}</span><small>${at===i?'Already in this seat':at>=0?'In seat '+(at+1)+' · will swap':(p.theme?'♪ '+esc(p.theme.title):'No music')}</small></span></button>`}).join(''):'<div class="cur none">No players yet. Add your first one.</div>'}</div>
+    <div class="mact"><button class="btn" id="doneB">Cancel</button>${cur&&!game?'<button class="btn" id="clrB">Empty this seat</button>':''}</div>`);
+  $('#doneB').onclick=closeModal;
+  $('#addHere').onclick=()=>editPlayer(null,i);
+  const cl=$('#clrB');if(cl)cl.onclick=()=>{row.pid='';savePod();closeModal();refresh()};
+  $('#swList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;closeModal();loadInto(b.dataset.k,i)};
+}
+function openProfiles(){
+  openModal(`<h3>Players</h3>
+    <p class="note">Add your regulars once, with their name, music and background art. Then seat them in the pod.</p>
+    <div class="mact" style="margin-top:12px"><button class="btn pri" id="addP">Add player</button></div>
+    <div id="plist" style="margin-top:8px"></div>
+    <span class="lbl" style="margin-top:22px">Move to another device</span>
+    <p class="note" style="margin-top:0">A backup file holds your players, commanders, themes, pod and music rules. Restore it on your phone or another browser. Your Spotify sign-in isn't included, so tap Connect Spotify again there.</p>
+    <div class="mact" style="margin-top:10px"><button class="btn" id="expB">Download backup</button><label class="btn filebtn">Restore backup<input type="file" id="impI" accept=".json,application/json"></label></div>
+    <div class="mact"><button class="btn" id="doneB">Done</button></div>`);
+  $('#addP').onclick=()=>editPlayer(null,null);
+  $('#doneB').onclick=closeModal;
+  $('#expB').onclick=exportBackup;
+  $('#impI').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=''};
+  renderProfiles();
+}
+function renderProfiles(){
+  const el=$('#plist');if(!el)return;
+  const list=Object.values(profiles).sort((a,b)=>a.name.localeCompare(b.name));
+  if(!list.length){el.innerHTML='<div class="cur none">No players yet. Tap Add player to create your first one.</div>';return}
+  el.innerHTML=list.map(p=>`<div class="prof" data-k="${esc(p.id)}">
+      <div class="hd"><span class="row" style="flex-wrap:nowrap;min-width:0"><span class="thumb" style="${p.art?'background-image:url(&quot;'+esc(p.art)+'&quot;)':''}"></span><span style="overflow:hidden"><b style="display:block">${esc(p.name)}</b><small style="color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.theme?'♪ '+esc(p.theme.title):'No music'}</small></span></span><button class="btn sm" data-edit>Edit</button></div>
+      <div class="row"><span class="note" style="margin:0">Put in seat</span>${Array.from({length:S.count},(_,i)=>`<button class="seatb" style="--seat:${SEATC[i]}" data-seat="${i}" aria-pressed="${pod.rows[i].pid===p.id}" aria-label="Put ${esc(p.name)} in seat ${i+1}">${i+1}</button>`).join('')}</div>
+    </div>`).join('');
+  el.onclick=e=>{
+    const pr=e.target.closest('.prof');if(!pr)return;const k=pr.dataset.k;
+    const sb=e.target.closest('[data-seat]');
+    if(sb){loadInto(k,+sb.dataset.seat);return}
+    if(e.target.closest('[data-edit]'))editPlayer(k,null);
+  };
+}
+function exportBackup(){
+  const settings=Object.assign({},S);
+  const data={app:'battle-music',v:2,exported:new Date().toISOString(),settings,lib,profiles,pod};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='battle-music-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+  toast('Backup downloaded');
+}
+async function importBackup(file){
+  let d;try{d=JSON.parse(await file.text())}catch(e){d=null}
+  if(!d||d.app!=='battle-music'){toast("That file isn't a Battle Music backup");return}
+  Object.assign(lib,d.lib||{});
+  Object.entries(d.profiles||{}).forEach(([k,p])=>{if(p&&p.name)profiles[k]=Object.assign({art:'',artCard:'',theme:null},p,{id:k})});
+  if(d.pod&&Array.isArray(d.pod.rows)){
+    pod=emptyPod();
+    d.pod.rows.slice(0,6).forEach((r,i)=>{pod.rows[i]={pid:profiles[r.pid]?r.pid:'',cmdr:lib[r.cmdr]?r.cmdr:'',cmdr2:lib[r.cmdr2]?r.cmdr2:'',p2:!!(r.p2&&lib[r.cmdr2])}});
+  }
+  const st=d.settings||{};
+  ['startLife','count','layout','randomFirst','turnMode','dip','bg','device'].forEach(k=>{if(k in st)S[k]=st[k]});
+  if(S.turnMode==='whole')S.turnMode='song';
+  if(!S.clientId&&st.clientId)S.clientId=st.clientId;
+  saveLib();saveProfiles();savePod();saveS();
+  renderSetup();renderProfiles();
+  toast('Backup restored: '+Object.keys(d.profiles||{}).length+' players');
 }
 
 /* ================= game ================= */
 function newGame(){
   const n=S.count;
-  game={players:pod.rows.slice(0,n).map(r=>({name:r.name||'Player',cmdr:r.cmdr||'',life:S.startLife,poison:0,cd:{}})),active:0,first:0,turn:1,round:1,clock:null};
+  game={players:pod.rows.slice(0,n).map(r=>({pid:r.pid,name:pname(r.pid)||'Player',cmdr:r.cmdr||'',cmdr2:r.p2?(r.cmdr2||''):'',life:S.startLife,poison:0,cd:{}})),active:0,first:0,turn:1,round:1,clock:null,startLife:S.startLife};
   if(S.randomFirst)game.active=game.first=Math.floor(Math.random()*n);
   ensureClock();
   hist=[];Object.keys(positions).forEach(k=>delete positions[k]);store.set('pos',positions);
@@ -667,12 +1513,13 @@ const fmtClock=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floo
 function tickClock(){
   if(!built||!game||!game.clock||$('#game').hidden)return;
   const b=$('#tmB');if(b){b.classList.toggle('paused',!!game.clock.pausedAt);$('#tmT').textContent=fmtClock(curElapsed());$('#tmG').textContent=game.clock.pausedAt?'Paused':'Game '+fmtClock(gameTotal());b.setAttribute('aria-label',game.clock.pausedAt?'Resume turn timer':'Pause turn timer')}
-  const t=$(`.tile[data-i="${game.active}"] .tm`);if(t)t.innerHTML='<span class="lg">Time </span>'+fmtClock(playerTotal(game.active));
+  const t=$(`.tile[data-i="${game.active}"] .tm`);if(t)t.innerHTML=IC.clock+'<b>'+fmtClock(playerTotal(game.active))+'</b>';
+  {const eb=$(`.tile[data-i="${game.active}"] .ett`);if(eb)eb.textContent=fmtClock(playerTotal(game.active))}
 }
 setInterval(tickClock,1000);
 function turnChanged(){saveGame();updateBoard();restartSting();sync();if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}}
 function undo(){
-  if(!hist.length)return;const prevA=game.active;game=JSON.parse(hist.pop());saveGame();updateBoard();
+  if(!hist.length)return;const prevA=game.active;const rots=game.players.map(p=>p.rot);game=JSON.parse(hist.pop());game.players.forEach((p,x)=>{if(rots[x]!=null)p.rot=rots[x]});saveGame();updateBoard();
   if(game.active!==prevA){restartSting();sync()}
 }
 const deltas={};
@@ -689,6 +1536,74 @@ function seatPlacement(n,layout){
   for(let k=0;k<bot;k++)out.push({row:2,col:6-(k+1)*bs+1,span:bs,flip:false});
   return out;
 }
+/* per-seat card rotation */
+let arrange=false;
+function defaultRot(i){const n=game.players.length;const saved=S.rot&&S.rot[S.layout+n];if(saved&&saved[i]!=null)return saved[i];const q=seatPlacement(n,S.layout)[i];return q&&q.flip?180:0}
+function rotOf(i){const p=game.players[i];return p.rot!=null?p.rot:defaultRot(i)}
+function applyRot(i){const t=$(`.tile[data-i="${i}"]`);if(!t)return;const r=rotOf(i);t.style.setProperty('--rot',r+'deg');t.classList.toggle('side',r%180!==0)}
+function rotate(i){
+  const p=game.players[i];const r=rotOf(i);
+  p.rot=r+90; /* keep counting up so the turn animates the short way round */
+  applyRot(i);saveGame();
+  const n=game.players.length,k=S.layout+n;S.rot=S.rot||{};const arr=S.rot[k]||game.players.map((_,x)=>defaultRot(x));
+  arr[i]=p.rot%360;S.rot[k]=arr;saveS();
+}
+function setArrange(on){arrange=on;$('#board').classList.toggle('arrange',on);updateHub();if(on)toast('Tap the arrow on a card to turn it. Tap Done when every card faces its player.')}
+/* ===== v2: poster colourways and ornamental frames =====
+   Each card is a flat poster field taken from its commander's first colour; the second colour tints the frame.
+   Card art sits inside one of three ornamental frames (nouveau, arch, pill), assigned by seat. */
+const FIELD={W:['#ECE18C','#17130f'],U:['#8FB9D6','#14171a'],B:['#2B2430','#EADFCF'],R:['#D9452F','#170c0a'],G:['#3C9A5B','#0c1a11'],C:['#BDB5A8','#17130f']};
+function colourway(c,out){
+  const cols=c&&c.colors&&c.colors.length?c.colors:['C'];const [f,k]=FIELD[cols[0]]||FIELD.C;
+  const sec=cols.find(x=>x!==cols[0]);
+  const a=sec?`color-mix(in srgb,${FIELD[sec][0]} 78%,${k})`:`color-mix(in srgb,${k} 42%,${f})`;
+  return out?{f:'#151311',k:'#8d857a',a:'#3a352f'}:{f,k,a};
+}
+const BURST=(()=>{let d='';for(let j=0;j<32;j++){const r=j%2?34:96,t=j*Math.PI/16-Math.PI/2;d+=(j?'L':'M')+(r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1)}return d+'Z'})();
+const spark=(x,y,r)=>{const q=r*.2;return `<path class="sp" d="M${x} ${y-r}L${x+q} ${y-q}L${x+r} ${y}L${x+q} ${y+q}L${x} ${y+r}L${x-q} ${y+q}L${x-r} ${y}L${x-q} ${y-q}Z"/>`};
+const mirrorX=g=>`<g>${g}</g><g transform="translate(400 0) scale(-1 1)">${g}</g>`;
+const mirrorY=g=>`<g>${g}</g><g transform="translate(0 300) scale(1 -1)">${g}</g>`;
+const FRAMES={
+  nouveau:{win:'M86 40H314Q316 56 334 60V240Q316 244 314 260H86Q84 244 66 240V60Q84 56 86 40Z',
+    orn:`<path class="o2" d="M78 28H322Q325 49 346 52V248Q325 251 322 272H78Q75 251 54 248V52Q75 49 78 28Z"/>
+      <path class="o1" d="M70 18H330Q334 41 356 44V256Q334 259 330 282H70Q66 259 44 256V44Q66 41 70 18Z"/>
+      ${mirrorY(mirrorX(`<path class="o1" d="M70 18C46 20 30 8 36 -2C42 -10 56 -4 52 4C50 9 43 8 44 3"/><path class="o2t" d="M44 44C30 46 20 34 26 26C31 20 40 24 37 30"/>`))}
+      ${mirrorY(`<path class="o1" d="M160 18C172 0 228 0 240 18"/><path class="o2t" d="M176 18C184 8 216 8 224 18"/><circle class="sp" cx="200" cy="4" r="5"/>`)}
+      ${mirrorX(`<path class="o1" d="M30 80C16 112 42 136 30 160S20 204 32 226"/><path class="o2t" d="M22 96C12 120 30 140 22 160"/>`)}`},
+  arch:{win:'M82 288V156A118 118 0 0 1 318 156V288Z',
+    orn:`<path class="o1" d="M70 296V156A130 130 0 0 1 330 156V296"/><path class="o2" d="M60 296V156A140 140 0 0 1 340 156V296" />
+      <path class="o1" d="M16 296H384"/><path class="ol" d="M92 280V156A108 108 0 0 1 308 156V280"/>
+      ${spark(200,4,11)}${spark(30,156,12)}${spark(370,156,12)}${spark(16,296,5)}${spark(384,296,5)}`},
+  pill:{win:'M86 126A114 114 0 0 1 314 126V174A114 114 0 0 1 86 174Z',
+    orn:`<path class="o1" d="M74 126A126 126 0 0 1 326 126V174A126 126 0 0 1 74 174Z"/><path class="o2" d="M62 126A138 138 0 0 1 338 126V174A138 138 0 0 1 62 174Z"/>
+      <path class="o1" d="M14 150H52M348 150H386"/>${spark(10,150,9)}${spark(390,150,9)}${spark(200,-6,8)}${spark(200,306,8)}
+      <path class="ol" d="M98 126A102 102 0 0 1 302 126V174A102 102 0 0 1 98 174Z"/>`}
+};
+const FRAME_ORDER=['nouveau','arch','pill'];
+/* v3: sample the art so the name and life total pick dark or cream ink.
+   Regions match where the text sits: name = top-left, number = centre. Falls back to cream ink if the image can't be read. */
+const TONES=new Map();
+function artTone(url){
+  if(TONES.has(url))return TONES.get(url);
+  const pr=new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';
+    im.onload=()=>{try{const W=48,H=30,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});
+        /* same crop as background-size:cover, position centre 30% */
+        const sc=Math.max(W/im.width,H/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(W-dw)/2,(H-dh)*.3,dw,dh);
+        const lum=(x0,y0,w,h)=>{const d=x.getImageData(x0,y0,w,h).data;let s=0;for(let k=0;k<d.length;k+=4)s+=(.2126*d[k]+.7152*d[k+1]+.0722*d[k+2])/255;return s/(d.length/4)};
+        res({n:lum(0,0,W*.55|0,H*.28|0)>.58?'l':'d',m:lum(W*.3|0,H*.22|0,W*.4|0,H*.56|0)>.58?'l':'d'})}catch(e){res({n:'d',m:'d'})}};
+    im.onerror=()=>res({n:'d',m:'d'});im.src=url});
+  TONES.set(url,pr);return pr;
+}
+function frameSVG(i,style,art,glyph){
+  const F=FRAMES[style],id='fw'+i;
+  const inside=art?`<image class="wimg" href="${esc(art)}" x="-20" y="-20" width="440" height="340" preserveAspectRatio="xMidYMid slice"/><rect x="-20" y="-20" width="440" height="340" fill="url(#${id}s)"/>`
+    :`<g class="wglyph" transform="translate(146 96) scale(3.4)"><path d="${MANA[glyph]||MANA.C}"/></g>`;
+  return `<svg viewBox="-6 -8 412 316" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="${id}"><path d="${F.win}"/></clipPath>
+    <radialGradient id="${id}s" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".7" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+    <g clip-path="url(#${id})"><rect class="wbg" x="-20" y="-20" width="440" height="340"/>${inside}</g>
+    <path class="wl" d="${F.win}"/>${F.orn}</svg>`;
+}
+/* poison veins: branching paths that grow in from the card's edges */
 function buildBoard(){
   const n=game.players.length,pl=seatPlacement(n,S.layout),b=$('#board');
   const upright=S.layout==='upright';
@@ -696,35 +1611,147 @@ function buildBoard(){
   if(upright){const r=pl[0].rows;rowsCss=`auto repeat(${r},minmax(0,1fr))`}
   b.style.gridTemplateRows=upright?rowsCss:'';
   b.innerHTML=game.players.map((p,i)=>{const q=pl[i];const row=upright?q.row+2:q.row+1+(q.row===2?0:0);
-    return `<div class="tile${q.flip?' flip':''}" data-i="${i}" style="grid-row:${upright?row:(q.row===0?1:3)};grid-column:${q.col}/span ${q.span}">
+    return `<div class="tile" data-i="${i}" style="grid-row:${upright?row:(q.row===0?1:3)};grid-column:${q.col}/span ${q.span}">
     <div class="inner"><div class="art"></div>
+      <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true"><path d="${BURST}"/></svg>
+      <div class="frame" aria-hidden="true"></div>
       <div class="who"><b></b><span></span></div>
-      <button class="zone minus" aria-label="Lose 1 life">−</button><button class="zone plus" aria-label="Gain 1 life">+</button>
-      <div class="life"><span class="lv"></span><span class="dl"></span></div>
-      <div class="outlbl">Out</div>
-      <button class="endturn">End turn</button>
-      <div class="foot"><button class="tag pz"></button><button class="tag cd">Cmdr dmg</button><span class="tag tm"></span><span class="np"></span></div>
+      <span class="idx" aria-hidden="true"><small>Seat</small>${String(i+1).padStart(2,'0')}</span>
+      <button class="zone minus" aria-label="Lose 1 life"><i>−</i></button><button class="zone plus" aria-label="Gain 1 life"><i>+</i></button>
+      <div class="life"><svg class="cdring" viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle class="bar" cx="50" cy="50" r="46" pathLength="1"/></svg><span class="lv"></span><span class="dl"></span><span class="cdlbl"></span></div>
+      <div class="outlbl">Fallen</div>
+      <div class="crown" aria-hidden="true"><svg viewBox="0 0 64 42"><path d="M7 33 10 11l12 12L32 4l10 19 12-12 3 22Z" fill="rgba(236,208,143,.14)" stroke="#ecd08f" stroke-width="2" stroke-linejoin="round"/><path d="M7 39h50" stroke="#ecd08f" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="4" r="2.4" fill="#ecd08f"/><circle cx="10" cy="11" r="1.8" fill="#ecd08f"/><circle cx="54" cy="11" r="1.8" fill="#ecd08f"/></svg></div>
+      
+      <button class="rotb" aria-label="Rotate this card">${ICON.rot}</button>
+      <div class="ttab"><span class="tm" aria-label="Turn time"></span><button class="endturn" aria-label="End turn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><b class="ett">0:00</b><span class="etl">End turn</span></button></div><div class="tray" role="group" hidden></div><div class="foot"><button class="tag pz" aria-expanded="false"></button><span class="cds"></span></div><span class="np"></span>
     </div></div>`}).join('')+
     `<div id="hub" style="grid-row:${upright?1:2}"><button class="hb" id="undoB" aria-label="Undo">${ICON.undo}</button><button class="tmr" id="tmB"><b id="tmT">0:00</b><small id="tmG"></small></button><button id="passB"><small id="turnN"></small><span>Pass turn</span></button><button class="hb" id="musB" aria-label="Pause music"></button><button class="hb" id="menuB" aria-label="Menu">${ICON.menu}</button><div id="npl"></div></div>`;
-  built=true;updateBoard();
+  built=true;game.players.forEach((_,i)=>applyRot(i));updateBoard();
 }
+/* v3: hairline frames drawn just outside each card, sparkles where frames meet, seat label knocked out of the top line */
+    function drawOrnOld(){
+      const b=$('#board');if(!b||!b.querySelector('.tile'))return;
+      let o=$('#orn',b);if(!o){o=document.createElementNS('http://www.w3.org/2000/svg','svg');o.id='orn';o.setAttribute('aria-hidden','true');b.append(o)}
+      const br=b.getBoundingClientRect(),W=b.clientWidth,H=b.clientHeight,O=6,pts=[];let rects='',labs='';
+      o.setAttribute('width',W);o.setAttribute('height',H);o.setAttribute('viewBox',`0 0 ${W} ${H}`);
+      b.querySelectorAll('.tile').forEach(t=>{const r=t.getBoundingClientRect(),i=+t.dataset.i;
+        const x=r.left-br.left-b.clientLeft-O,y=r.top-br.top-b.clientTop-O,w=r.width+O*2,h=r.height+O*2;
+        rects+=`<rect data-i="${i}" class="ofr${i===game.active?' act':''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="20"/>`;
+        const lab=`SEAT ${String(i+1).padStart(2,'0')}`,lw=lab.length*7+14;
+        labs+=`<rect class="ok" x="${x+34}" y="${y-5}" width="${lw}" height="10"/><text class="ot" x="${x+41}" y="${y+3}">${lab}</text>`;
+        labs+=`<rect class="ok" x="${x+w/2-7}" y="${y+h-5}" width="14" height="10"/><path class="os" d="M${x+w/2} ${y+h-4}l3 4-3 4-3-4z"/>`;
+        for(const [cx,cy] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]]){const q=pts.find(p=>Math.hypot(p.x/p.n-cx,p.y/p.n-cy)<26);if(q){q.x+=cx;q.y+=cy;q.n++}else pts.push({x:cx,y:cy,n:1})}
+      });
+      const spark=(x,y,r)=>{const q=r*.18;return `<path class="os" d="M${x} ${y-r}L${x+q} ${y-q}L${x+r} ${y}L${x+q} ${y+q}L${x} ${y+r}L${x-q} ${y+q}L${x-r} ${y}L${x-q} ${y-q}Z"/>`};
+      o.innerHTML=rects+labs+pts.map(p=>spark(p.x/p.n,p.y/p.n,p.n>1?10:7)).join('');
+    }
+    {const _bb=buildBoard;buildBoard=function(){_bb();requestAnimationFrame(drawOrn)}}
+    addEventListener('load',()=>{const b=$('#board');if(b&&window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(drawOrn)).observe(b)});
+    /* v3: small icons for the bottom tab and the turn clock */
+const IC={
+  psn:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.2"/><path d="M12 2.5v19"/></svg>',
+  cmdr:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l10 10M20 4L10 14M7.5 16.5l-3 3M16.5 16.5l3 3M5.5 13.5l5 5M18.5 13.5l-5 5"/></svg>',
+  clock:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>'
+};
+/* v3: poison and commander damage open a tray on the card itself, just above the chip tab */
+let tray={i:-1,kind:''},swallowClick=false;
+function traySources(i){const out=[];game.players.forEach((q,j)=>{if(j===i)return;const list=seatCmdrs(q);
+  if(!list.length)out.push({key:String(j),name:gname(q),sub:'',j});
+  else list.forEach((x,n)=>out.push({key:n?j+'b':String(j),name:shortName(x.c.name),sub:gname(q)+(list.length>1?' · partner':''),j}))});return out}
+function renderTray(i){
+  const t=$(`.tile[data-i="${i}"]`);if(!t)return;const el=$('.tray',t),foot=$('.foot',t),pz=$('.pz',t);const open=tray.i===i;
+  el.hidden=!open;foot.classList.toggle('open',open);pz.setAttribute('aria-expanded',open&&tray.kind==='pz'?'true':'false');
+  $$('.cd',t).forEach(b=>b.setAttribute('aria-expanded',open&&tray.kind==='cd'?'true':'false'));
+  if(!open){el.innerHTML='';return}
+  const p=game.players[i];const step=(a,key,v,label)=>`<span class="stepper"><button data-a="${a}" ${key!=null?`data-j="${key}"`:''} data-d="-1" aria-label="Less ${label}">−</button><b>${v}</b><button data-a="${a}" ${key!=null?`data-j="${key}"`:''} data-d="1" aria-label="More ${label}">+</button></span>`;
+  let rows='';
+  if(tray.kind==='pz')rows=`<div class="trow"><span class="tname">${IC.psn}Poison<small>10 is lethal</small></span>${step('pz',null,p.poison,'poison')}</div>`;
+  else rows=traySources(i).map(o=>`<div class="trow"><span class="tname"><i class="sdot" style="--atk:${SEATC[o.j]||'#8e9099'}"></i>${esc(o.name)}<small>${esc(o.sub)}</small></span>${step('cd',o.key,p.cd[o.key]||0,'damage from '+esc(o.name))}</div>`).join('')||'<div class="trow"><span class="tname">No other players</span></div>';
+  el.innerHTML=`<div class="thead"><span>${tray.kind==='pz'?'Poison counters':'Commander damage'} · life ${p.life}</span><button class="tmore" data-a="more">Details</button></div>${rows}`;
+  el.style.bottom=foot.offsetHeight+'px';
+}
+function toggleTray(i,kind){const was=tray.i;tray=(tray.i===i&&tray.kind===kind)?{i:-1,kind:''}:{i,kind};if(was>=0&&was!==i)renderTray(was);renderTray(i)}
+function closeTray(){const was=tray.i;tray={i:-1,kind:''};if(was>=0)renderTray(was)}
+function trayAct(i,b){const p=game.players[i];const a=b.dataset.a;
+  if(a==='more'){closeTray();openPlayer(i);return}
+  const d=+b.dataset.d;if(!d)return;
+  if(a==='pz'){const nv=Math.max(0,p.poison+d);if(nv===p.poison)return;pushBurst('p'+i);p.poison=nv}
+  if(a==='cd'){const j=b.dataset.j;const cur=p.cd[j]||0;const nv=Math.max(0,cur+d);if(nv===cur)return;pushBurst('c'+i+'-'+j);p.cd[j]=nv;p.life-=(nv-cur)}
+  buzz();saveGame();updateTile(i)}
+{const _b2=buildBoard;buildBoard=function(){tray={i:-1,kind:''};_b2()}}
+/* v3: frames in the gutters, with the player's name and commander knocked out of the frame line on the side
+   that is "up" for that player (follows card rotation). */
+const ORN_MEASURE=document.createElement('canvas').getContext('2d');
+function ornLabel(i){const p=game.players[i];const c=cmdrView(p);return {name:(gname(p)||'Player').toUpperCase(),cmdr:c?String(c.name).toUpperCase():''}}
+function drawOrn(){
+  const b=$('#board');if(!b||!b.querySelector('.tile'))return;
+  let o=$('#orn',b);if(!o){o=document.createElementNS('http://www.w3.org/2000/svg','svg');o.id='orn';o.setAttribute('aria-hidden','true');b.append(o)}
+  const br=b.getBoundingClientRect(),W=b.clientWidth,H=b.clientHeight,O=6,pts=[];let rects='',labs='',htm='';
+  const small=W<520,fs=small?8.5:10;
+  let ol=$('#ornl',b);if(!ol){ol=document.createElement('div');ol.id='ornl';ol.setAttribute('aria-hidden','true');b.append(ol)}
+  o.setAttribute('width',W);o.setAttribute('height',H);o.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  b.querySelectorAll('.tile').forEach(t=>{const i=+t.dataset.i;const r0=t.getBoundingClientRect();
+    /* use the untransformed layout box: the card itself never rotates, only its contents */
+    const x=r0.left-br.left-b.clientLeft-O,y=r0.top-br.top-b.clientTop-O,w=r0.width+O*2,h=r0.height+O*2;
+    const act=i===game.active,out=isOut(game.players[i]);
+    rects+=`<rect data-i="${i}" class="ofr${act?' act':''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="20"/>`;
+    const rot=((rotOf(i)%360)+360)%360;const edge=(rot===90||rot===270)?h:w;
+    const L=ornLabel(i);
+    const A={0:[x+34,y,0],90:[x+w,y+34,90],180:[x+w-34,y+h,180],270:[x,y+h-34,270]}[rot]||[x+34,y,0];
+    const N={0:[x+w/2,y+h,0],90:[x,y+h/2,90],180:[x+w/2,y,180],270:[x+w,y+h/2,270]}[rot]||[x+w/2,y+h,0];
+    htm+=`<div class="olab${act?' act':''}${out?' out':''}" style="left:${A[0]}px;top:${A[1]}px;transform:translateY(-50%) rotate(${A[2]}deg);max-width:${Math.max(40,edge-68)}px;font-size:${fs}px"><span class="on">${esc(L.name)}</span>${L.cmdr?`<span class="oc"><i>·</i>${esc(L.cmdr)}</span>`:''}</div>`;
+    labs+=`<g transform="translate(${N[0]} ${N[1]}) rotate(${N[2]})"><rect class="ok" x="-7" y="-5" width="14" height="10"/><path class="os" d="M0 -4l3 4-3 4-3-4z"/></g>`;
+    for(const [cx,cy] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]]){const q=pts.find(p=>Math.hypot(p.x/p.n-cx,p.y/p.n-cy)<26);if(q){q.x+=cx;q.y+=cy;q.n++}else pts.push({x:cx,y:cy,n:1})}
+  });
+  const spark=(x,y,r)=>{const q=r*.18;return `<path class="os" d="M${x} ${y-r}L${x+q} ${y-q}L${x+r} ${y}L${x+q} ${y+q}L${x} ${y+r}L${x-q} ${y+q}L${x-r} ${y}L${x-q} ${y-q}Z"/>`};
+  o.innerHTML=rects+labs+pts.map(p=>spark(p.x/p.n,p.y/p.n,p.n>1?10:7)).join('');
+  ol.innerHTML=htm;
+}
+{const _ar=applyRot;applyRot=function(i){_ar(i);if(built)requestAnimationFrame(drawOrn)}}
+const ORN_KEYS={};
 function updateTile(i){
-  const t=$(`.tile[data-i="${i}"]`);if(!t)return;const p=game.players[i];const c=lib[p.cmdr];
+  const t=$(`.tile[data-i="${i}"]`);if(!t)return;const p=game.players[i];const c=cmdrView(p);const pr=profiles[p.pid];
   t.classList.toggle('active',i===game.active);t.classList.toggle('out',isOut(p));
-  $('.art',t).style.setProperty('--grad',gradFor(c));
-  $('.who b',t).textContent=p.name;$('.who span',t).textContent=c?c.name:'';
-  $('.lv',t).textContent=p.life;
+  {const fr=document.querySelector(`#orn rect[data-i="${i}"]`);if(fr)fr.classList.toggle('act',i===game.active)}
+  {const out=isOut(p),cw=colourway(c,out),art=(pr&&pr.art)||(c&&c.art)||'',st=FRAME_ORDER[i%3],gl=(c&&c.colors&&c.colors[0])||'C';
+   t.style.setProperty('--f',cw.f);t.style.setProperty('--k',cw.k);t.style.setProperty('--a',cw.a);t.classList.toggle('hasart',!!art);t.classList.toggle('dark',cw.f==='#2B2430'||out);
+   const ar=$('.art',t),key=art+'|'+gl;
+   if(ar.dataset.k!==key){ar.dataset.k=key;
+     ar.style.backgroundImage=art?`url("${art.replace(/"/g,'')}")`:'';
+     ar.innerHTML=art?'':`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${MANA[gl]||MANA.C}"/></svg>`;
+     if(art)artTone(art).then(tn=>{t.dataset.tn=tn.n;t.dataset.tm=tn.m});
+     else{const lt=cw.f!=='#2B2430'&&!out?'l':'d';t.dataset.tn=lt;t.dataset.tm=lt}}}
+  $('.who b',t).textContent=pr?pr.name:p.name;$('.who span',t).innerHTML=c?(c.colors&&c.colors.length?'<span class="wpips">'+c.colors.map(x=>manaSym(x)).join('')+'</span>':'')+esc(c.name):'';
+  $('.lv',t).textContent=p.life;markWinner();
+  {const L=ornLabel(i),k=L.name+'|'+L.cmdr+'|'+(i===game.active)+'|'+isOut(p);if(ORN_KEYS[i]!==k){ORN_KEYS[i]=k;requestAnimationFrame(drawOrn)}}
+  {const start=game.startLife||S.startLife||40;const d=Math.min(1,Math.max(0,(start-p.life)/start));const inner=$('.inner',t);inner.style.setProperty('--danger',d.toFixed(3));inner.style.setProperty('--glow',(d**1.5).toFixed(3))}
   const dl=deltas[i],de=$('.dl',t);
   if(dl&&dl.v){de.textContent=(dl.v>0?'+':'−')+Math.abs(dl.v);de.className='dl show '+(dl.v>0?'pos':'neg')}else de.className='dl';
-  const pz=$('.pz',t);pz.innerHTML='<span class="lg">Poison</span><span class="sh">Psn</span> '+p.poison;pz.classList.toggle('hot',p.poison>0);
-  const cdMax=Math.max(0,...Object.values(p.cd));const cd=$('.cd',t);cd.innerHTML='Cmdr<span class="lg"> dmg</span>'+(cdMax?' '+cdMax:'');cd.classList.toggle('hot',cdMax>0);
-  $('.np',t).textContent=c&&c.theme?'♪ '+c.theme.title:'';
-  if(game.clock)$('.tm',t).innerHTML='<span class="lg">Time </span>'+fmtClock(playerTotal(i));
+  const pz=$('.pz',t);if(p.poison>0){pz.innerHTML=IC.psn+'<span class="lg">Poison</span><span class="sh">Psn</span> '+p.poison;pz.classList.remove('ico')}else{pz.innerHTML=IC.psn;pz.classList.add('ico')}pz.setAttribute('aria-label',p.poison?`Poison ${p.poison}. Change poison`:'Add poison');pz.classList.toggle('tox',p.poison>0);
+  {$('.inner',t).style.setProperty('--tox',Math.min(1,p.poison/10).toFixed(2))}
+  {const srcs=Object.entries(p.cd).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+   $('.cds',t).innerHTML=srcs.length?srcs.map(([k,v])=>{const j=parseInt(k,10),q=game.players[j],cm=q?seatCmdrs(q)[k.endsWith('b')?1:0]:null;const nm=cm?chipName(cm.c.name):gname(q);
+     return `<button class="tag cd${v>=17?' hot':''}" style="--atk:${SEATC[j]||'#8e9099'}" aria-label="${esc(nm)}: ${v} commander damage"><i class="sdot"></i>${esc(nm)} ${v}</button>`}).join(''):`<button class="tag cd ico" aria-label="Add commander damage">${IC.cmdr}</button>`;}
+  {const inner=$('.inner',t);let best=null;Object.entries(p.cd).forEach(([k,v])=>{if(v>0&&(!best||v>best.v))best={k,v}});
+   inner.classList.toggle('cdon',!!(best&&best.v>=11));inner.classList.toggle('cdcrit',!!(best&&best.v>=17&&best.v<21));
+   if(best){const j=parseInt(best.k,10),q=game.players[j],cm=q?seatCmdrs(q)[best.k.endsWith('b')?1:0]:null;
+     inner.style.setProperty('--atk',SEATC[j]||'#c9aa6e');inner.style.setProperty('--cd',Math.min(1,best.v/21).toFixed(3));
+     $('.cdlbl',t).textContent=`${cm?shortName(cm.c.name):gname(q)} · ${Math.max(0,21-best.v)} to go`;}}
+  {const th=(c&&c.themed&&c.themed.c.theme)||(pr&&pr.theme);$('.np',t).textContent=th?'♪ '+th.title:'';}
+  if(game.clock){$('.tm',t).innerHTML=IC.clock+'<b>'+fmtClock(playerTotal(i))+'</b>';const eb=$('.ett',t);if(eb)eb.textContent=fmtClock(playerTotal(i))}
+  renderTray(i);
+}
+function markWinner(){
+  if(!game)return;
+  const alive=game.players.map((p,x)=>isOut(p)?-1:x).filter(x=>x>=0);
+  const w=game.players.length>1&&alive.length===1?alive[0]:-1;
+  $$('.tile').forEach(t=>{const on=+t.dataset.i===w;t.classList.toggle('winner',on);t.setAttribute('aria-label',on?gname(game.players[w])+' wins':'')});
 }
 function updateHub(){
   const u=$('#undoB');if(u)u.disabled=!hist.length;
-  const tn=$('#turnN');if(tn)tn.textContent='Round '+game.round+' · '+(game.players[game.active]||{}).name;
+  const tn=$('#turnN');if(tn)tn.textContent='Round '+game.round+' · '+gname(game.players[game.active]);
   const mb=$('#musB');if(mb){mb.innerHTML=M.paused?ICON.play:ICON.pause;mb.setAttribute('aria-label',M.paused?'Play music':'Pause music')}
+  const pb=$('#passB');if(pb){pb.querySelector('span').textContent=arrange?'Done rotating':'Pass turn';if(arrange)tn.textContent='Turn the cards to face each player'}
   updateNP();tickClock();
 }
 function updateNP(){
@@ -738,24 +1765,34 @@ function updateNP(){
 function updateBoard(){if(!built)return;game.players.forEach((_,i)=>updateTile(i));updateHub()}
 function refresh(){if(!$('#setup').hidden)renderRows(),renderBg();if(built&&game)updateBoard()}
 
-let hold={t:0,iv:0};
-function clearHold(){clearTimeout(hold.t);clearInterval(hold.iv)}
+let hold={t:0,iv:0,i:-1,d:0,held:false};
+function clearHold(){clearTimeout(hold.t);clearInterval(hold.iv);hold.i=-1;hold.held=false}
+const buzz=()=>{if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}};
 function bindBoard(){
   const b=$('#board');
   b.addEventListener('pointerdown',e=>{
-    const z=e.target.closest('.zone');if(!z)return;e.preventDefault();
+    if(tray.i>=0&&!e.target.closest('.tray,.pz,.cd')){closeTray();swallowClick=true;e.preventDefault();return}
+    const z=e.target.closest('.zone');if(!z||arrange)return;e.preventDefault();
     const i=+z.closest('.tile').dataset.i,d=z.classList.contains('plus')?1:-1;
-    addLife(i,d);clearHold();hold.t=setTimeout(()=>{hold.iv=setInterval(()=>addLife(i,d),110)},450);
+    clearHold();hold.i=i;hold.d=d;
+    /* tap = 1 on release; press and hold = 10 now, then 10 more every 0.6 s */
+    hold.t=setTimeout(()=>{hold.held=true;addLife(i,d*10);buzz();hold.iv=setInterval(()=>{addLife(i,d*10);buzz()},600)},450);
   });
-  ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,clearHold));
+  document.addEventListener('pointerup',()=>{if(hold.i>=0&&!hold.held)addLife(hold.i,hold.d);clearHold()});
+  document.addEventListener('pointercancel',clearHold);
   b.addEventListener('contextmenu',e=>e.preventDefault());
   b.addEventListener('click',e=>{
     const t=e.target.closest('.tile');const i=t?+t.dataset.i:-1;
-    const z=e.target.closest('.zone');if(z&&e.detail===0){addLife(i,z.classList.contains('plus')?1:-1);return}
+    const z=e.target.closest('.zone');if(z&&e.detail===0&&!arrange){addLife(i,z.classList.contains('plus')?1:-1);return}
+    if(e.target.closest('.rotb')){if(i>=0)rotate(i);return}
+    if(arrange&&t)return;
     if(e.target.closest('.endturn')){if(i===game.active)pass();return}
-    if(e.target.closest('.pz')||e.target.closest('.cd')){openPlayer(i);return}
+    if(swallowClick){swallowClick=false;return}
+    {const tb=e.target.closest('.tray button');if(tb){trayAct(i,tb);return}if(e.target.closest('.tray'))return}
+    if(e.target.closest('.pz')){toggleTray(i,'pz');return}
+    if(e.target.closest('.cd')){toggleTray(i,'cd');return}
     const id=e.target.closest('button')&&e.target.closest('button').id;
-    if(id==='passB')pass();
+    if(id==='passB'){if(arrange)setArrange(false);else pass()}
     if(id==='undoB')undo();
     if(id==='musB'){M.paused=!M.paused;M.err='';updateHub();if(!M.paused)restartSting();sync()}
     if(id==='menuB')openMenu();
@@ -764,31 +1801,37 @@ function bindBoard(){
   });
 }
 function openPlayer(i){
-  const p=game.players[i];const c=lib[p.cmdr];
-  const others=game.players.map((q,j)=>({q,j})).filter(o=>o.j!==i);
-  openModal(`<h3>${esc(p.name)}</h3><p class="note">${c?esc(c.name):'No commander'} · Life <b id="plv">${p.life}</b></p>
+  const p=game.players[i];const c=cmdrView(p);
+  const sources=[];
+  game.players.forEach((q,j)=>{if(j===i)return;const list=seatCmdrs(q);
+    if(!list.length)sources.push({key:String(j),name:'their commander',q});
+    else list.forEach((x,n)=>sources.push({key:n?j+'b':String(j),name:x.c.name,q,partner:list.length>1}));});
+  openModal(`<h3>${esc(gname(p))}</h3><p class="note">${c?esc(c.name):'No commander'} · Life <b id="plv">${p.life}</b></p>
     <div class="cnt"><span>Poison counters</span><span class="stepper"><button data-a="pz" data-d="-1">−</button><b id="pzv">${p.poison}</b><button data-a="pz" data-d="1">+</button></span></div>
-    ${others.map(o=>{const oc=lib[o.q.cmdr];return`<div class="cnt"><span>Damage from ${esc(oc?oc.name:'commander')}<small style="display:block;color:var(--dim)">${esc(o.q.name)} · also changes life</small></span><span class="stepper"><button data-a="cd" data-j="${o.j}" data-d="-1">−</button><b id="cd${o.j}">${p.cd[o.j]||0}</b><button data-a="cd" data-j="${o.j}" data-d="1">+</button></span></div>`}).join('')}
-    <div class="mact"><button class="btn pri" id="doneB">Done</button>${i!==game.active?'<button class="btn" id="mkA">Make it their turn</button>':''}${c?'<button class="btn" id="artB">Change background art</button>':''}</div>`);
+    <span class="lbl">Commander damage taken (21 from any one commander is lethal)</span>
+    ${sources.map(o=>`<div class="cnt"><span>${esc(o.name)}<small style="display:block;color:var(--dim)">${esc(gname(o.q))}${o.partner?' · partner':''} · also changes life</small></span><span class="stepper"><button data-a="cd" data-j="${o.key}" data-d="-1" aria-label="Less damage from ${esc(o.name)}">−</button><b id="cd-${o.key}">${p.cd[o.key]||0}</b><button data-a="cd" data-j="${o.key}" data-d="1" aria-label="More damage from ${esc(o.name)}">+</button></span></div>`).join('')}
+    <div class="mact"><button class="btn pri" id="doneB">Done</button>${i!==game.active?'<button class="btn" id="mkA">Make it their turn</button>':''}<button class="btn" id="swapB">Swap player</button>${profiles[p.pid]?'<button class="btn" id="artB">Edit player</button>':''}</div>`);
   $('#mod').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.id==='doneB'){closeModal();$('#mod').onclick=null;return}
     if(b.id==='mkA'){setActive(i);closeModal();$('#mod').onclick=null;return}
-    if(b.id==='artB'){openArt(p.cmdr);return}
+    if(b.id==='artB'){editPlayer(p.pid,null);return}
+    if(b.id==='swapB'){openSwap(i);return}
     const d=+b.dataset.d;if(!d)return;
     if(b.dataset.a==='pz'){pushBurst('p'+i);p.poison=Math.max(0,p.poison+d);$('#pzv').textContent=p.poison}
-    if(b.dataset.a==='cd'){const j=+b.dataset.j;const cur=p.cd[j]||0;const nv=Math.max(0,cur+d);if(nv===cur)return;pushBurst('c'+i+'-'+j);p.cd[j]=nv;p.life-=(nv-cur);$('#cd'+j).textContent=nv;$('#plv').textContent=p.life}
+    if(b.dataset.a==='cd'){const j=b.dataset.j;const cur=p.cd[j]||0;const nv=Math.max(0,cur+d);if(nv===cur)return;pushBurst('c'+i+'-'+j);p.cd[j]=nv;p.life-=(nv-cur);$('#cd-'+j).textContent=nv;$('#plv').textContent=p.life}
     saveGame();updateTile(i);
   };
 }
 function openMenu(){
   openModal(`<h3>Menu</h3>
-    <span class="lbl">A commander's theme plays for</span><div class="seg" id="mSeg"></div>
+    <span class="lbl">A player's music plays for</span><div class="seg" id="mSeg"></div>
     <div class="status"><span class="dot ${SP.ready()?(M.err?'bad':'ok'):''}"></span><div>${SP.ready()?(M.err?esc(M.err):'Spotify connected'+(S.device?' · '+esc(S.device):'')):'Spotify not connected'}</div></div>
-    <div class="mact"><button class="btn pri" id="mBack">Back to game</button><button class="btn" id="mSetup">Players, themes and Spotify</button><button class="btn" id="mFull">Full screen</button><button class="btn warn" id="mNew">New game</button></div>`);
-  segHTML($('#mSeg'),[['whole','Whole turn'],['30','30 s'],['60','60 s']],S.turnMode,v=>{S.turnMode=v;saveS();restartSting();sync()});
+    <div class="mact"><button class="btn pri" id="mBack">Back to game</button><button class="btn" id="mSetup">Players, themes and Spotify</button><button class="btn" id="mRot">Rotate player cards</button><button class="btn" id="mFull">Full screen</button><button class="btn warn" id="mNew">New game</button></div>`);
+  segHTML($('#mSeg'),[['song','Whole song'],['30','30 s'],['60','60 s'],['loop','Loop']],S.turnMode,v=>{S.turnMode=v;saveS();restartSting();sync()});
   $('#mBack').onclick=closeModal;
   $('#mSetup').onclick=()=>{closeModal();showSetup()};
+  $('#mRot').onclick=()=>{closeModal();setArrange(true)};
   $('#mFull').onclick=()=>{closeModal();const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>toast('Full screen is not available here. Add this page to your home screen instead.'))};
   $('#mNew').onclick=()=>{$('#mNew').textContent='Tap again to reset life totals';$('#mNew').onclick=()=>{closeModal();newGame();showGame()}};
 }
