@@ -809,6 +809,38 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 @container (max-width:460px){.ttab{padding:7px 30px 8px 12px;border-bottom-left-radius:18px}}
 @container (max-width:300px){.ttab{padding:5px 26px 6px 10px;border-bottom-left-radius:14px}.ttab::before,.ttab::after{width:18px;height:18px;background:radial-gradient(circle at 0 100%,#0000 17.5px,#0b0a09 18px)}.ttab::before{left:-18px}.ttab::after{bottom:-18px}.ttab .tm{padding:3px 0}}
 @container (max-height:200px){.ttab{padding:3px 30px 4px 10px;border-bottom-left-radius:12px}.ttab::before,.ttab::after{width:14px;height:14px;background:radial-gradient(circle at 0 100%,#0000 13.5px,#0b0a09 14px)}.ttab::before{left:-14px}.ttab::after{bottom:-14px}.ttab .tm{padding:2px 0}}
+
+/* ---- card search dropdown (Scryfall art) ---- */
+.sdrop{position:fixed;z-index:300;overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:16px;background:#22191b;border:1px solid #524345;box-shadow:0 18px 50px rgba(0,0,0,.55);color:#efdee0}
+.sdrop[hidden]{display:none}
+.sopt{display:flex;align-items:center;gap:12px;width:100%;padding:6px;border:0;border-radius:10px;background:none;color:inherit;text-align:left;cursor:pointer}
+.sopt:hover,.sopt[aria-selected=true]{background:#3c3234}
+.sopt img{width:76px;height:56px;object-fit:cover;border-radius:7px;flex:none;background:#0b0a09}
+.sot{min-width:0}.sot b{display:block;font:600 14px/18px var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sot small{display:block;font:500 12px/16px var(--sans);color:#d6c2c4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snote{padding:12px;font:500 13px/18px var(--sans);color:#d6c2c4}
+/* ---- quick commanders in the pod ---- */
+.qd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
+.qdl{flex-basis:100%;font:600 10px/14px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.qchip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:3px 11px 3px 3px;border:1px solid var(--md-sys-color-outline);border-radius:999px;background:transparent;color:inherit;font:600 12px/16px var(--sans);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qchip:hover{background:var(--panel)}.qchip.ro{cursor:default}
+.qth{width:24px;height:24px;border-radius:50%;flex:none;background:var(--panel2) center/cover no-repeat}
+.pdecks{display:flex;flex-wrap:wrap;gap:6px}
+/* ---- library rows ---- */
+.libtabs{margin:12px 0 4px}
+.decks{display:grid;gap:2px;margin:6px 0 10px}
+.crow{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.cth{width:64px;height:46px;border-radius:8px;flex:none;background:var(--panel2) center/cover no-repeat}
+.cinfo{flex:1;min-width:0}.cinfo b{display:flex;align-items:center;gap:6px;font:600 15px/20px var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cinfo small{display:block;color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cact{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lgh{margin:16px 0 2px;font:600 11px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:560px){.crow{flex-wrap:wrap}.cact{flex-basis:100%;justify-content:flex-start;padding-left:76px}}
+
+/* ---- your playlists in the music picker ---- */
+.plres{max-height:300px;overflow:auto;overscroll-behavior:contain;margin-top:8px;padding-right:2px}
+.plres .ri.on{outline:2px solid var(--k);outline-offset:-2px}
+#plF{margin-top:4px}
 </style>
 </head>
 <body>
@@ -833,7 +865,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
       </div>
       <p class="note">Tap a seat to choose who's sitting there. Commanders are picked fresh each game.</p>
       <div id="rows" style="margin-top:8px"></div>
-      <div class="mact" style="margin-top:12px"><button class="btn pri" id="addPB">Add player</button><button class="btn" id="profB">Players &amp; backup</button></div>
+      <div class="mact" style="margin-top:12px"><button class="btn pri" id="addPB">Add player</button><button class="btn" id="profB">Players &amp; commanders</button></div>
       <span class="lbl">Starting life</span>
       <div class="seg" id="lifeSeg"></div>
     </div>
@@ -913,6 +945,8 @@ let gT;const saveGame=()=>{clearTimeout(gT);gT=setTimeout(()=>store.set('game',g
 function spErr(msg,reason,status){const e=new Error(msg);e.reason=reason;e.status=status;return e}
 function rand(n){const a='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';const v=crypto.getRandomValues(new Uint8Array(n));return [...v].map(x=>a[x%a.length]).join('')}
 function b64url(buf){let s='';new Uint8Array(buf).forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+/* playlist scopes let the music picker list the account's own and followed playlists (GET /me/playlists) */
+const SP_SCOPES='user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative';
 const SP={
   tok:store.get('tok',null), me:null, devId:null, devices:[],
   redirect(){return location.origin+location.pathname},
@@ -921,7 +955,7 @@ const SP={
     if(!S.clientId){toast('Paste your Client ID first');return}
     const v=rand(64);store.set('pkce',v);
     const ch=b64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
-    const p=new URLSearchParams({client_id:S.clientId,response_type:'code',redirect_uri:this.redirect(),code_challenge_method:'S256',code_challenge:ch,scope:'user-read-playback-state user-modify-playback-state',state:'bm'});
+    const p=new URLSearchParams({client_id:S.clientId,response_type:'code',redirect_uri:this.redirect(),code_challenge_method:'S256',code_challenge:ch,scope:SP_SCOPES,state:'bm'});
     location.href='https://accounts.spotify.com/authorize?'+p;
   },
   async handleRedirect(){
@@ -936,7 +970,8 @@ const SP={
     if(!r.ok)throw spErr(j.error_description||'Spotify sign-in failed','auth');
     this.save(j);
   },
-  save(j){this.tok={access:j.access_token,refresh:j.refresh_token||(this.tok&&this.tok.refresh),exp:Date.now()+((j.expires_in||3600)-60)*1000};store.set('tok',this.tok)},
+  save(j){this.tok={access:j.access_token,refresh:j.refresh_token||(this.tok&&this.tok.refresh),exp:Date.now()+((j.expires_in||3600)-60)*1000,scope:j.scope||(this.tok&&this.tok.scope)||''};store.set('tok',this.tok)},
+  canPlaylists(){return !!(this.tok&&/playlist-read-private/.test(this.tok.scope||''))},
   async refresh(){
     const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
       body:new URLSearchParams({grant_type:'refresh_token',refresh_token:this.tok.refresh,client_id:S.clientId})}).catch(()=>null);
@@ -989,7 +1024,7 @@ function desired(){
   if(M.paused||!game)return null;
   const p=game.players[game.active];const ct=p&&seatCmdrs(p).find(x=>x.c.theme);const pr=p&&profiles[p.pid];
   if(!M.stingDone){
-    if(ct)return{key:'c:'+ct.k,src:ct.c.theme,label:ct.c.name};
+    if(ct)return{key:'c:'+p.pid+':'+ct.k,src:ct.c.theme,label:ct.c.flavor||ct.c.name};
     if(pr&&pr.theme)return{key:'p:'+p.pid,src:pr.theme,label:pr.name};
   }
   if(S.bg&&S.bg.uri)return{key:'bg',src:S.bg,label:'Background'};
@@ -1117,11 +1152,28 @@ function ensureCmdr(name){
 /* a seat's commanders: one, or two partners */
 const shortName=n=>String(n||'').split(',')[0];
 const chipName=n=>{const s=shortName(n);return s.length>10?s.split(' ')[0]:s};
-function seatCmdrs(o){return [o&&o.cmdr,o&&o.cmdr2].filter(k=>k&&lib[k]).map(k=>({k,c:lib[k]}))}
+/* commanders are per player: a player's own music, picked art and reskin name for a commander sit in
+   profiles[pid].cmdrs[k]; the shared lib[k] holds the card itself and is the fallback when no player is set */
+const plOf=w=>w&&typeof w==='object'?w:(w?profiles[w]:null);
+function pcm(who,k){const b=k&&lib[k];if(!b)return null;const pl=plOf(who);const o=pl&&pl.cmdrs&&pl.cmdrs[k];if(!o)return b;
+  return Object.assign({},b,{theme:o.theme||null,flavor:o.flavor||'',art:o.artPick&&o.art?o.art:b.art,artPick:!!(o.artPick&&o.art)})}
+function pcSet(who,k,patch){const pl=plOf(who),b=lib[k];if(!pl||!b)return;pl.cmdrs=pl.cmdrs||{};
+  const cur=pl.cmdrs[k]||{theme:b.theme||null,art:b.artPick?b.art:'',artPick:!!b.artPick,flavor:b.flavor||''};pl.cmdrs[k]=Object.assign(cur,patch);if(profiles[pl.id])saveProfiles()}
+const themeCmdrP=(who,k)=>{const pl=plOf(who),c=lib[k];if(!c)return null;if(!pl)return themeCmdr(k);const nm=()=>pcm(pl,k).flavor||c.name;
+  return{title:'Theme for '+nm()+' · '+(pl.name||'this player'),note:'Plays on '+(pl.name||'their')+"'s turn while this commander is in play. Other players' copies of this commander keep their own music.",
+    empty:'No commander theme. '+(pl.name||'Their')+"'s own music plays instead.",get:()=>pcm(pl,k).theme,set:t=>pcSet(pl,k,{theme:t}),key:'c:'+pl.id+':'+k,cmdr:c}};
+/* one-time move of shared commander music/art onto the players who play that commander */
+(function(){if(S.pcMig)return;let n=0;
+  Object.entries(lib).forEach(([k,c])=>{if(!c||!(c.theme||c.artPick||c.flavor))return;
+    const users=Object.values(profiles).filter(p=>(p.decks||[]).some(d=>d.cmdr===k||d.cmdr2===k)||pod.rows.some(r=>r.pid===p.id&&(r.cmdr===k||r.cmdr2===k)));
+    users.forEach(p=>{p.cmdrs=p.cmdrs||{};if(!p.cmdrs[k]){p.cmdrs[k]={theme:c.theme||null,art:c.artPick?c.art:'',artPick:!!c.artPick,flavor:c.flavor||''};n++}});
+    if(users.length){c.theme=null;c.artPick=false;c.flavor=''}});
+  if(n){saveProfiles();saveLib()}S.pcMig=1;saveS()})();
+function seatCmdrs(o){return [o&&o.cmdr,o&&o.cmdr2].filter(k=>k&&lib[k]).map(k=>({k,c:pcm(o&&o.pid,k)}))}
 function cmdrView(o){
   const list=seatCmdrs(o);if(!list.length)return null;
   const colors=[...new Set(list.flatMap(x=>x.c.colors||[]))];
-  return{name:list.length>1?list.map(x=>shortName(x.c.name)).join(' & '):list[0].c.name,colors:WUBRG.filter(x=>colors.includes(x)).concat(colors.includes('C')&&!colors.some(x=>WUBRG.includes(x))?['C']:[]),art:(list.find(x=>x.c.art)||{c:{}}).c.art||'',themed:list.find(x=>x.c.theme)};
+  return{pickArt:(list.find(x=>x.c.artPick&&x.c.art)||{c:{}}).c.art||'',name:list.length>1?list.map(x=>shortName(x.c.flavor||x.c.name)).join(' & '):(list[0].c.flavor||list[0].c.name),colors:WUBRG.filter(x=>colors.includes(x)).concat(colors.includes('C')&&!colors.some(x=>WUBRG.includes(x))?['C']:[]),art:(list.find(x=>x.c.art)||{c:{}}).c.art||'',themed:list.find(x=>x.c.theme)};
 }
 function gradFor(c,own){
   const cols=(c&&c.colors&&c.colors.length?c.colors:['C']).map(x=>'var(--'+(WUBRG.includes(x)?x:'C')+')');
@@ -1143,15 +1195,15 @@ let acT;
 function renderRows(){
   $('#cLbl').textContent=S.count+' players';
   $('#rows').innerHTML=pod.rows.slice(0,S.count).map((r,i)=>{
-    const c=lib[r.cmdr];const c2=lib[r.cmdr2];const pl=profiles[r.pid];
+    const c=pcm(r.pid,r.cmdr);const c2=pcm(r.pid,r.cmdr2);const pl=profiles[r.pid];
     return `<div class="prow" data-i="${i}">
       <button class="seat" data-swap="${i}" style="--seat:${SEATC[i]}" aria-label="Choose the player in seat ${i+1}">${i+1}</button>
       <button class="chip pchip${pl?' set':''}" data-swap="${i}"><span class="thumb" style="${pl&&pl.art?'background-image:url(&quot;'+esc(pl.art)+'&quot;)':''}"></span><span style="overflow:hidden"><span class="t">${pl?esc(pl.name):'Choose player'}</span><small>${pl?(pl.theme?'♪ '+esc(pl.theme.title):'No music · plays the background'):'Empty seat'}</small></span></button>
       <div class="cmdrs">
-        <input class="inp pcmdr" data-slot="a" aria-label="Seat ${i+1} commander" placeholder="Commander" list="dl${i}" value="${esc(c?c.name:'')}" autocomplete="off">
-        <datalist id="dl${i}"></datalist>
-        ${r.p2?`<div class="row" style="flex-wrap:nowrap;gap:6px"><input class="inp pcmdr" data-slot="b" aria-label="Seat ${i+1} partner commander" placeholder="Partner commander" list="dl${i}b" value="${esc(c2?c2.name:'')}" autocomplete="off" style="flex:1"><button class="btn rmp" data-rmp="${i}" aria-label="Remove partner">✕</button></div><datalist id="dl${i}b"></datalist>`
+        <input class="inp pcmdr" data-slot="a" aria-label="Seat ${i+1} commander" placeholder="Commander" data-orig="${esc(c?(c.flavor||c.name):'')}" value="${esc(c?(c.flavor||c.name):'')}" autocomplete="off">
+                ${r.p2?`<div class="row" style="flex-wrap:nowrap;gap:6px"><input class="inp pcmdr" data-slot="b" aria-label="Seat ${i+1} partner commander" placeholder="Partner commander" data-orig="${esc(c2?(c2.flavor||c2.name):'')}" value="${esc(c2?(c2.flavor||c2.name):'')}" autocomplete="off" style="flex:1"><button class="btn rmp" data-rmp="${i}" aria-label="Remove partner">✕</button></div>`
           :`<button class="linkb" data-addp="${i}" ${c?'':'hidden'}>+ Add partner</button>`}
+        ${quickDecks(i,r,pl)}
       </div>
       <div class="themes">${themeChip(i,'a',c,r.p2&&c2)}${r.p2&&c2?themeChip(i,'b',c2):''}</div>
     </div>`}).join('');
@@ -1211,7 +1263,7 @@ function bindSetup(){
   const rows=$('#rows');
   rows.addEventListener('input',e=>{
     const row=e.target.closest('.prow');if(!row)return;const i=+row.dataset.i;
-    if(e.target.classList.contains('pcmdr')){
+    if(e.target.classList.contains('pcmdr')&&false){
       const q=e.target.value.trim();clearTimeout(acT);
       if(q.length<2)return;
       acT=setTimeout(()=>scry('/cards/autocomplete?q='+encodeURIComponent(q)).then(j=>{
@@ -1221,15 +1273,19 @@ function bindSetup(){
   });
   rows.addEventListener('change',e=>{
     if(!e.target.classList.contains('pcmdr'))return;
+    if(e.target.dataset.skip||e.target.value===e.target.dataset.orig)return;
     const i=+e.target.closest('.prow').dataset.i;
     const slot=e.target.dataset.slot==='b'?'cmdr2':'cmdr';
     pod.rows[i][slot]=ensureCmdr(e.target.value);savePod();
     if(game&&game.players[i]){game.players[i][slot]=pod.rows[i][slot];saveGame()}
-    renderRows();
+    recordDeck(i);renderRows();
   });
-  rows.addEventListener('click',e=>{const sw=e.target.closest('[data-swap]');if(sw){openSwap(+sw.dataset.swap);return}const ap=e.target.closest('[data-addp]');if(ap){const r=pod.rows[+ap.dataset.addp];r.p2=true;savePod();renderRows();const inp=$(`.prow[data-i="${ap.dataset.addp}"] [data-slot="b"]`);if(inp)inp.focus();return}
+  rows.addEventListener('focusin',e=>{const inp=e.target.closest('.pcmdr');if(!inp||inp._cs)return;inp._cs=1;
+    csAttach(inp,{commander:true,onPick:cd=>{const i=+inp.closest('.prow').dataset.i;setRowCmdr(i,inp.dataset.slot==='b'?'cmdr2':'cmdr',cd,inp)}})});
+  rows.addEventListener('click',e=>{const qd=e.target.closest('[data-qd]');if(qd){const [x,n]=qd.dataset.qd.split(':').map(Number);quickLoad(x,n);return}
+    const sw=e.target.closest('[data-swap]');if(sw){openSwap(+sw.dataset.swap);return}const ap=e.target.closest('[data-addp]');if(ap){const r=pod.rows[+ap.dataset.addp];r.p2=true;savePod();renderRows();const inp=$(`.prow[data-i="${ap.dataset.addp}"] [data-slot="b"]`);if(inp)inp.focus();return}
     const rp=e.target.closest('[data-rmp]');if(rp){const x=+rp.dataset.rmp,r=pod.rows[x];r.p2=false;r.cmdr2='';savePod();if(game&&game.players[x]){game.players[x].cmdr2='';saveGame()}renderRows();return}
-    const b=e.target.closest('[data-theme]');if(b&&!b.disabled){const [x,slot]=b.dataset.theme.split(':');openTheme(themeCmdr(pod.rows[+x][slot==='b'?'cmdr2':'cmdr']))}});
+    const b=e.target.closest('[data-theme]');if(b&&!b.disabled){const [x,slot]=b.dataset.theme.split(':');openTheme(themeCmdrP(pod.rows[+x].pid,pod.rows[+x][slot==='b'?'cmdr2':'cmdr']))}});
   $('#spCard').addEventListener('click',async e=>{
     const id=e.target.id;
     if(id==='copyR'){navigator.clipboard.writeText(SP.redirect()).then(()=>toast('Redirect URI copied'),()=>toast('Copy failed. Select the text instead.'))}
@@ -1263,6 +1319,7 @@ function openTheme(t,back){
   openModal(`<h3>${esc(T.title)}</h3>
     <p class="note">${esc(T.note)}</p>
     <div id="curT"></div>
+    ${conn?`<span class="lbl">Your playlists</span><div id="myPl"></div>`:''}
     ${conn?`<span class="lbl">Search Spotify</span><input class="inp" id="sq" placeholder="${T.key==='bg'?'Try “epic fantasy ambience”':'Song, artist or playlist'}" autocomplete="off"><div class="res" id="sres"></div>`:'<div class="status"><span class="dot"></span><div>Connect Spotify in setup to search. You can still paste a link.</div></div>'}
     <span class="lbl">Or paste a Spotify link (track, album or playlist)</span>
     <div class="row"><input class="inp" id="lk" style="flex:1 1 200px" placeholder="https://open.spotify.com/track/…" autocomplete="off"><button class="btn" id="lkB">Use link</button></div>
@@ -1270,6 +1327,7 @@ function openTheme(t,back){
     ${c?`<span class="lbl">Colour identity (used for the seat colours if card art can't load)</span><div class="row" id="pipR">${WUBRG.concat('C').map(x=>`<button class="pipbtn" data-c="${x}" aria-pressed="${c.colors.includes(x)}" aria-label="${({W:'White',U:'Blue',B:'Black',R:'Red',G:'Green',C:'Colorless'})[x]}">${manaSym(x,'ms ms-lg')}</button>`).join('')}</div>`:''}
     <div class="mact"><button class="btn pri" id="doneB">${back?'Back':'Done'}</button><button class="btn" id="pvB" ${conn&&th?'':'disabled'}>Preview on speaker</button><button class="btn warn" id="rmB" ${th?'':'hidden'}>Remove</button></div>`);
   renderCur();
+  if(conn)renderMyPl();
   const sq=$('#sq');
   if(sq)sq.oninput=()=>{clearTimeout(srT);const q=sq.value.trim();if(q.length<2){$('#sres').innerHTML='';return}srT=setTimeout(()=>doSearch(q),300)};
   $('#lkB').onclick=async()=>{const p=parseLink($('#lk').value);if(!p){toast('Paste a Spotify track, album or playlist link');return}
@@ -1301,6 +1359,31 @@ function setTheme(t){
   if(M.key===T.key)M.force=true;
   sync();
 }
+let MYPL=null;
+async function loadMyPl(force){
+  if(MYPL&&!force&&Date.now()-MYPL.t<10*6e4)return MYPL.list;
+  const list=[];let path='/me/playlists?limit=50';
+  for(let n=0;n<6&&path;n++){const j=await SP.api('GET',path);(j&&j.items||[]).filter(Boolean).forEach(p=>{const tt=p.tracks||p.items||{};
+      list.push({uri:p.uri,kind:'playlist',title:p.name||'Untitled playlist',owner:(p.owner&&p.owner.display_name)||'',n:typeof tt.total==='number'?tt.total:null,img:pickImg(p.images),mine:!!(p.owner&&SP.meId&&p.owner.id===SP.meId)})});
+    path=j&&j.next?j.next.replace('https://api.spotify.com/v1',''):''}
+  MYPL={t:Date.now(),list};return list}
+async function renderMyPl(force){
+  const el=$('#myPl');if(!el)return;
+  const reconnect=msg=>{el.innerHTML=`<div class="status"><span class="dot"></span><div>${msg}</div></div><div class="mact" style="margin-top:8px"><button class="btn" id="plRe">Reconnect Spotify</button></div>`;$('#plRe').onclick=()=>SP.login()};
+  if(!SP.canPlaylists()){reconnect('To list your playlists, Battle Music needs one more Spotify permission. Reconnect once to allow it.');return}
+  el.innerHTML='<p class="note">Loading your playlists…</p>';
+  let list;try{list=await loadMyPl(force)}catch(e){if(e.status===401||e.status===403){reconnect('Spotify didn\'t allow reading your playlists. Reconnect to allow it.')}else el.innerHTML=`<p class="note">${esc(e.message)}</p>`;return}
+  if(!$('#myPl'))return;
+  if(!list.length){el.innerHTML='<div class="cur none">No playlists on this Spotify account yet. Follow or make one in Spotify, then tap Refresh.</div><div class="mact" style="margin-top:6px"><button class="btn sm" id="plR">Refresh</button></div>';$('#plR').onclick=()=>renderMyPl(true);return}
+  const cur=T&&T.get();
+  el.innerHTML=`${list.length>8?'<input class="inp" id="plF" placeholder="Filter your '+list.length+' playlists" autocomplete="off">':''}<div class="res plres" id="plL"></div><div class="mact" style="margin-top:6px"><button class="btn sm" id="plR">Refresh</button></div>`;
+  const draw=()=>{const f=(($('#plF')||{}).value||'').trim().toLowerCase();const shown=list.filter(p=>!f||p.title.toLowerCase().includes(f)||p.owner.toLowerCase().includes(f));
+    $('#plL').innerHTML=shown.length?shown.map(p=>`<button class="ri${cur&&cur.uri===p.uri?' on':''}" data-u="${esc(p.uri)}">${p.img?`<img src="${esc(p.img)}" alt="">`:'<span class="ph"></span>'}<span style="overflow:hidden;flex:1"><span class="t">${esc(p.title)}</span><small>${esc(p.owner?'By '+p.owner:'Playlist')}${p.n!=null?' · '+p.n+' songs':''}</small></span>${cur&&cur.uri===p.uri?'<span class="kind">Chosen</span>':''}</button>`).join(''):'<p class="note">No playlists match.</p>'};
+  draw();const ff=$('#plF');if(ff)ff.oninput=draw;
+  $('#plR').onclick=()=>renderMyPl(true);
+  $('#plL').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const p=list.find(x=>x.uri===b.dataset.u);if(!p)return;
+    setTheme({uri:p.uri,kind:'playlist',title:p.title,sub:'Playlist'+(p.owner?' · '+p.owner:''),img:p.img});renderMyPl();toast('Playlist set: '+p.title)};
+}
 async function doSearch(q){
   const el=$('#sres');if(!el)return;el.innerHTML='<p class="note">Searching…</p>';
   try{
@@ -1317,14 +1400,14 @@ async function doSearch(q){
 /* ================= art picker ================= */
 let artReq=0,lastArtQ='';
 function openArt(A,back){
-  openModal(`<h3>Background art</h3><p class="note">For ${esc(A.who)}. Search for any card and pick its art.</p>
+  openModal(`<h3>Background art</h3><p class="note">For ${esc(A.who)}. ${A.commander?'Pick any printing of this commander, including Secret Lair and Universes Beyond versions.':'Search for any card, including Universes Beyond and Secret Lair names, and pick its art.'}</p>
     <span class="lbl">Card</span>
-    <div class="row"><input class="inp" id="aq" list="adl" style="flex:1 1 200px" placeholder="Search any card" autocomplete="off" value="${esc(A.start||'')}"><button class="btn" id="aqB">Show art</button></div><datalist id="adl"></datalist>
+    <div class="row"><input class="inp" id="aq" style="flex:1 1 200px" placeholder="Search any card" autocomplete="off" value="${esc(A.start||'')}"><button class="btn" id="aqB">Show art</button></div><datalist id="adl"></datalist>
     <div class="agrid" id="ag"><p class="note">Type a card name to see its art.</p></div>
     <div class="mact"><button class="btn pri" id="doneB">${back?'Back':'Done'}</button><button class="btn" id="arB" ${A.art?'':'hidden'}>Remove background</button></div>`);
   const aq=$('#aq');let t;
-  aq.oninput=()=>{clearTimeout(t);const q=aq.value.trim();if(q.length<2)return;t=setTimeout(()=>scry('/cards/autocomplete?q='+encodeURIComponent(q)).then(j=>{const d=$('#adl');if(d)d.innerHTML=(j.data||[]).slice(0,12).map(n=>`<option value="${esc(n)}">`).join('')}).catch(()=>{}),220)};
-  aq.onchange=()=>{if(aq.value.trim()!==lastArtQ)loadArts(lastArtQ=aq.value.trim(),A)};
+  aq.removeAttribute('list');
+  csAttach(aq,{commander:!!A.commander,onPick:cd=>{A.pick({art:cd.art,card:cd.name,flavor:cd.flavor});aq.value=cd.flavor||cd.name;const r=$('#arB');if(r)r.hidden=false;refresh();toast('Art updated');loadArts(lastArtQ=cd.name,A)}});
   aq.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();loadArts(lastArtQ=aq.value.trim(),A)}};
   $('#aqB').onclick=()=>loadArts(lastArtQ=aq.value.trim(),A);
   $('#doneB').onclick=()=>leave(back);
@@ -1356,7 +1439,7 @@ async function loadArts(name,c){
     const arts=[];
     list.forEach(cd=>{
       const faces=cd.image_uris?[{n:cd.name,u:cd.image_uris}]:(cd.card_faces||[]).filter(f=>f.image_uris).map(f=>({n:f.name,u:f.image_uris}));
-      faces.forEach(f=>{if(f.u.art_crop)arts.push({art:f.u.art_crop,card:cd.name,label:(faces.length>1?f.n+' · ':'')+(cd.set_name||'')+(cd.artist?' · '+cd.artist:'')})});
+      const fl=cd.flavor_name||(cd.printed_name&&cd.printed_name!==cd.name?cd.printed_name:'');faces.forEach(f=>{if(f.u.art_crop)arts.push({art:f.u.art_crop,card:cd.name,flavor:fl,label:(fl?fl+' · ':'')+(faces.length>1?f.n+' · ':'')+(cd.set_name||'')+(cd.artist?' · '+cd.artist:'')})});
     });
     g.innerHTML=arts.length?arts.slice(0,80).map((a,i)=>`<button class="ac" data-a="${i}" aria-pressed="${a.art===c.art}" aria-label="${esc(a.label)}"><img src="${esc(a.art)}" alt="" loading="lazy"><span>${esc(a.label)}</span></button>`).join(''):'<p class="note">Scryfall has no art images for that card.</p>';
     g.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=arts[+b.dataset.a];c.pick(a);$$('.ac',g).forEach(x=>x.setAttribute('aria-pressed',x===b));const r=$('#arB');if(r)r.hidden=false;refresh();toast('Background updated')};
@@ -1378,6 +1461,10 @@ function renderEditor(){
     <span class="lbl">Name</span><input class="inp" id="peN" maxlength="24" placeholder="Player name" value="${esc(pl.name)}" autocomplete="off">
     <span class="lbl">Background music</span>
     <button class="chip${th?' set':''}" id="peM" style="width:100%"><span style="overflow:hidden"><span class="t">${th?'♪ '+esc(th.title):'Choose music'}</span><small>${th?esc(th.sub||th.kind):'Plays on their turn. Optional.'}</small></span></button>
+    <span class="lbl">Saved commanders</span>
+    <p class="note" style="margin-top:0">Commanders and partner pairs ${esc(pl.name||'this player')} plays. They show as quick picks in the pod. Games add to this list automatically.</p>
+    <div id="peDecks" class="decks"></div>
+    <input class="inp" id="peDA" placeholder="Add a commander: search by name, Secret Lair or Universes Beyond" autocomplete="off">
     <span class="lbl">Background art</span>
     <button class="artprev${pl.art?' set':''}" id="peA" style="${pl.art?'background-image:url(&quot;'+esc(pl.art)+'&quot;)':''}" aria-label="Choose background art">${pl.art?'':'Choose card art (optional)'}</button>
     <div class="mact"><button class="btn pri" id="peSave">${isNew?'Add player':'Done'}</button>${isNew?'<button class="btn" id="peCancel">Cancel</button>':'<button class="btn warn" id="peDel">Delete player</button>'}</div>`);
@@ -1387,6 +1474,8 @@ function renderEditor(){
     if(Object.values(profiles).some(p=>p!==pl&&p.name.toLowerCase()===v.toLowerCase())){toast('You already have a player called '+v);return false}pl.name=v;return true};
   $('#peM').onclick=()=>{pl.name=n.value.trim();openTheme(themePlayer(pl,isNew),renderEditor)};
   $('#peA').onclick=()=>{pl.name=n.value.trim();openArt(artPlayer(pl,isNew),renderEditor)};
+  renderPlDecks(pl);
+  csAttach($('#peDA'),{commander:true,onPick:cd=>{const k=libFromCard(cd);pickFor(pl,k,cd);pl.decks=pl.decks||[];pl.decks=pl.decks.filter(d=>!(d.cmdr===k&&!d.cmdr2));pl.decks.unshift({cmdr:k,cmdr2:'',t:Date.now()});if(!isNew)saveProfiles();$('#peDA').value='';renderPlDecks(pl);toast('Saved '+(cd.flavor||cd.name))}});
   $('#peSave').onclick=()=>{
     if(!nameOk())return;
     profiles[pl.id]=pl;saveProfiles();closeModal();
@@ -1426,7 +1515,7 @@ function openSwap(i){
   const cl=$('#clrB');if(cl)cl.onclick=()=>{row.pid='';savePod();closeModal();refresh()};
   $('#swList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;closeModal();loadInto(b.dataset.k,i)};
 }
-function openProfiles(){
+function openProfilesOld(){
   openModal(`<h3>Players</h3>
     <p class="note">Add your regulars once, with their name, music and background art. Then seat them in the pod.</p>
     <div class="mact" style="margin-top:12px"><button class="btn pri" id="addP">Add player</button></div>
@@ -1447,6 +1536,7 @@ function renderProfiles(){
   if(!list.length){el.innerHTML='<div class="cur none">No players yet. Tap Add player to create your first one.</div>';return}
   el.innerHTML=list.map(p=>`<div class="prof" data-k="${esc(p.id)}">
       <div class="hd"><span class="row" style="flex-wrap:nowrap;min-width:0"><span class="thumb" style="${p.art?'background-image:url(&quot;'+esc(p.art)+'&quot;)':''}"></span><span style="overflow:hidden"><b style="display:block">${esc(p.name)}</b><small style="color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.theme?'♪ '+esc(p.theme.title):'No music'}</small></span></span><button class="btn sm" data-edit>Edit</button></div>
+      ${(p.decks||[]).filter(d=>lib[d.cmdr]).length?`<div class="pdecks">${(p.decks||[]).filter(d=>lib[d.cmdr]).slice(0,6).map(d=>`<span class="qchip ro"><span class="qth" style="${deckArt(d,p)?'background-image:url(&quot;'+esc(deckArt(d,p))+'&quot;)':''}"></span>${esc(deckName(d,p))}</span>`).join('')}</div>`:''}
       <div class="row"><span class="note" style="margin:0">Put in seat</span>${Array.from({length:S.count},(_,i)=>`<button class="seatb" style="--seat:${SEATC[i]}" data-seat="${i}" aria-pressed="${pod.rows[i].pid===p.id}" aria-label="Put ${esc(p.name)} in seat ${i+1}">${i+1}</button>`).join('')}</div>
     </div>`).join('');
   el.onclick=e=>{
@@ -1468,7 +1558,7 @@ async function importBackup(file){
   let d;try{d=JSON.parse(await file.text())}catch(e){d=null}
   if(!d||d.app!=='battle-music'){toast("That file isn't a Battle Music backup");return}
   Object.assign(lib,d.lib||{});
-  Object.entries(d.profiles||{}).forEach(([k,p])=>{if(p&&p.name)profiles[k]=Object.assign({art:'',artCard:'',theme:null},p,{id:k})});
+  Object.entries(d.profiles||{}).forEach(([k,p])=>{if(p&&p.name)profiles[k]=Object.assign({art:'',artCard:'',theme:null,decks:[]},p,{id:k})});
   if(d.pod&&Array.isArray(d.pod.rows)){
     pod=emptyPod();
     d.pod.rows.slice(0,6).forEach((r,i)=>{pod.rows[i]={pid:profiles[r.pid]?r.pid:'',cmdr:lib[r.cmdr]?r.cmdr:'',cmdr2:lib[r.cmdr2]?r.cmdr2:'',p2:!!(r.p2&&lib[r.cmdr2])}});
@@ -1487,6 +1577,7 @@ function newGame(){
   const n=S.count;
   game={players:pod.rows.slice(0,n).map(r=>({pid:r.pid,name:pname(r.pid)||'Player',cmdr:r.cmdr||'',cmdr2:r.p2?(r.cmdr2||''):'',life:S.startLife,poison:0,cd:{}})),active:0,first:0,turn:1,round:1,clock:null,startLife:S.startLife};
   if(S.randomFirst)game.active=game.first=Math.floor(Math.random()*n);
+  for(let x=0;x<n;x++)recordDeck(x);
   ensureClock();
   hist=[];Object.keys(positions).forEach(k=>delete positions[k]);store.set('pos',positions);
   store.set('game',game);built=false;
@@ -1709,11 +1800,147 @@ function drawOrn(){
 }
 {const _ar=applyRot;applyRot=function(i){_ar(i);if(built)requestAnimationFrame(drawOrn)}}
 const ORN_KEYS={};
+/* ===== v3: card search with Scryfall art =====
+   One dropdown for commander fields and art pickers. Regular names come from Scryfall search (unique art);
+   reskin names (Secret Lair / Universes Beyond "flavor names", Omenpaths printed names) come from a small
+   index of those cards, fetched once a week and matched on the device, so partial names like "Rick" work. */
+const CS={el:null,inp:null,opts:null,items:[],sel:-1,req:0,t:0};
+
+function cardItem(cd){const f=(cd.image_uris?cd:(cd.card_faces||[]).find(x=>x.image_uris))||{};const u=f.image_uris||{};
+  const fl=cd.flavor_name||(cd.card_faces&&cd.card_faces[0]&&cd.card_faces[0].flavor_name)||(cd.printed_name&&cd.printed_name!==cd.name?cd.printed_name:'');
+  const tl=cd.type_line||'',ot=cd.oracle_text||(cd.card_faces||[]).map(x=>x.oracle_text||'').join(' ');
+  return{id:cd.id,name:cd.name,flavor:fl||'',art:u.art_crop||'',set:cd.set_name||'',artist:cd.artist||'',ci:cd.color_identity||[],
+    c:/Legendary/.test(tl)&&/(Creature|Background|Vehicle|Spacecraft)/.test(tl)||/can be your commander/i.test(ot)}}
+let FLAV=null;
+function flavIdx(){
+  if(FLAV)return FLAV;
+  const cached=store.get('flav',null);
+  if(cached&&cached.items&&Date.now()-cached.t<7*864e5)return FLAV=Promise.resolve(cached.items);
+  FLAV=(async()=>{const items=[];let path='/cards/search?unique=prints&q='+encodeURIComponent('(is:flavorname or set:om1) game:paper');
+    try{for(let pg=0;pg<16&&path;pg++){const j=await scry(path);(j.data||[]).forEach(cd=>{const it=cardItem(cd);if(it.flavor&&it.art)items.push(it)});
+        path=j.has_more&&j.next_page?j.next_page.replace('https://api.scryfall.com',''):'';if(path)await sleep(120)}}
+    catch(e){if(!items.length){FLAV=null;return cached&&cached.items||[]}}
+    try{store.set('flav',{t:Date.now(),items})}catch(e){}
+    return items})();
+  return FLAV;
+}
+function csEnsure(){if(CS.el)return;const d=document.createElement('div');d.className='sdrop';d.hidden=true;d.setAttribute('role','listbox');document.body.append(d);CS.el=d;
+  d.addEventListener('pointerdown',e=>e.preventDefault());
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b)csPick(+b.dataset.ci)});
+  addEventListener('resize',csPlace);document.addEventListener('scroll',csPlace,true);}
+function csAttach(inp,opts){if(!inp)return;csEnsure();inp.setAttribute('autocomplete','off');inp.setAttribute('role','combobox');inp.setAttribute('aria-autocomplete','list');inp.setAttribute('aria-expanded','false');
+  inp.addEventListener('input',()=>{CS.inp=inp;CS.opts=opts;csQuery(inp.value)});
+  inp.addEventListener('keydown',e=>{if(CS.inp!==inp||CS.el.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();csMove(1)}else if(e.key==='ArrowUp'){e.preventDefault();csMove(-1)}
+    else if(e.key==='Enter'){if(CS.sel>=0||CS.items.length){e.preventDefault();csPick(Math.max(0,CS.sel))}}else if(e.key==='Escape'){e.stopPropagation();csClose()}});
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(CS.inp===inp&&document.activeElement!==inp)csClose()},120));}
+function csClose(){if(!CS.el)return;CS.el.hidden=true;CS.req++;if(CS.inp)CS.inp.setAttribute('aria-expanded','false');CS.items=[];CS.sel=-1}
+function csPlace(){const d=CS.el,inp=CS.inp;if(!d||d.hidden||!inp||!inp.isConnected){if(d&&inp&&!inp.isConnected)csClose();return}
+  const r=inp.getBoundingClientRect(),w=Math.min(innerWidth-16,Math.max(r.width,340)),below=innerHeight-r.bottom-12,above=r.top-12;
+  d.style.width=w+'px';d.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+  if(below<240&&above>below){d.style.top='';d.style.bottom=(innerHeight-r.top+6)+'px';d.style.maxHeight=Math.min(400,above)+'px'}
+  else{d.style.bottom='';d.style.top=(r.bottom+6)+'px';d.style.maxHeight=Math.min(400,below)+'px'}}
+function csShow(html){CS.el.innerHTML=html;CS.el.hidden=false;CS.inp.setAttribute('aria-expanded','true');csPlace()}
+function csQuery(q){q=q.trim();clearTimeout(CS.t);if(q.length<2){csClose();return}
+  const my=++CS.req,opts=CS.opts;csShow('<div class="snote">Searching Scryfall…</div>');
+  CS.t=setTimeout(async()=>{
+    const qs=q.replace(/"/g,'');let err='';
+    const main=scry('/cards/search?unique=art&order=edhrec&q='+encodeURIComponent(qs+(opts.commander?' is:commander':'')+' game:paper'))
+      .then(j=>(j.data||[]).slice(0,30).map(cardItem)).catch(e=>{if(e.status!==404)err=e.status?'Scryfall error '+e.status:'Couldn\'t reach Scryfall';return[]});
+    const fl=flavIdx().then(items=>{const ql=qs.toLowerCase();return items.filter(x=>x.flavor.toLowerCase().includes(ql)&&(!opts.commander||x.c)).slice(0,15)}).catch(()=>[]);
+    const [a,b]=await Promise.all([main,fl]);if(my!==CS.req)return;
+    const seen=new Set();CS.items=[...b,...a].filter(x=>x.art&&!seen.has(x.id)&&seen.add(x.id)).slice(0,36);CS.sel=-1;
+    if(!CS.items.length){csShow(`<div class="snote">${err?esc(err)+'. Check your connection.':'No '+(opts.commander?'commanders':'cards')+' match “'+esc(q)+'”.'}</div>`);return}
+    csShow(CS.items.map((x,k)=>`<button type="button" class="sopt" role="option" id="so${k}" data-ci="${k}" aria-selected="false"><img src="${esc(x.art)}" alt="" loading="lazy"><span class="sot"><b>${esc(x.flavor||x.name)}</b><small>${x.flavor?esc(x.name)+' · ':''}${esc(x.set)}${x.artist?' · '+esc(x.artist):''}</small></span></button>`).join(''));
+  },260)}
+function csMove(d){if(!CS.items.length)return;CS.sel=(CS.sel+d+CS.items.length)%CS.items.length;
+  $$('.sopt',CS.el).forEach((b,k)=>b.setAttribute('aria-selected',k===CS.sel));const b=$('#so'+CS.sel);if(b){b.scrollIntoView({block:'nearest'});CS.inp.setAttribute('aria-activedescendant','so'+CS.sel)}}
+function csPick(k){const it=CS.items[k],opts=CS.opts;if(!it)return;csClose();if(opts&&opts.onPick)opts.onPick(it)}
+
+/* ===== v3: commander library + saved commanders per player ===== */
+/* the shared catalogue entry only holds the card itself (name, colours, default art);
+   music, picked art and reskin names live on each player (pl.cmdrs[k]) */
+function libFromCard(cd){const nm=String(cd.name||'').toLowerCase();const k=Object.keys(lib).find(x=>lib[x]&&String(lib[x].name||'').toLowerCase()===nm)||slug(cd.name);if(!k)return'';const c=lib[k]||{name:cd.name,colors:[],art:'',theme:null};
+  c.name=cd.name;c.colors=cd.ci&&cd.ci.length?cd.ci:(c.colors&&c.colors.length?c.colors:['C']);
+  if(!c.art&&cd.art&&!cd.flavor)c.art=cd.art;lib[k]=c;saveLib();if(!c.art)ensureCmdr(cd.name);return k}
+function pickFor(who,k,cd){const pl=plOf(who);if(pl)pcSet(pl,k,{art:cd.art||'',artPick:!!cd.art,flavor:cd.flavor||''});else{const c=lib[k];if(c&&cd.art){c.art=cd.art;c.artPick=true;c.flavor=cd.flavor||'';saveLib()}}}
+function setRowCmdr(i,slot,cd,inp){const k=libFromCard(cd);if(!k)return;pickFor(pod.rows[i].pid,k,cd);if(inp)inp.dataset.skip='1';
+  pod.rows[i][slot]=k;savePod();if(game&&game.players[i]){game.players[i][slot]=k;saveGame();if(built)updateBoard()}
+  recordDeck(i);renderRows();if(game&&i===game.active){restartSting();sync()}}
+const deckKey=d=>(d.cmdr||'')+'|'+(d.cmdr2||'');
+function recordDeck(i){const r=pod.rows[i];const pl=r&&profiles[r.pid];if(!pl||!r.cmdr||!lib[r.cmdr])return;
+  const d={cmdr:r.cmdr,cmdr2:r.p2&&r.cmdr2&&lib[r.cmdr2]?r.cmdr2:'',t:Date.now()};const key=deckKey(d);
+  pl.decks=(pl.decks||[]).filter(x=>deckKey(x)!==key&&!(d.cmdr2&&x.cmdr===d.cmdr&&!x.cmdr2&&Date.now()-(x.t||0)<15*6e4));
+  pl.decks.unshift(d);pl.decks=pl.decks.slice(0,16);saveProfiles()}
+function deckName(d,pl){const a=pcm(pl,d.cmdr),b=d.cmdr2&&pcm(pl,d.cmdr2);if(!a)return'';const n=x=>shortName(x.flavor||x.name);return b?n(a)+' & '+n(b):(a.flavor||a.name)}
+function deckArt(d,pl){const a=pcm(pl,d.cmdr);return a&&a.art||''}
+function quickDecks(i,r,pl){if(!pl||!pl.decks||!pl.decks.length)return'';const cur=deckKey({cmdr:r.cmdr,cmdr2:r.p2?r.cmdr2:''});
+  const list=pl.decks.map((d,n)=>({d,n})).filter(x=>lib[x.d.cmdr]&&deckKey(x.d)!==cur).slice(0,4);if(!list.length)return'';
+  return `<div class="qd"><span class="qdl">${esc(pl.name)}'s commanders</span>${list.map(x=>`<button type="button" class="qchip" data-qd="${i}:${x.n}"><span class="qth" style="${deckArt(x.d,pl)?'background-image:url(&quot;'+esc(deckArt(x.d,pl))+'&quot;)':''}"></span>${esc(deckName(x.d,pl))}</button>`).join('')}</div>`}
+function quickLoad(i,n){const r=pod.rows[i],pl=profiles[r.pid];const d=pl&&pl.decks&&pl.decks[n];if(!d||!lib[d.cmdr])return;
+  r.cmdr=d.cmdr;r.cmdr2=d.cmdr2||'';r.p2=!!d.cmdr2;savePod();
+  if(game&&game.players[i]){game.players[i].cmdr=r.cmdr;game.players[i].cmdr2=r.cmdr2;saveGame();if(built)updateBoard();if(i===game.active){restartSting();sync()}}
+  recordDeck(i);renderRows();toast(deckName(d,pl)+' loaded for '+pl.name)}
+function plCmdrKeys(pl){const ks=[];(pl.decks||[]).forEach(d=>[d.cmdr,d.cmdr2].forEach(k=>{if(k&&lib[k]&&!ks.includes(k))ks.push(k)}));Object.keys(pl.cmdrs||{}).forEach(k=>{if(lib[k]&&!ks.includes(k))ks.push(k)});return ks}
+function cmdrRowHTML(pl,k,acts){const v=pcm(pl,k);return `<div class="crow" data-k="${esc(k)}"${pl&&pl.id?` data-p="${esc(pl.id)}"`:''}><span class="cth" style="${v.art?'background-image:url(&quot;'+esc(v.art)+'&quot;)':''}"></span>
+  <span class="cinfo"><b>${pipsHTML(v)} ${esc(v.flavor||v.name)}</b><small>${v.flavor?esc(v.name)+' · ':''}${v.theme?'♪ '+esc(v.theme.title):pl?'No music · uses '+esc(pl.name||'their')+(pl.name?"'s":'')+' own':'No music'}</small></span>
+  <span class="cact">${acts}</span></div>`}
+function renderPlDecks(pl){const el=$('#peDecks');if(!el)return;const ks=plCmdrKeys(pl);
+  el.innerHTML=ks.length?ks.map(k=>cmdrRowHTML(pl,k,'<button type="button" class="btn sm" data-ca="art">Art</button><button type="button" class="btn sm" data-ca="music">Music</button><button type="button" class="btn sm" data-ca="rm">Remove</button>')).join(''):'<div class="cur none">None yet. Search below, or just play: commanders are saved when a game starts.</div>';
+  el.onclick=e=>{const b=e.target.closest('[data-ca]');if(!b)return;const k=b.closest('[data-k]').dataset.k;
+    if(b.dataset.ca==='art')openArt(artCmdrP(pl,k),renderEditor);
+    if(b.dataset.ca==='music')openTheme(themeCmdrP(pl,k),renderEditor);
+    if(b.dataset.ca==='rm'){forgetCmdr(pl,k);renderPlDecks(pl)}}}
+function forgetCmdr(pl,k){pl.decks=(pl.decks||[]).filter(d=>d.cmdr!==k&&d.cmdr2!==k);if(pl.cmdrs)delete pl.cmdrs[k];if(profiles[pl.id])saveProfiles()}
+const artCmdrP=(pl,k)=>{const c=lib[k];const v=()=>pcm(pl,k);return{who:(v().flavor||c.name)+' · '+pl.name,start:c.name,commander:true,get art(){return v().artPick?v().art:''},
+  pick(a){pcSet(pl,k,a.art?{art:a.art,artPick:true,flavor:a.flavor||''}:{art:'',artPick:false,flavor:''});refresh();if(built)updateBoard()}}};
+let libTab='players';
+function openProfiles(tab){if(tab)libTab=tab;
+  openModal(`<h3>Players &amp; commanders</h3>
+    <div class="seg libtabs" role="tablist"><button type="button" data-tab="players" aria-pressed="${libTab==='players'}">Players</button><button type="button" data-tab="cmdrs" aria-pressed="${libTab==='cmdrs'}">Commanders</button><button type="button" data-tab="backup" aria-pressed="${libTab==='backup'}">Backup</button></div>
+    <div id="libBody"></div>
+    <div class="mact"><button class="btn" id="doneB">Done</button></div>`);
+  $('#doneB').onclick=closeModal;
+  $('.libtabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)openProfiles(b.dataset.tab)};
+  const body=$('#libBody');
+  if(libTab==='players'){
+    body.innerHTML=`<p class="note">Your regulars: name, default music, background art and the commanders they play.</p><div class="mact" style="margin-top:12px"><button class="btn pri" id="addP">Add player</button></div><div id="plist" style="margin-top:8px"></div>`;
+    $('#addP').onclick=()=>editPlayer(null,null);renderProfiles();
+  }else if(libTab==='cmdrs'){
+    const pls=Object.values(profiles).sort((a,b)=>a.name.localeCompare(b.name));
+    body.innerHTML=`<p class="note">Each player's commanders, with that player's own music and art for them. With no commander music, the player's own music plays, then the shared background.</p>
+      ${pls.length?`<div class="row" style="margin-top:10px;flex-wrap:nowrap;gap:8px"><select class="inp" id="lcP" style="flex:0 0 34%" aria-label="Add to which player">${pls.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select><input class="inp" id="lcA" placeholder="Add a commander: name, Secret Lair or Universes Beyond" autocomplete="off" style="flex:1;min-width:0"></div>`:''}
+      <div id="clist" style="margin-top:8px"></div>`;
+    if(pls.length)csAttach($('#lcA'),{commander:true,onPick:cd=>{const pl=profiles[$('#lcP').value];if(!pl)return;const k=libFromCard(cd);pickFor(pl,k,cd);pl.decks=(pl.decks||[]).filter(d=>!(d.cmdr===k&&!d.cmdr2));pl.decks.unshift({cmdr:k,cmdr2:'',t:Date.now()});saveProfiles();$('#lcA').value='';renderLibCmdrs();toast('Saved '+(cd.flavor||cd.name)+' for '+pl.name)}});
+    renderLibCmdrs();
+  }else{
+    body.innerHTML=`<p class="note">A backup file holds your players, commanders, saved commanders, themes, pod and music rules. Restore it on your phone or another browser. Your Spotify sign-in isn't included, so tap Connect Spotify again there.</p>
+      <div class="mact" style="margin-top:10px"><button class="btn" id="expB">Download backup</button><label class="btn filebtn">Restore backup<input type="file" id="impI" accept=".json,application/json"></label></div>`;
+    $('#expB').onclick=exportBackup;$('#impI').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=''};
+  }
+}
+function renderLibCmdrs(){const el=$('#clist');if(!el)return;
+  const pls=Object.values(profiles).sort((a,b)=>a.name.localeCompare(b.name));const used=new Set();
+  const inGame=k=>game&&game.players.some(p=>p.cmdr===k||p.cmdr2===k);
+  let html=pls.map(pl=>{const ks=plCmdrKeys(pl);ks.forEach(k=>used.add(k));pod.rows.forEach(r=>{if(r.pid===pl.id){[r.cmdr,r.cmdr2].forEach(k=>{if(k)used.add(k)})}});
+    return `<div class="lgh">${esc(pl.name)}</div>`+(ks.length?ks.map(k=>cmdrRowHTML(pl,k,'<button type="button" class="btn sm" data-ca="art">Art</button><button type="button" class="btn sm" data-ca="music">Music</button><button type="button" class="btn sm" data-ca="rm">Remove</button>')).join(''):'<div class="cur none">No commanders saved yet.</div>')}).join('');
+  const rest=Object.keys(lib).filter(k=>lib[k]&&lib[k].name&&!used.has(k)).sort((a,b)=>lib[a].name.localeCompare(lib[b].name));
+  if(rest.length)html+=`<div class="lgh">Not saved to a player</div>`+rest.map(k=>cmdrRowHTML(null,k,`<button type="button" class="btn sm warn" data-ca="del" ${inGame(k)?'disabled title="In the current game"':''}>Delete</button>`)).join('');
+  el.innerHTML=html||'<div class="cur none">No commanders yet.</div>';
+  el.onclick=e=>{const b=e.target.closest('[data-ca]');if(!b||b.disabled)return;const row=b.closest('[data-k]'),k=row.dataset.k,pl=profiles[row.dataset.p];const back=()=>openProfiles('cmdrs');
+    if(b.dataset.ca==='art'&&pl)openArt(artCmdrP(pl,k),back);
+    if(b.dataset.ca==='music'&&pl)openTheme(themeCmdrP(pl,k),back);
+    if(b.dataset.ca==='rm'&&pl){forgetCmdr(pl,k);renderLibCmdrs();refresh();toast((lib[k].name)+' removed from '+pl.name)}
+    if(b.dataset.ca==='del'){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again';return}
+      const nm=lib[k].name;delete lib[k];saveLib();
+      pod.rows.forEach(r=>{if(r.cmdr===k){r.cmdr=r.cmdr2||'';r.cmdr2='';r.p2=false}if(r.cmdr2===k){r.cmdr2='';r.p2=false}});savePod();
+      Object.values(profiles).forEach(p=>{if(p.decks)p.decks=p.decks.filter(d=>d.cmdr!==k&&d.cmdr2!==k);if(p.cmdrs)delete p.cmdrs[k]});saveProfiles();
+      renderLibCmdrs();refresh();toast(nm+' deleted')}}}
 function updateTile(i){
   const t=$(`.tile[data-i="${i}"]`);if(!t)return;const p=game.players[i];const c=cmdrView(p);const pr=profiles[p.pid];
   t.classList.toggle('active',i===game.active);t.classList.toggle('out',isOut(p));
   {const fr=document.querySelector(`#orn rect[data-i="${i}"]`);if(fr)fr.classList.toggle('act',i===game.active)}
-  {const out=isOut(p),cw=colourway(c,out),art=(pr&&pr.art)||(c&&c.art)||'',st=FRAME_ORDER[i%3],gl=(c&&c.colors&&c.colors[0])||'C';
+  {const out=isOut(p),cw=colourway(c,out),art=(c&&c.pickArt)||(pr&&pr.art)||(c&&c.art)||'',st=FRAME_ORDER[i%3],gl=(c&&c.colors&&c.colors[0])||'C';
    t.style.setProperty('--f',cw.f);t.style.setProperty('--k',cw.k);t.style.setProperty('--a',cw.a);t.classList.toggle('hasart',!!art);t.classList.toggle('dark',cw.f==='#2B2430'||out);
    const ar=$('.art',t),key=art+'|'+gl;
    if(ar.dataset.k!==key){ar.dataset.k=key;
@@ -1853,7 +2080,7 @@ renderSetup();
 (async()=>{
   try{await SP.handleRedirect()}catch(e){toast(e.message)}
   if(SP.ready()){
-    try{const me=await SP.api('GET','/me');SP.me=me&&(me.display_name||me.id)}catch(e){}
+    try{const me=await SP.api('GET','/me');SP.me=me&&(me.display_name||me.id);SP.meId=me&&me.id}catch(e){}
     try{await loadDevices()}catch(e){}
   }
   renderSp();
