@@ -841,11 +841,26 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .plres{max-height:300px;overflow:auto;overscroll-behavior:contain;margin-top:8px;padding-right:2px}
 .plres .ri.on{outline:2px solid var(--k);outline-offset:-2px}
 #plF{margin-top:4px}
+
+.savec{justify-self:start;color:var(--dim)}.savec.on{color:var(--k);opacity:.7}
+
+/* ---- new game mode ---- */
+#passB.over{background:var(--pink);color:var(--on-pink);box-shadow:0 0 0 3px #0b0a09,0 0 0 5px var(--pink)}#passB.over small{color:var(--on-pink)}
+.ngbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:calc(28px + var(--safeT)) 24px 22px;background:var(--pink);color:#fff;border-radius:0 0 32px 32px}
+.ngbar[hidden]{display:none}
+.ngbar h2{font:700 clamp(36px,7vw,64px)/1 var(--sans);font-stretch:75%;text-transform:uppercase;margin:4px 0 6px;color:#fff}
+.ngbar .mic{font:600 10px/14px var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.ngbar .note{color:rgba(255,255,255,.9);max-width:640px;margin:0}
+.ngbar .btn{border-color:#fff;color:#fff;background:transparent}
+#setup.ngmode .hero{display:none}
+.tile.winner .endturn{display:none!important}
+.tile.winner .ttab .tm{display:flex!important}
 </style>
 </head>
 <body>
 
 <section id="setup" class="screen">
+  <div class="ngbar" id="ngBar" hidden><div><span class="mic">&#10022; Battle Music &#10022;</span><h2>New game</h2><p class="note"><span id="ngSub"></span>Same seats as last time. Swap commanders, change who sits where or add new players, then start.</p></div><button class="btn" id="ngBack">Back to current game</button></div>
   <header class="top hero">
     <span class="mic m-tl">✦ Commander</span><span class="mic m-tr">Life · Music ✦</span>
     <span class="mic m-bl">No. 001</span><span class="mic m-br">Est. at your table</span>
@@ -1022,7 +1037,7 @@ const M={key:null,src:null,busy:false,queued:false,paused:true,preview:null,stin
 function desired(){
   if(M.preview)return{key:'pv',src:M.preview};
   if(M.paused||!game)return null;
-  const p=game.players[game.active];const ct=p&&seatCmdrs(p).find(x=>x.c.theme);const pr=p&&profiles[p.pid];
+  const p=game.players[game.active];const cvw=p&&cmdrView(p);const ct=cvw&&cvw.themed;const pr=p&&profiles[p.pid];
   if(!M.stingDone){
     if(ct)return{key:'c:'+p.pid+':'+ct.k,src:ct.c.theme,label:ct.c.flavor||ct.c.name};
     if(pr&&pr.theme)return{key:'p:'+p.pid,src:pr.theme,label:pr.name};
@@ -1142,7 +1157,7 @@ function ensureCmdr(name){
     pending[k]=1;
     scry('/cards/named?fuzzy='+encodeURIComponent(name)).then(j=>{
       const img=j.image_uris||(j.card_faces&&j.card_faces[0]&&j.card_faces[0].image_uris)||{};
-      c.art=img.art_crop||'';c.colors=(j.color_identity&&j.color_identity.length)?j.color_identity:(c.colors.length?c.colors:['C']);
+      Object.assign(c,partnerKind(j));c.art=img.art_crop||'';c.colors=(j.color_identity&&j.color_identity.length)?j.color_identity:(c.colors.length?c.colors:['C']);
       if(c.name.toLowerCase()===name.toLowerCase())c.name=j.name||c.name;
       saveLib();refresh();
     }).catch(()=>{}).finally(()=>delete pending[k]);
@@ -1169,8 +1184,70 @@ const themeCmdrP=(who,k)=>{const pl=plOf(who),c=lib[k];if(!c)return null;if(!pl)
     users.forEach(p=>{p.cmdrs=p.cmdrs||{};if(!p.cmdrs[k]){p.cmdrs[k]={theme:c.theme||null,art:c.artPick?c.art:'',artPick:!!c.artPick,flavor:c.flavor||''};n++}});
     if(users.length){c.theme=null;c.artPick=false;c.flavor=''}});
   if(n){saveProfiles();saveLib()}S.pcMig=1;saveS()})();
+/* full screen helpers (with the older webkit names for iPad Safari) */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+function fsExit(){const f=document.exitFullscreen||document.webkitExitFullscreen;if(f)try{const r=f.call(document);if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+/* a "unit" is what a player sits down with: one commander (key = slug) or a partner pair (key = "a+b", sorted).
+   A pair has ONE theme and ONE background art, stored on the player as pl.cmdrs["a+b"]. */
+const pairKey=(a,b)=>[a,b].sort().join('+');
+const unitFromDeck=d=>d&&d.cmdr?(d.cmdr2?pairKey(d.cmdr,d.cmdr2):d.cmdr):'';
+const unitOk=k=>!!k&&k.split('+').every(x=>lib[x]);
+function unitView(who,key){const pl=plOf(who);const ks=String(key||'').split('+').filter(k=>lib[k]);if(!ks.length)return null;
+  if(ks.length===1){const v=pcm(pl,ks[0]);return Object.assign({},v,{key,ks,pair:false})}
+  const dk=pl&&(pl.decks||[]).find(d=>d.cmdr2&&unitFromDeck(d)===key);if(dk)ks.splice(0,2,dk.cmdr,dk.cmdr2);
+  const a=pcm(pl,ks[0]),b=pcm(pl,ks[1]);const cfg=(pl&&pl.cmdrs&&pl.cmdrs[key])||{};const cols=[...new Set([...(a.colors||[]),...(b.colors||[])])];
+  return{key,ks,pair:true,name:shortName(a.flavor||a.name)+' & '+shortName(b.flavor||b.name),flavor:'',colors:WUBRG.filter(x=>cols.includes(x)),
+    art:cfg.artPick&&cfg.art?cfg.art:(a.art||b.art||''),artPick:!!(cfg.artPick&&cfg.art),theme:cfg.theme||null}}
+function unitSet(who,key,patch){const pl=plOf(who);if(!pl)return;if(key.includes('+')){pl.cmdrs=pl.cmdrs||{};pl.cmdrs[key]=Object.assign(pl.cmdrs[key]||{},patch);if(profiles[pl.id])saveProfiles()}else pcSet(pl,key,patch)}
+function forgetUnit(pl,key){pl.decks=(pl.decks||[]).filter(d=>unitFromDeck(d)!==key);if(pl.cmdrs)delete pl.cmdrs[key];if(profiles[pl.id])saveProfiles()}
+const themeUnit=(who,key)=>{const pl=plOf(who);if(!key.includes('+'))return themeCmdrP(pl,key);const v=()=>unitView(pl,key)||{name:'these partners'};
+  if(!pl)return null;
+  return{title:'Theme for '+v().name+' · '+(pl.name||'this player'),note:'One theme for the pair. Plays on '+(pl.name||'their')+"'s turn while these partners are in play.",
+    empty:'No theme for this pair. '+(pl.name||'Their')+"'s own music plays instead.",get:()=>v().theme,set:t=>unitSet(pl,key,{theme:t}),key:'c:'+pl.id+':'+key,cmdr:null}};
+const artUnit=(pl,key)=>{const v=()=>unitView(pl,key)||{};const ks=key.split('+');
+  return{who:(v().name||'Commander')+' · '+pl.name,start:(lib[ks[0]]||{}).name||'',commander:!key.includes('+'),get art(){return v().artPick?v().art:''},
+    pick(a){unitSet(pl,key,a.art?{art:a.art,artPick:true,flavor:key.includes('+')?'':(a.flavor||'')}:{art:'',artPick:false,flavor:''});refresh();if(built)updateBoard()}}};
+function isSaved(r,pl){const u=unitFromDeck({cmdr:r.cmdr,cmdr2:r.p2?r.cmdr2:''});return !!(pl&&(pl.decks||[]).some(d=>unitFromDeck(d)===u))}
+function saveBtn(i,r,pl){if(!pl||!r.cmdr||!lib[r.cmdr])return'';const saved=isSaved(r,pl);const what=r.p2&&r.cmdr2?'pair':'commander';
+  return `<button type="button" class="linkb savec${saved?' on':''}" data-savec="${i}" ${saved?'aria-pressed="true"':''}>${saved?'✓ Saved to '+esc(pl.name):'☆ Save '+what+' to '+esc(pl.name)}</button>`}
+function pairChip(i,r,pl){const u=pairKey(r.cmdr,r.cmdr2);const v=unitView(pl,u);const th=v&&v.theme;
+  return `<button class="chip${th?' set':''}" data-ptheme="${i}" ${pl?'':'disabled'}>${pipsHTML(v)}<span style="overflow:hidden"><span class="t">${th?'♪ '+esc(th.title):'Pair theme'}</span><small>${th?esc(th.sub||''):pl?'Optional · one theme for both partners':'Seat a player first'}</small></span></button>`}
+/* one-time: partner pairs inherit a theme/art from either partner if the pair has none yet */
+(function(){if(S.pairMig)return;let n=0;Object.values(profiles).forEach(pl=>{(pl.decks||[]).forEach(d=>{if(!d.cmdr2)return;const key=pairKey(d.cmdr,d.cmdr2);pl.cmdrs=pl.cmdrs||{};if(pl.cmdrs[key])return;
+    const a=pcm(pl,d.cmdr)||{},b=pcm(pl,d.cmdr2)||{};const th=a.theme||b.theme;const art=a.artPick?a.art:b.artPick?b.art:'';
+    if(th||art){pl.cmdrs[key]={theme:th||null,art,artPick:!!art};n++}})});if(n)saveProfiles();S.pairMig=1;saveS()})();
+/* which commanders can have a second commander, and of what kind (from the card's own text) */
+function partnerKind(cd){if(!cd||!(cd.type_line||cd.oracle_text||cd.keywords||cd.card_faces))return{};
+  const ot=[cd.oracle_text||''].concat((cd.card_faces||[]).map(f=>f.oracle_text||'')).join('\n');const tl=cd.type_line||'';const kw=(cd.keywords||[]).map(x=>String(x).toLowerCase());
+  const pw=ot.match(/Partner with ([^\n(]+?)\s*(?:\(|\n|$)/);
+  if(pw)return{pk:'with',pw:pw[1].trim()};
+  if(/Choose a Background/i.test(ot))return{pk:'chooser',pw:''};
+  if(/Enchantment/.test(tl)&&/\bBackground\b/.test(tl))return{pk:'background',pw:''};
+  if(/Doctor's companion/i.test(ot)||kw.includes("doctor's companion"))return{pk:'companion',pw:''};
+  if(/Legendary/.test(tl)&&/—[^—]*\bDoctor\b/.test(tl))return{pk:'doctor',pw:''};
+  if(/Friends forever/i.test(ot)||kw.includes('friends forever'))return{pk:'friends',pw:''};
+  if(kw.some(x=>x==='partner'||x.startsWith('partner'))||/(^|\n)Partner(\b|—)/.test(ot))return{pk:'partner',pw:''};
+  return{pk:'',pw:''}}
+const PK_PENDING={};
+function canPartner(k){const e=lib[k];if(!e)return false;if(e.pk===undefined){lookupPartner(k);return false}return !!e.pk}
+function lookupPartner(k){const e=lib[k];if(!e||PK_PENDING[k])return;PK_PENDING[k]=1;
+  scry('/cards/named?exact='+encodeURIComponent(e.name)).then(j=>{Object.assign(e,partnerKind(j));if(e.pk===undefined)e.pk='';saveLib();if(!$('#setup').hidden)renderRows()}).catch(()=>{}).finally(()=>setTimeout(()=>delete PK_PENDING[k],30000))}
+function partnerLabel(k){const e=lib[k]||{};return({with:'+ Add '+shortName(e.pw||'partner'),chooser:'+ Add background',background:'+ Add commander',companion:'+ Add Doctor',doctor:'+ Add companion'})[e.pk]||'+ Add partner'}
+function partnerPh(k){const e=lib[k]||{};return({with:e.pw||'Partner',chooser:'Background',background:'Commander who can choose a Background',companion:'Doctor',doctor:"Doctor's companion",friends:'Friends forever commander'})[e.pk]||'Partner commander'}
+function partnerFilter(k){const e=lib[k]||{};return({with:'!"'+String(e.pw||'').replace(/"/g,'')+'"',chooser:'t:background',background:'o:"choose a background"',companion:'t:doctor is:commander',doctor:'o:"doctor\'s companion"',friends:'o:"friends forever"',partner:'kw:partner is:commander'})[e.pk]||'is:commander'}
+/* game over + new game flow */
+let NG=false;
+function winnerIdx(){if(!game)return -1;const alive=game.players.map((p,x)=>isOut(p)?-1:x).filter(x=>x>=0);return game.players.length>1&&alive.length===1?alive[0]:-1}
+function openNewGameSetup(){NG=true;showSetup();window.scrollTo(0,0)}
+function askNewGame(){
+  if(!game||winnerIdx()>=0){openNewGameSetup();return}
+  openModal(`<h3>Start a new game?</h3><p class="note">This game is still going. Starting a new one resets every life total, poison and commander damage counter, and turn time. Nothing is lost until you tap <b>Start new game</b> on the next screen.</p>
+    <div class="mact"><button class="btn pri" id="ngYes">Set up new game</button><button class="btn" id="ngNo">Keep playing</button></div>`);
+  $('#ngYes').onclick=()=>{closeModal();openNewGameSetup()};$('#ngNo').onclick=closeModal}
+{const _mw=markWinner;markWinner=function(){_mw();if(built&&game)updateHub()}}
 function seatCmdrs(o){return [o&&o.cmdr,o&&o.cmdr2].filter(k=>k&&lib[k]).map(k=>({k,c:pcm(o&&o.pid,k)}))}
-function cmdrView(o){
+function cmdrView(o){const _v=cmdrView0(o);if(!_v)return _v;const _l=seatCmdrs(o);if(_l.length===2){const key=pairKey(_l[0].k,_l[1].k);const u=unitView(o&&o.pid,key)||{};_v.pickArt=u.artPick?u.art:'';_v.themed=u.theme?{k:key,c:{theme:u.theme,name:_v.name}}:null}return _v}
+function cmdrView0(o){
   const list=seatCmdrs(o);if(!list.length)return null;
   const colors=[...new Set(list.flatMap(x=>x.c.colors||[]))];
   return{pickArt:(list.find(x=>x.c.artPick&&x.c.art)||{c:{}}).c.art||'',name:list.length>1?list.map(x=>shortName(x.c.flavor||x.c.name)).join(' & '):(list[0].c.flavor||list[0].c.name),colors:WUBRG.filter(x=>colors.includes(x)).concat(colors.includes('C')&&!colors.some(x=>WUBRG.includes(x))?['C']:[]),art:(list.find(x=>x.c.art)||{c:{}}).c.art||'',themed:list.find(x=>x.c.theme)};
@@ -1201,11 +1278,11 @@ function renderRows(){
       <button class="chip pchip${pl?' set':''}" data-swap="${i}"><span class="thumb" style="${pl&&pl.art?'background-image:url(&quot;'+esc(pl.art)+'&quot;)':''}"></span><span style="overflow:hidden"><span class="t">${pl?esc(pl.name):'Choose player'}</span><small>${pl?(pl.theme?'♪ '+esc(pl.theme.title):'No music · plays the background'):'Empty seat'}</small></span></button>
       <div class="cmdrs">
         <input class="inp pcmdr" data-slot="a" aria-label="Seat ${i+1} commander" placeholder="Commander" data-orig="${esc(c?(c.flavor||c.name):'')}" value="${esc(c?(c.flavor||c.name):'')}" autocomplete="off">
-                ${r.p2?`<div class="row" style="flex-wrap:nowrap;gap:6px"><input class="inp pcmdr" data-slot="b" aria-label="Seat ${i+1} partner commander" placeholder="Partner commander" data-orig="${esc(c2?(c2.flavor||c2.name):'')}" value="${esc(c2?(c2.flavor||c2.name):'')}" autocomplete="off" style="flex:1"><button class="btn rmp" data-rmp="${i}" aria-label="Remove partner">✕</button></div>`
-          :`<button class="linkb" data-addp="${i}" ${c?'':'hidden'}>+ Add partner</button>`}
-        ${quickDecks(i,r,pl)}
+                ${r.p2?`<div class="row" style="flex-wrap:nowrap;gap:6px"><input class="inp pcmdr" data-slot="b" aria-label="Seat ${i+1} partner commander" placeholder="${esc(partnerPh(r.cmdr))}" data-orig="${esc(c2?(c2.flavor||c2.name):'')}" value="${esc(c2?(c2.flavor||c2.name):'')}" autocomplete="off" style="flex:1"><button class="btn rmp" data-rmp="${i}" aria-label="Remove partner">✕</button></div>`
+          :`<button class="linkb" data-addp="${i}" ${c&&canPartner(r.cmdr)?'':'hidden'}>${esc(partnerLabel(r.cmdr))}</button>`}
+        ${saveBtn(i,r,pl)}${quickDecks(i,r,pl)}
       </div>
-      <div class="themes">${themeChip(i,'a',c,r.p2&&c2)}${r.p2&&c2?themeChip(i,'b',c2):''}</div>
+      <div class="themes">${r.p2&&c&&c2?pairChip(i,r,pl):themeChip(i,'a',c,false)}</div>
     </div>`}).join('');
 }
 function themeChip(i,slot,c,named){
@@ -1251,8 +1328,9 @@ function renderSetup(){
   segHTML($('#modeSeg'),[['song','Whole song'],['30','30 s'],['60','60 s'],['loop','Loop']],S.turnMode,v=>{S.turnMode=v;saveS();if(game){restartSting();sync()}});
   segHTML($('#layoutSeg'),[['face','Face players'],['upright','All upright']],S.layout,v=>{S.layout=v;if(S.rot)Object.keys(S.rot).forEach(k=>{if(k.startsWith(v))delete S.rot[k]});saveS()});
   $('#dipT').checked=S.dip;$('#rndT').checked=S.randomFirst;
-  $('#startBtn').textContent=game?'Back to game':'Start game';
-  $('#newBtn').hidden=!game;
+  $('#startBtn').textContent=NG?'Start new game':game?'Back to game':'Start game';
+  $('#newBtn').hidden=!game||NG;
+  $('#setup').classList.toggle('ngmode',NG);const nb=$('#ngBar');if(nb){nb.hidden=!NG;$('#ngSub').textContent=game&&winnerIdx()>=0?gname(game.players[winnerIdx()])+' won the last game. ':'';$('#ngBack').textContent=game&&winnerIdx()>=0?'Back to final board':'Back to current game'}
 }
 function bindSetup(){
   $('#cMinus').onclick=()=>{S.count=Math.max(2,S.count-1);saveS();renderRows()};
@@ -1278,12 +1356,16 @@ function bindSetup(){
     const slot=e.target.dataset.slot==='b'?'cmdr2':'cmdr';
     pod.rows[i][slot]=ensureCmdr(e.target.value);savePod();
     if(game&&game.players[i]){game.players[i][slot]=pod.rows[i][slot];saveGame()}
-    recordDeck(i);renderRows();
+    renderRows();
   });
   rows.addEventListener('focusin',e=>{const inp=e.target.closest('.pcmdr');if(!inp||inp._cs)return;inp._cs=1;
-    csAttach(inp,{commander:true,onPick:cd=>{const i=+inp.closest('.prow').dataset.i;setRowCmdr(i,inp.dataset.slot==='b'?'cmdr2':'cmdr',cd,inp)}})});
+    csAttach(inp,{commander:true,filter:inp.dataset.slot==='b'?()=>partnerFilter(pod.rows[+inp.closest('.prow').dataset.i].cmdr):null,onPick:cd=>{const i=+inp.closest('.prow').dataset.i;setRowCmdr(i,inp.dataset.slot==='b'?'cmdr2':'cmdr',cd,inp)}})});
   rows.addEventListener('click',e=>{const qd=e.target.closest('[data-qd]');if(qd){const [x,n]=qd.dataset.qd.split(':').map(Number);quickLoad(x,n);return}
-    const sw=e.target.closest('[data-swap]');if(sw){openSwap(+sw.dataset.swap);return}const ap=e.target.closest('[data-addp]');if(ap){const r=pod.rows[+ap.dataset.addp];r.p2=true;savePod();renderRows();const inp=$(`.prow[data-i="${ap.dataset.addp}"] [data-slot="b"]`);if(inp)inp.focus();return}
+    const sv=e.target.closest('[data-savec]');if(sv){const x=+sv.dataset.savec,r=pod.rows[x],pl=profiles[r.pid];if(!pl)return;const was=isSaved(r,pl);recordDeck(x);renderRows();toast(was?'Already in '+pl.name+"'s commanders":'Saved to '+pl.name+"'s commanders");return}
+    const pt=e.target.closest('[data-ptheme]');if(pt&&!pt.disabled){const r=pod.rows[+pt.dataset.ptheme];openTheme(themeUnit(profiles[r.pid],pairKey(r.cmdr,r.cmdr2)));return}
+    const sw=e.target.closest('[data-swap]');if(sw){openSwap(+sw.dataset.swap);return}const ap=e.target.closest('[data-addp]');if(ap){const x=+ap.dataset.addp,r=pod.rows[x];const e0=lib[r.cmdr];
+    if(e0&&e0.pk==='with'&&e0.pw){r.p2=true;r.cmdr2=ensureCmdr(e0.pw);savePod();if(game&&game.players[x]){game.players[x].cmdr2=r.cmdr2;saveGame();if(built)updateBoard()}renderRows();return}
+    r.p2=true;savePod();renderRows();const inp=$(`.prow[data-i="${ap.dataset.addp}"] [data-slot="b"]`);if(inp)inp.focus();return}
     const rp=e.target.closest('[data-rmp]');if(rp){const x=+rp.dataset.rmp,r=pod.rows[x];r.p2=false;r.cmdr2='';savePod();if(game&&game.players[x]){game.players[x].cmdr2='';saveGame()}renderRows();return}
     const b=e.target.closest('[data-theme]');if(b&&!b.disabled){const [x,slot]=b.dataset.theme.split(':');openTheme(themeCmdrP(pod.rows[+x].pid,pod.rows[+x][slot==='b'?'cmdr2':'cmdr']))}});
   $('#spCard').addEventListener('click',async e=>{
@@ -1297,10 +1379,11 @@ function bindSetup(){
   });
   $('#spCard').addEventListener('change',e=>{if(e.target.id==='devS'){S.device=e.target.value;saveS();const m=SP.devices.find(d=>d.name===S.device);SP.devId=m?m.id:null;M.err='';}});
   const podReady=()=>{const e=pod.rows.slice(0,S.count).findIndex(r=>!profiles[r.pid]);if(e>=0){toast(`Seat ${e+1} is empty. Tap it to choose a player, or lower the player count.`);return false}return true};
-  $('#startBtn').onclick=()=>{if(!game){if(!podReady())return;newGame()}showGame()};
+  $('#startBtn').onclick=()=>{if(NG||!game){if(!podReady())return;NG=false;newGame();showGame();return}showGame()};
+  $('#ngBack').onclick=()=>{NG=false;showGame()};
   $('#addPB').onclick=()=>editPlayer(null,null);
   $('#profB').onclick=openProfiles;
-  $('#newBtn').onclick=()=>{if(!podReady())return;newGame();showGame()};
+  $('#newBtn').onclick=()=>askNewGame();
 }
 
 /* ================= theme modal ================= */
@@ -1809,7 +1892,7 @@ const CS={el:null,inp:null,opts:null,items:[],sel:-1,req:0,t:0};
 function cardItem(cd){const f=(cd.image_uris?cd:(cd.card_faces||[]).find(x=>x.image_uris))||{};const u=f.image_uris||{};
   const fl=cd.flavor_name||(cd.card_faces&&cd.card_faces[0]&&cd.card_faces[0].flavor_name)||(cd.printed_name&&cd.printed_name!==cd.name?cd.printed_name:'');
   const tl=cd.type_line||'',ot=cd.oracle_text||(cd.card_faces||[]).map(x=>x.oracle_text||'').join(' ');
-  return{id:cd.id,name:cd.name,flavor:fl||'',art:u.art_crop||'',set:cd.set_name||'',artist:cd.artist||'',ci:cd.color_identity||[],
+  return{...partnerKind(cd),id:cd.id,name:cd.name,flavor:fl||'',art:u.art_crop||'',set:cd.set_name||'',artist:cd.artist||'',ci:cd.color_identity||[],
     c:/Legendary/.test(tl)&&/(Creature|Background|Vehicle|Spacecraft)/.test(tl)||/can be your commander/i.test(ot)}}
 let FLAV=null;
 function flavIdx(){
@@ -1845,7 +1928,7 @@ function csQuery(q){q=q.trim();clearTimeout(CS.t);if(q.length<2){csClose();retur
   const my=++CS.req,opts=CS.opts;csShow('<div class="snote">Searching Scryfall…</div>');
   CS.t=setTimeout(async()=>{
     const qs=q.replace(/"/g,'');let err='';
-    const main=scry('/cards/search?unique=art&order=edhrec&q='+encodeURIComponent(qs+(opts.commander?' is:commander':'')+' game:paper'))
+    const main=scry('/cards/search?unique=art&order=edhrec&q='+encodeURIComponent(qs+(opts.filter?' '+(typeof opts.filter==='function'?opts.filter():opts.filter):(opts.commander?' is:commander':''))+' game:paper'))
       .then(j=>(j.data||[]).slice(0,30).map(cardItem)).catch(e=>{if(e.status!==404)err=e.status?'Scryfall error '+e.status:'Couldn\'t reach Scryfall';return[]});
     const fl=flavIdx().then(items=>{const ql=qs.toLowerCase();return items.filter(x=>x.flavor.toLowerCase().includes(ql)&&(!opts.commander||x.c)).slice(0,15)}).catch(()=>[]);
     const [a,b]=await Promise.all([main,fl]);if(my!==CS.req)return;
@@ -1860,20 +1943,20 @@ function csPick(k){const it=CS.items[k],opts=CS.opts;if(!it)return;csClose();if(
 /* ===== v3: commander library + saved commanders per player ===== */
 /* the shared catalogue entry only holds the card itself (name, colours, default art);
    music, picked art and reskin names live on each player (pl.cmdrs[k]) */
-function libFromCard(cd){const nm=String(cd.name||'').toLowerCase();const k=Object.keys(lib).find(x=>lib[x]&&String(lib[x].name||'').toLowerCase()===nm)||slug(cd.name);if(!k)return'';const c=lib[k]||{name:cd.name,colors:[],art:'',theme:null};
-  c.name=cd.name;c.colors=cd.ci&&cd.ci.length?cd.ci:(c.colors&&c.colors.length?c.colors:['C']);
+function libFromCard(cd){if(cd.pk!==undefined){const nm0=String(cd.name||'').toLowerCase();const k0=Object.keys(lib).find(x=>lib[x]&&String(lib[x].name||'').toLowerCase()===nm0);if(k0){lib[k0].pk=cd.pk;lib[k0].pw=cd.pw||''}}const nm=String(cd.name||'').toLowerCase();const k=Object.keys(lib).find(x=>lib[x]&&String(lib[x].name||'').toLowerCase()===nm)||slug(cd.name);if(!k)return'';const c=lib[k]||{name:cd.name,colors:[],art:'',theme:null};
+  c.name=cd.name;c.colors=cd.ci&&cd.ci.length?cd.ci:(c.colors&&c.colors.length?c.colors:['C']);if(cd.pk!==undefined){c.pk=cd.pk;c.pw=cd.pw||''}
   if(!c.art&&cd.art&&!cd.flavor)c.art=cd.art;lib[k]=c;saveLib();if(!c.art)ensureCmdr(cd.name);return k}
 function pickFor(who,k,cd){const pl=plOf(who);if(pl)pcSet(pl,k,{art:cd.art||'',artPick:!!cd.art,flavor:cd.flavor||''});else{const c=lib[k];if(c&&cd.art){c.art=cd.art;c.artPick=true;c.flavor=cd.flavor||'';saveLib()}}}
 function setRowCmdr(i,slot,cd,inp){const k=libFromCard(cd);if(!k)return;pickFor(pod.rows[i].pid,k,cd);if(inp)inp.dataset.skip='1';
   pod.rows[i][slot]=k;savePod();if(game&&game.players[i]){game.players[i][slot]=k;saveGame();if(built)updateBoard()}
-  recordDeck(i);renderRows();if(game&&i===game.active){restartSting();sync()}}
+  renderRows();if(game&&i===game.active){restartSting();sync()}}
 const deckKey=d=>(d.cmdr||'')+'|'+(d.cmdr2||'');
 function recordDeck(i){const r=pod.rows[i];const pl=r&&profiles[r.pid];if(!pl||!r.cmdr||!lib[r.cmdr])return;
   const d={cmdr:r.cmdr,cmdr2:r.p2&&r.cmdr2&&lib[r.cmdr2]?r.cmdr2:'',t:Date.now()};const key=deckKey(d);
   pl.decks=(pl.decks||[]).filter(x=>deckKey(x)!==key&&!(d.cmdr2&&x.cmdr===d.cmdr&&!x.cmdr2&&Date.now()-(x.t||0)<15*6e4));
   pl.decks.unshift(d);pl.decks=pl.decks.slice(0,16);saveProfiles()}
 function deckName(d,pl){const a=pcm(pl,d.cmdr),b=d.cmdr2&&pcm(pl,d.cmdr2);if(!a)return'';const n=x=>shortName(x.flavor||x.name);return b?n(a)+' & '+n(b):(a.flavor||a.name)}
-function deckArt(d,pl){const a=pcm(pl,d.cmdr);return a&&a.art||''}
+function deckArt(d,pl){const v=unitView(pl,unitFromDeck(d));return v&&v.art||''}
 function quickDecks(i,r,pl){if(!pl||!pl.decks||!pl.decks.length)return'';const cur=deckKey({cmdr:r.cmdr,cmdr2:r.p2?r.cmdr2:''});
   const list=pl.decks.map((d,n)=>({d,n})).filter(x=>lib[x.d.cmdr]&&deckKey(x.d)!==cur).slice(0,4);if(!list.length)return'';
   return `<div class="qd"><span class="qdl">${esc(pl.name)}'s commanders</span>${list.map(x=>`<button type="button" class="qchip" data-qd="${i}:${x.n}"><span class="qth" style="${deckArt(x.d,pl)?'background-image:url(&quot;'+esc(deckArt(x.d,pl))+'&quot;)':''}"></span>${esc(deckName(x.d,pl))}</button>`).join('')}</div>`}
@@ -1881,16 +1964,16 @@ function quickLoad(i,n){const r=pod.rows[i],pl=profiles[r.pid];const d=pl&&pl.de
   r.cmdr=d.cmdr;r.cmdr2=d.cmdr2||'';r.p2=!!d.cmdr2;savePod();
   if(game&&game.players[i]){game.players[i].cmdr=r.cmdr;game.players[i].cmdr2=r.cmdr2;saveGame();if(built)updateBoard();if(i===game.active){restartSting();sync()}}
   recordDeck(i);renderRows();toast(deckName(d,pl)+' loaded for '+pl.name)}
-function plCmdrKeys(pl){const ks=[];(pl.decks||[]).forEach(d=>[d.cmdr,d.cmdr2].forEach(k=>{if(k&&lib[k]&&!ks.includes(k))ks.push(k)}));Object.keys(pl.cmdrs||{}).forEach(k=>{if(lib[k]&&!ks.includes(k))ks.push(k)});return ks}
-function cmdrRowHTML(pl,k,acts){const v=pcm(pl,k);return `<div class="crow" data-k="${esc(k)}"${pl&&pl.id?` data-p="${esc(pl.id)}"`:''}><span class="cth" style="${v.art?'background-image:url(&quot;'+esc(v.art)+'&quot;)':''}"></span>
-  <span class="cinfo"><b>${pipsHTML(v)} ${esc(v.flavor||v.name)}</b><small>${v.flavor?esc(v.name)+' · ':''}${v.theme?'♪ '+esc(v.theme.title):pl?'No music · uses '+esc(pl.name||'their')+(pl.name?"'s":'')+' own':'No music'}</small></span>
+function plCmdrKeys(pl){const ks=[];(pl.decks||[]).forEach(d=>{const u=unitFromDeck(d);if(u&&unitOk(u)&&!ks.includes(u))ks.push(u)});Object.keys(pl.cmdrs||{}).forEach(k=>{if(unitOk(k)&&!ks.includes(k))ks.push(k)});return ks}
+function cmdrRowHTML(pl,k,acts){const v=unitView(pl,k);if(!v)return'';return `<div class="crow" data-k="${esc(k)}"${pl&&pl.id?` data-p="${esc(pl.id)}"`:''}><span class="cth" style="${v.art?'background-image:url(&quot;'+esc(v.art)+'&quot;)':''}"></span>
+  <span class="cinfo"><b>${pipsHTML(v)} ${esc(v.flavor||v.name)}</b><small>${v.pair?'Partners · ':v.flavor?esc(v.name)+' · ':''}${v.theme?'♪ '+esc(v.theme.title):pl?'No music · uses '+esc(pl.name||'their')+(pl.name?"'s":'')+' own':'No music'}</small></span>
   <span class="cact">${acts}</span></div>`}
 function renderPlDecks(pl){const el=$('#peDecks');if(!el)return;const ks=plCmdrKeys(pl);
   el.innerHTML=ks.length?ks.map(k=>cmdrRowHTML(pl,k,'<button type="button" class="btn sm" data-ca="art">Art</button><button type="button" class="btn sm" data-ca="music">Music</button><button type="button" class="btn sm" data-ca="rm">Remove</button>')).join(''):'<div class="cur none">None yet. Search below, or just play: commanders are saved when a game starts.</div>';
   el.onclick=e=>{const b=e.target.closest('[data-ca]');if(!b)return;const k=b.closest('[data-k]').dataset.k;
-    if(b.dataset.ca==='art')openArt(artCmdrP(pl,k),renderEditor);
-    if(b.dataset.ca==='music')openTheme(themeCmdrP(pl,k),renderEditor);
-    if(b.dataset.ca==='rm'){forgetCmdr(pl,k);renderPlDecks(pl)}}}
+    if(b.dataset.ca==='art')openArt(artUnit(pl,k),renderEditor);
+    if(b.dataset.ca==='music')openTheme(themeUnit(pl,k),renderEditor);
+    if(b.dataset.ca==='rm'){forgetUnit(pl,k);renderPlDecks(pl)}}}
 function forgetCmdr(pl,k){pl.decks=(pl.decks||[]).filter(d=>d.cmdr!==k&&d.cmdr2!==k);if(pl.cmdrs)delete pl.cmdrs[k];if(profiles[pl.id])saveProfiles()}
 const artCmdrP=(pl,k)=>{const c=lib[k];const v=()=>pcm(pl,k);return{who:(v().flavor||c.name)+' · '+pl.name,start:c.name,commander:true,get art(){return v().artPick?v().art:''},
   pick(a){pcSet(pl,k,a.art?{art:a.art,artPick:true,flavor:a.flavor||''}:{art:'',artPick:false,flavor:''});refresh();if(built)updateBoard()}}};
@@ -1922,15 +2005,15 @@ function openProfiles(tab){if(tab)libTab=tab;
 function renderLibCmdrs(){const el=$('#clist');if(!el)return;
   const pls=Object.values(profiles).sort((a,b)=>a.name.localeCompare(b.name));const used=new Set();
   const inGame=k=>game&&game.players.some(p=>p.cmdr===k||p.cmdr2===k);
-  let html=pls.map(pl=>{const ks=plCmdrKeys(pl);ks.forEach(k=>used.add(k));pod.rows.forEach(r=>{if(r.pid===pl.id){[r.cmdr,r.cmdr2].forEach(k=>{if(k)used.add(k)})}});
+  let html=pls.map(pl=>{const ks=plCmdrKeys(pl);ks.forEach(u=>u.split('+').forEach(k=>used.add(k)));pod.rows.forEach(r=>{if(r.pid===pl.id){[r.cmdr,r.cmdr2].forEach(k=>{if(k)used.add(k)})}});
     return `<div class="lgh">${esc(pl.name)}</div>`+(ks.length?ks.map(k=>cmdrRowHTML(pl,k,'<button type="button" class="btn sm" data-ca="art">Art</button><button type="button" class="btn sm" data-ca="music">Music</button><button type="button" class="btn sm" data-ca="rm">Remove</button>')).join(''):'<div class="cur none">No commanders saved yet.</div>')}).join('');
   const rest=Object.keys(lib).filter(k=>lib[k]&&lib[k].name&&!used.has(k)).sort((a,b)=>lib[a].name.localeCompare(lib[b].name));
   if(rest.length)html+=`<div class="lgh">Not saved to a player</div>`+rest.map(k=>cmdrRowHTML(null,k,`<button type="button" class="btn sm warn" data-ca="del" ${inGame(k)?'disabled title="In the current game"':''}>Delete</button>`)).join('');
   el.innerHTML=html||'<div class="cur none">No commanders yet.</div>';
   el.onclick=e=>{const b=e.target.closest('[data-ca]');if(!b||b.disabled)return;const row=b.closest('[data-k]'),k=row.dataset.k,pl=profiles[row.dataset.p];const back=()=>openProfiles('cmdrs');
-    if(b.dataset.ca==='art'&&pl)openArt(artCmdrP(pl,k),back);
-    if(b.dataset.ca==='music'&&pl)openTheme(themeCmdrP(pl,k),back);
-    if(b.dataset.ca==='rm'&&pl){forgetCmdr(pl,k);renderLibCmdrs();refresh();toast((lib[k].name)+' removed from '+pl.name)}
+    if(b.dataset.ca==='art'&&pl)openArt(artUnit(pl,k),back);
+    if(b.dataset.ca==='music'&&pl)openTheme(themeUnit(pl,k),back);
+    if(b.dataset.ca==='rm'&&pl){const nm=(unitView(pl,k)||{}).name||'Commander';forgetUnit(pl,k);renderLibCmdrs();refresh();toast(nm+' removed from '+pl.name)}
     if(b.dataset.ca==='del'){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again';return}
       const nm=lib[k].name;delete lib[k];saveLib();
       pod.rows.forEach(r=>{if(r.cmdr===k){r.cmdr=r.cmdr2||'';r.cmdr2='';r.p2=false}if(r.cmdr2===k){r.cmdr2='';r.p2=false}});savePod();
@@ -1978,7 +2061,7 @@ function updateHub(){
   const u=$('#undoB');if(u)u.disabled=!hist.length;
   const tn=$('#turnN');if(tn)tn.textContent='Round '+game.round+' · '+gname(game.players[game.active]);
   const mb=$('#musB');if(mb){mb.innerHTML=M.paused?ICON.play:ICON.pause;mb.setAttribute('aria-label',M.paused?'Play music':'Pause music')}
-  const pb=$('#passB');if(pb){pb.querySelector('span').textContent=arrange?'Done rotating':'Pass turn';if(arrange)tn.textContent='Turn the cards to face each player'}
+  const pb=$('#passB');if(pb){const w=winnerIdx();pb.classList.toggle('over',w>=0&&!arrange);pb.querySelector('span').textContent=arrange?'Done rotating':w>=0?'New game':'Pass turn';if(arrange)tn.textContent='Turn the cards to face each player';else if(w>=0&&tn)tn.textContent=gname(game.players[w])+' wins'}
   updateNP();tickClock();
 }
 function updateNP(){
@@ -2019,7 +2102,7 @@ function bindBoard(){
     if(e.target.closest('.pz')){toggleTray(i,'pz');return}
     if(e.target.closest('.cd')){toggleTray(i,'cd');return}
     const id=e.target.closest('button')&&e.target.closest('button').id;
-    if(id==='passB'){if(arrange)setArrange(false);else pass()}
+    if(id==='passB'){if(arrange)setArrange(false);else if(winnerIdx()>=0)askNewGame();else pass()}
     if(id==='undoB')undo();
     if(id==='musB'){M.paused=!M.paused;M.err='';updateHub();if(!M.paused)restartSting();sync()}
     if(id==='menuB')openMenu();
@@ -2054,13 +2137,13 @@ function openMenu(){
   openModal(`<h3>Menu</h3>
     <span class="lbl">A player's music plays for</span><div class="seg" id="mSeg"></div>
     <div class="status"><span class="dot ${SP.ready()?(M.err?'bad':'ok'):''}"></span><div>${SP.ready()?(M.err?esc(M.err):'Spotify connected'+(S.device?' · '+esc(S.device):'')):'Spotify not connected'}</div></div>
-    <div class="mact"><button class="btn pri" id="mBack">Back to game</button><button class="btn" id="mSetup">Players, themes and Spotify</button><button class="btn" id="mRot">Rotate player cards</button><button class="btn" id="mFull">Full screen</button><button class="btn warn" id="mNew">New game</button></div>`);
+    <div class="mact"><button class="btn pri" id="mBack">Back to game</button><button class="btn" id="mSetup">Players, themes and Spotify</button><button class="btn" id="mRot">Rotate player cards</button><button class="btn" id="mFull">${fsEl()?'Exit full screen':'Full screen'}</button><button class="btn warn" id="mNew">New game</button></div>`);
   segHTML($('#mSeg'),[['song','Whole song'],['30','30 s'],['60','60 s'],['loop','Loop']],S.turnMode,v=>{S.turnMode=v;saveS();restartSting();sync()});
   $('#mBack').onclick=closeModal;
   $('#mSetup').onclick=()=>{closeModal();showSetup()};
   $('#mRot').onclick=()=>{closeModal();setArrange(true)};
-  $('#mFull').onclick=()=>{closeModal();const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>toast('Full screen is not available here. Add this page to your home screen instead.'))};
-  $('#mNew').onclick=()=>{$('#mNew').textContent='Tap again to reset life totals';$('#mNew').onclick=()=>{closeModal();newGame();showGame()}};
+  $('#mFull').onclick=()=>{closeModal();if(fsEl()){fsExit();return}const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():d.webkitRequestFullscreen?Promise.resolve(d.webkitRequestFullscreen()):Promise.reject()).catch(()=>toast('Full screen is not available here. Add this page to your home screen instead.'))};
+  $('#mNew').onclick=()=>{closeModal();askNewGame()};
 }
 
 /* ================= screens ================= */
