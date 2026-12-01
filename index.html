@@ -169,10 +169,8 @@ ol.steps a{color:var(--md-sys-color-primary)}
 .laybtn:hover{background:color-mix(in srgb,var(--md-sys-color-on-surface) 8%,transparent)}
 .laybtn .chev{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
 .laybtn[aria-expanded=true] .chev{transform:rotate(180deg)}
-.layico{width:30px;height:36px;flex:none;color:var(--md-sys-color-on-surface)}
+.layico{width:36px;height:44px;flex:none;color:var(--md-sys-color-on-surface)}
 .layico .c{fill:color-mix(in srgb,currentColor 14%,transparent);stroke:currentColor;stroke-width:1}
-.layico .e{stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.layico .h{fill:var(--pink)}
 .laymenu{position:absolute;right:0;top:calc(100% + var(--space-4));z-index:20;width:min(340px,100%);padding:var(--space-8);background:var(--md-sys-color-surface-container-low);border:1px solid var(--md-sys-color-outline-variant);border-radius:var(--md-sys-shape-sm);box-shadow:var(--md-elev-3)}
 .laymenu[hidden]{display:none}
 .laymenu button{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:var(--space-16);width:100%;padding:var(--space-8);border-radius:var(--md-sys-shape-xs);background:transparent;color:var(--md-sys-color-on-surface);text-align:left}
@@ -407,6 +405,8 @@ ol.steps a{color:var(--md-sys-color-primary)}
 .tag{display:inline-flex;align-items:center;gap:var(--space-4);white-space:nowrap;background:transparent;border:1.5px solid;border-radius:999px;font:700 13px/18px var(--sans);letter-spacing:.06em;text-transform:uppercase;min-height:34px;padding:0 var(--space-16);flex:none}
 .np{flex:1 1 80px;text-align:right;position:absolute;right:0;bottom:0;z-index:2;background:var(--table);border-top-left-radius:22px;color:var(--cream);font:600 11px/16px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:1;white-space:nowrap;padding:var(--space-16) var(--space-32) var(--space-16) var(--space-16);max-width:min(46%,260px);box-sizing:border-box;--fl:18px;overflow:visible;text-overflow:clip;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tag .sh{display:none}
+.tag .ic.mi{fill:currentColor;stroke:none}
+.tile .tag.mu.none{opacity:.45}
 .tag.pz.tox{transition:box-shadow .4s,border-color .4s;box-shadow:0 0 calc(4px + var(--tox,0) * 12px) rgba(193,226,57,calc(.25 + var(--tox,0) * .4))}
 .cds{display:contents}
 .tag.cd{gap:var(--space-8);background:transparent;border:1.5px solid;border-radius:999px;font:700 13px/18px var(--sans);letter-spacing:.06em;text-transform:uppercase;min-height:34px;padding:0 var(--space-16);flex:none}
@@ -470,6 +470,9 @@ ol.steps a{color:var(--md-sys-color-primary)}
 .tm .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .tile.active .endturn{display:flex;background:var(--table);border:1.5px solid var(--pink);box-shadow:none;color:var(--pc);border-color:var(--pc)}
 .endturn .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;flex:none;display:block}
+.endturn .etw{display:flex;flex-direction:column;align-items:center;line-height:1}
+.endturn .ets{font:600 9px/11px var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:var(--space-4);font-variant-numeric:tabular-nums}
+.endturn .ets:empty{display:none}
 .endturn .ett{font:700 15px/1 var(--sans);letter-spacing:.02em;font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1;display:inline-block;text-align:center;min-width:5ch}
 .endturn .etl{padding-left:var(--space-8);border-left:1px solid rgba(255,255,255,.45);font:700 13px/18px var(--sans);letter-spacing:.1em;text-transform:uppercase}
 .tile .endturn{background:var(--table);border:1.5px solid var(--pink);box-shadow:none;color:var(--pc);border-color:var(--pc)}
@@ -478,8 +481,11 @@ ol.steps a{color:var(--md-sys-color-primary)}
 .ttab::after{content:"";position:absolute;pointer-events:none;right:0;width:var(--fl);height:var(--fl);background:radial-gradient(circle at 0 100%,#0000 calc(var(--fl) - .5px),var(--table) var(--fl));bottom:calc(1px - var(--fl))}
 .ttab .tm{position:static;color:var(--pc);text-shadow:none;padding:var(--space-8) var(--space-4)}
 .ttab .endturn{position:static}
+.tile.active .tm{display:none}
 .tile.winner .endturn{display:none!important}
 .tile.winner .ttab .tm{display:flex!important}
+.ttab .tm .tmt{font-weight:500;font-size:.85em;opacity:.75;font-variant-numeric:tabular-nums}
+.ttab .tm .tmt::before{content:'/ '}
 .ttab .tm b{font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1;display:inline-block;text-align:center;min-width:5ch}
 .tile .endturn .etl{border-left-color:color-mix(in srgb,var(--pc) 55%,transparent)}
 .tile .endturn:active{background:var(--pc);color:var(--table)}
@@ -488,20 +494,32 @@ ol.steps a{color:var(--md-sys-color-primary)}
   .ttab{padding:var(--space-8) var(--space-32) var(--space-8) var(--space-16);border-bottom-left-radius:28px;--fl:18px}
 }
 @container (max-width:300px){
-  .endturn{display:none!important}
+  .endturn{min-height:32px;padding:0 var(--space-8);gap:var(--space-4);letter-spacing:.06em}
+  .endturn .ic{display:none}
+  .endturn .ett{font-size:13px;min-width:4.4ch}
+  .endturn .ets{font-size:8px;line-height:9px;margin-top:2px;letter-spacing:.04em}
+  .endturn .etl{font-size:11px;line-height:14px;padding-left:var(--space-4);letter-spacing:.06em}
   .tm{top:8px;right:30px;font-size:12px}
   .tm .ic{width:14px;height:14px}
   .ttab{padding-top:var(--space-4);padding-right:var(--space-24);padding-left:var(--space-8);border-bottom-left-radius:14px;--fl:14px}
   .ttab .tm{padding:var(--space-4) 0}
 }
 @container (max-height:200px){
-  .endturn{display:none!important}
+  .endturn{min-height:32px;padding:0 var(--space-8);gap:var(--space-4);letter-spacing:.06em}
+  .endturn .ic{display:none}
+  .endturn .ett{font-size:13px;min-width:4.4ch}
+  .endturn .ets{font-size:8px;line-height:9px;margin-top:2px;letter-spacing:.04em}
+  .endturn .etl{font-size:11px;line-height:14px;padding-left:var(--space-4);letter-spacing:.06em}
   .tm{top:6px;right:34px;font-size:12px}
   .ttab{padding-top:var(--space-4);padding-right:var(--space-32);padding-left:var(--space-8);border-bottom-left-radius:12px;--fl:12px}
   .ttab .tm{padding:var(--space-4) 0}
 }
-@container (min-width:301px) and (min-height:201px){
-  .tile.active .tm{display:none}
+/* very short cards (six on a small landscape phone): End turn slims to one line so it covers less of the life total */
+@container (max-height:130px){
+  .endturn{min-height:26px}
+  .endturn .ets{display:none}
+  .endturn .etl{font-size:10px;line-height:12px}
+  .ttab{padding-top:2px;padding-bottom:var(--space-4)}
 }
 
 /* ---------- damage tray ---------- */
@@ -574,16 +592,17 @@ ol.steps a{color:var(--md-sys-color-primary)}
 #skipB svg path:first-child{fill:currentColor;stroke:none}
 #skipB:disabled,#musB:disabled{opacity:.35}
 .arrange #npl{display:none}
-@media (max-width:480px){
-  #hub{gap:var(--space-8)}
-  .hb{width:44px;height:44px}
-  .tmr{min-width:64px;padding:var(--space-4) var(--space-8)}
-  #passB{padding:var(--space-4) var(--space-16)}
-}
-@media (max-width:440px){
-  #hub .hb{width:40px;height:40px}
-  #tmB{min-width:0;padding:0 var(--space-8)}
-  #passB{padding:0 var(--space-16)}
+@media (max-width:520px){
+  #hub{gap:var(--space-8);padding:0}
+  .hb,#hub .hb{width:36px;height:36px}
+  .hb svg{width:20px;height:20px}
+  .tmr,#tmB{min-height:36px;min-width:0;padding:0 var(--space-8)}
+  .tmr b{font-size:17px;line-height:18px}
+  .tmr small{font-size:9px;line-height:12px}
+  #passB{min-height:40px;padding:0 var(--space-16)}
+  #passB span{font-size:16px;line-height:20px}
+  #passB small{font-size:9px;line-height:12px}
+  #npl:not(.bad){display:none}
 }
 
 /* ---------- keyframes (used only when motion is allowed) ---------- */
@@ -873,6 +892,10 @@ function desired(){
     if(ct)return{key:'c:'+p.pid+':'+ct.k,src:ct.c.theme,label:ct.c.flavor||ct.c.name};
     if(pr&&pr.theme)return{key:'p:'+p.pid,src:pr.theme,label:pr.name};
   }
+  /* the rest of the turn: the active player's own background, else the shared one. Each is its own key, so a player's
+     playlist resumes where it stopped on their last turn */
+  const ap=game.players[game.active],apr=ap&&profiles[ap.pid];
+  if(apr&&apr.bg&&apr.bg.uri)return{key:'pb:'+ap.pid,src:apr.bg,label:apr.name+"'s background"};
   if(S.bg&&S.bg.uri)return{key:'bg',src:S.bg,label:'Background'};
   return null;
 }
@@ -1131,20 +1154,22 @@ function selSeat(i){SEL=i;$$('.tile').forEach(t=>t.classList.toggle('picked',+t.
 })();
 /* keep the setup seats in the same order as the game (after undoing a seat swap) */
 function podFromGame(){if(!game||!pod||!pod.rows)return;let ch=false;game.players.forEach((p,i)=>{const j=pod.rows.findIndex((r,x)=>x>=i&&r.pid===p.pid);if(j>i){[pod.rows[i],pod.rows[j]]=[pod.rows[j],pod.rows[i]];ch=true}});if(ch)savePod()}
-/* Face players with six: along the two long sides of the table. Portrait: 2 columns x 3 rows, cards face left/right.
-   Landscape: 3 columns x 2 rows, cards face top/bottom. Seat 1 top-left, then clockwise round the table. */
+/* Face players on a portrait screen: rows of two cards, the left one facing the left edge and the right one the right
+   edge, so players sit along the device's long sides. The controls run across the middle (with an odd count, just above the last card); the last
+   player gets a wide card along the bottom, facing the bottom edge. Seat 1 is top-left, then clockwise: down the
+   right column, the bottom card, back up the left. */
 const isPortrait=()=>innerHeight>innerWidth;
-function sidesPlacement(){let out;
-  if(isPortrait()){const L=r=>({gr:r+1,col:1,span:3,rot:90,row:r}),Rr=r=>({gr:r+1,col:4,span:3,rot:270,row:r});
-    out=[L(1),Rr(1),Rr(2),Rr(3),L(3),L(2)];out.rowsCss='auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)';out.hubRow=1}
-  else{const T=c=>({gr:1,col:c*2+1,span:2,rot:180,row:0}),B=c=>({gr:3,col:c*2+1,span:2,rot:0,row:2});
-    out=[T(0),T(1),T(2),B(2),B(1),B(0)];out.rowsCss='minmax(0,1fr) auto minmax(0,1fr)';out.hubRow=2}
-  return out}
+function facePortrait(n){const pairs=Math.floor(n/2),odd=n%2,hubAfter=odd?pairs:Math.ceil(pairs/2);
+  const rowOf=k=>k+1+(k>=hubAfter?1:0),hubRow=hubAfter+1,wideRow=pairs+2;
+  const L=k=>({gr:rowOf(k),col:1,span:3,rot:90,row:1}),R=k=>({gr:rowOf(k),col:4,span:3,rot:270,row:1});
+  const out=[L(0)];for(let k=0;k<pairs;k++)out.push(R(k));if(odd)out.push({gr:wideRow,col:1,span:6,rot:0,row:2});for(let k=pairs-1;k>=1;k--)out.push(L(k));
+  const rows=[];for(let k=0;k<pairs;k++){if(k===hubAfter)rows.push('auto');rows.push('minmax(0,1fr)')}if(hubAfter>=pairs)rows.push('auto');if(odd)rows.push('minmax(0,1fr)');
+  out.rowsCss=rows.join(' ');out.hubRow=hubRow;return out}
 /* turning the device swaps between the two grids; card directions reset to suit the new one */
 let lastOrient=null;
 addEventListener('resize',()=>{const o=isPortrait();if(lastOrient===null){lastOrient=o;return}if(o===lastOrient)return;lastOrient=o;
-  if(!game||!built||S.layout!=='face'||game.players.length!==6)return;
-  game.players.forEach(p=>{delete p.rot});if(S.rot)delete S.rot['face6'];saveGame();saveS();const ar=arrange;built=false;buildBoard();if(ar)$('#board').classList.add('arrange')});
+  if(!game||!built||layoutCur(game.players.length)!=='face')return;
+  game.players.forEach(p=>{delete p.rot});if(S.rot)delete S.rot[S.layout+game.players.length];saveGame();saveS();const ar=arrange;built=false;buildBoard();if(ar)$('#board').classList.add('arrange')});
 lastOrient=innerHeight>innerWidth;
 function seatCmdrs(o){return [o&&o.cmdr,o&&o.cmdr2].filter(k=>k&&lib[k]).map(k=>({k,c:pcm(o&&o.pid,k)}))}
 function cmdrView(o){const _v=cmdrView0(o);if(!_v)return _v;const _l=seatCmdrs(o);if(_l.length===2){const key=pairKey(_l[0].k,_l[1].k);const u=unitView(o&&o.pid,key)||{};_v.pickArt=u.artPick?u.art:'';_v.themed=u.theme?{k:key,c:{theme:u.theme,name:_v.name}}:null}return _v}
@@ -1170,7 +1195,7 @@ function renderRows(){
     const c=pcm(r.pid,r.cmdr);const c2=pcm(r.pid,r.cmdr2);const pl=profiles[r.pid];
     return `<div class="prow" data-i="${i}">
       <button class="seat" data-swap="${i}" style="--seat:${SEATC[i]}" aria-label="Choose the player in seat ${i+1}">${i+1}</button>
-      <button class="chip pchip${pl?' set':''}" data-swap="${i}"><span class="thumb" style="${pl&&pl.art?'background-image:url(&quot;'+esc(pl.art)+'&quot;)':''}"></span><span style="overflow:hidden"><span class="t">${pl?esc(pl.name):'Choose player'}</span><small>${pl?(pl.theme?'♪ '+esc(pl.theme.title):'No music · plays the background'):'Empty seat'}</small></span></button>
+      <button class="chip pchip${pl?' set':''}" data-swap="${i}"><span class="thumb" style="${pl&&pl.art?'background-image:url(&quot;'+esc(pl.art)+'&quot;)':''}"></span><span style="overflow:hidden"><span class="t">${pl?esc(pl.name):'Choose player'}</span><small>${pl?(pl.theme?'♪ '+esc(pl.theme.title):pl.bg?'♪ '+esc(pl.bg.title)+' · background':'No music · plays the background'):'Empty seat'}</small></span></button>
       <div class="cmdrs">
         <input class="inp pcmdr" data-slot="a" aria-label="Seat ${i+1} commander" placeholder="Commander" data-orig="${esc(c?(c.flavor||c.name):'')}" value="${esc(c?(c.flavor||c.name):'')}" autocomplete="off">
                 ${r.p2?`<div class="row" style="flex-wrap:nowrap;gap:var(--space-8)"><input class="inp pcmdr" data-slot="b" aria-label="Seat ${i+1} partner commander" placeholder="${esc(partnerPh(r.cmdr))}" data-orig="${esc(c2?(c2.flavor||c2.name):'')}" value="${esc(c2?(c2.flavor||c2.name):'')}" autocomplete="off" style="flex:1"><button class="btn rmp" data-rmp="${i}" aria-label="Remove partner">✕</button></div>`
@@ -1187,7 +1212,7 @@ function themeChip(i,slot,c,named){
 function renderBg(){
   const b=S.bg,el=$('#bgChip');
   el.className='chip'+(b?' set':'');
-  el.innerHTML=`<span style="overflow:hidden"><span class="t">${b?'♪ '+esc(b.title):'Choose a playlist'}</span><small>${b?esc(b.sub||''):'Plays between themes. Leave empty for silence.'}</small></span>`;
+  el.innerHTML=`<span style="overflow:hidden"><span class="t">${b?'♪ '+esc(b.title):'Choose a playlist'}</span><small>${b?esc(b.sub||''):'Plays after themes, for players without their own background. Leave empty for silence.'}</small></span>`;
 }
 function renderSp(){
   const el=$('#spCard');const red=SP.redirect();const isFile=location.protocol==='file:';
@@ -1229,22 +1254,19 @@ function renderSetup(){
   $('#setup').classList.toggle('ngmode',NG);const nb=$('#ngBar');if(nb){nb.hidden=!NG;$('#ngSub').textContent=game&&winnerIdx()>=0?gname(game.players[winnerIdx()])+' won the last game. ':'';$('#ngBack').textContent=game&&winnerIdx()>=0?'Back to final board':'Back to current game'}
 }
 /* setup's table layout picker: only the layouts that suit the current player count, each drawn from its real placement */
-const LAYDESC={face:'Half the cards turn to face the far side. For a screen lying flat in the middle of the table; with six on a portrait screen, three down each long side.',ends:'One player at each end of the table, the rest along the sides.',head:'Two players down each side, one at the head.'};
+const LAYDESC={face:'Cards face the players on the two long sides of the screen, half of them turned to the far side. For a screen lying flat in the middle of the table.',ends:'One player at each end of the table, the rest along the sides.',head:'Two players down each side, one at the head.'};
 function layIcon(n,layout){
   const pl=seatPlacement(n,layout),gr=pl[0]&&pl[0].gr!=null;
-  /* the board's grid rows: 'auto' is the hub, the rest share the height by their fr */
+  /* the board's grid rows: 'auto' is the controls, drawn as nothing; the rest share the height by their fr */
   const rows=gr?(pl.rowsCss||(n===4?'minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr)':'minmax(0,1fr) minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr)')).match(/auto|[\d.]+fr/g)
     :['1fr','auto','1fr'];
-  const W=30,H=36,P=1.5,G=1.5,HUB=3,fr=rows.reduce((a,r)=>a+(r==='auto'?0:parseFloat(r)),0);
-  const free=H-2*P-G*(rows.length-1)-HUB*rows.filter(r=>r==='auto').length;let y=P;const ys=rows.map(r=>{const h=r==='auto'?HUB:free*parseFloat(r)/fr,o={y,h};y+=h+G;return o});
-  const cw=(W-2*P+G)/6;let s='';
-  pl.forEach(q=>{const r=ys[(q.gr!=null?q.gr:(q.row===0?1:3))-1],x=P+(q.col-1)*cw,w=q.span*cw-G;
-    s+=`<rect class="c" x="${x.toFixed(2)}" y="${r.y.toFixed(2)}" width="${w.toFixed(2)}" height="${r.h.toFixed(2)}" rx="1.5"/>`;
-    /* a heavier line on the edge the player sits behind */
-    const rot=q.rot!=null?q.rot:q.flip?180:0,x2=x+w,y2=r.y+r.h,i=1.2;
-    const e={0:[x+i,y2,x2-i,y2],180:[x+i,r.y,x2-i,r.y],90:[x,r.y+i,x,y2-i],270:[x2,r.y+i,x2,y2-i]}[rot];
-    if(e)s+=`<line class="e" x1="${e[0].toFixed(2)}" y1="${e[1].toFixed(2)}" x2="${e[2].toFixed(2)}" y2="${e[3].toFixed(2)}"/>`});
-  rows.forEach((r,k)=>{if(r==='auto')s+=`<rect class="h" x="${P+6}" y="${(ys[k].y+.5).toFixed(2)}" width="${W-2*P-12}" height="2" rx="1"/>`});
+  const W=36,H=44,P=1.5,G=2,fr=rows.reduce((a,r)=>a+(r==='auto'?0:parseFloat(r)),0),nc=rows.filter(r=>r!=='auto').length;
+  const free=H-2*P-G*(nc-1);let y=P;const ys=rows.map(r=>{if(r==='auto')return{y,h:0};const h=free*parseFloat(r)/fr,o={y,h};y+=h+G;return o});
+  const cw=(W-2*P+G)/6,f=v=>v.toFixed(2);let s='';
+  pl.forEach(q=>{const r0=ys[(q.gr!=null?q.gr:(q.row===0?1:3))-1],r1=ys[(q.gr!=null?q.gr:(q.row===0?1:3))-1+(q.grs||1)-1];
+    const x=P+(q.col-1)*cw,w=q.span*cw-G,top=r0.y,h=r1.y+r1.h-r0.y;
+    s+=`<rect class="c" x="${f(x)}" y="${f(top)}" width="${f(w)}" height="${f(h)}" rx="2"/>`;
+  });
   return `<svg class="layico" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`}
 function renderLaySeg(){const btn=$('#layBtn'),menu=$('#layMenu');if(!btn)return;const n=S.count,cur=layoutCur(n),opts=layoutOpts(n);
   const name=(opts.find(o=>o[0]===cur)||opts[0])[1];
@@ -1317,8 +1339,9 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeModal()});
 /* theme targets: what a music picker is editing */
 let T=null,srT;
-const themeBg=()=>({title:'Background music',note:'Plays whenever no player or commander music is playing.',empty:'No background yet. Turns without music will be silent.',get:()=>S.bg,set:t=>{S.bg=t;saveS()},key:'bg'});
+const themeBg=()=>({title:'Background music',note:"Plays after each theme on the turns of players who don't have their own background playlist.",empty:'No background yet. Turns without music will be silent.',get:()=>S.bg,set:t=>{S.bg=t;saveS()},key:'bg'});
 const themeCmdr=k=>{const c=lib[k];return c&&{title:'Theme for '+c.name,note:"Optional. Plays instead of the player's own music while this commander is in play.",empty:"No commander theme. The player's own music plays instead.",get:()=>c.theme,set:t=>{c.theme=t;saveLib()},key:'c:'+k,cmdr:c}};
+const themePlayerBg=(pl,isNew)=>({title:'Background for '+(pl.name||'new player'),note:"Plays through the rest of their turn, after their theme. When the turn passes, the next player's background takes over.",empty:'No background of their own. The shared background plays on their turns.',get:()=>pl.bg,set:t=>{pl.bg=t;if(!isNew)saveProfiles()},key:'pb:'+pl.id});
 const themePlayer=(pl,isNew)=>({title:'Music for '+(pl.name||'new player'),note:"Plays when this player's turn starts.",empty:'No music yet. Their turns play the shared background.',get:()=>pl.theme,set:t=>{pl.theme=t;if(!isNew)saveProfiles()},key:'p:'+pl.id});
 function leave(back){if(M.preview){M.preview=null;sync()}if(back)back();else closeModal()}
 function openTheme(t,back){
@@ -1327,7 +1350,7 @@ function openTheme(t,back){
     <p class="note">${esc(T.note)}</p>
     <div id="curT"></div>
     ${conn?`<span class="lbl">Your playlists</span><div id="myPl"></div>`:''}
-    ${conn?`<span class="lbl">Search Spotify</span><input class="inp" id="sq" placeholder="${T.key==='bg'?'Try “epic fantasy ambience”':'Song, artist or playlist'}" autocomplete="off"><div class="res" id="sres"></div>`:'<div class="status"><span class="dot"></span><div>Connect Spotify in setup to search. You can still paste a link.</div></div>'}
+    ${conn?`<span class="lbl">Search Spotify</span><input class="inp" id="sq" placeholder="${T.key==='bg'||T.key.startsWith('pb:')?'Try “epic fantasy ambience”':'Song, artist or playlist'}" autocomplete="off"><div class="res" id="sres"></div>`:'<div class="status"><span class="dot"></span><div>Connect Spotify in setup to search. You can still paste a link.</div></div>'}
     <span class="lbl">Or paste a Spotify link (track, album or playlist)</span>
     <div class="row"><input class="inp" id="lk" style="flex:1 1 200px" placeholder="https://open.spotify.com/track/…" autocomplete="off"><button class="btn" id="lkB">Use link</button></div>
     <div id="opts"></div>
@@ -1462,12 +1485,14 @@ function editPlayer(id,seat){
   renderEditor();
 }
 function renderEditor(){
-  const {pl,isNew,seat}=draft;const th=pl.theme;
+  const {pl,isNew,seat}=draft;const th=pl.theme,bg=pl.bg;
   openModal(`<h3>${isNew?'Add player':'Edit player'}</h3>
     ${isNew&&seat!=null?`<p class="note">They'll go straight into seat ${seat+1}.</p>`:''}
     <span class="lbl">Name</span><input class="inp" id="peN" maxlength="24" placeholder="Player name" value="${esc(pl.name)}" autocomplete="off">
-    <span class="lbl">Background music</span>
-    <button class="chip${th?' set':''}" id="peM" style="width:100%"><span style="overflow:hidden"><span class="t">${th?'♪ '+esc(th.title):'Choose music'}</span><small>${th?esc(th.sub||th.kind):'Plays on their turn. Optional.'}</small></span></button>
+    <span class="lbl">Turn theme</span>
+    <button class="chip${th?' set':''}" id="peM" style="width:100%"><span style="overflow:hidden"><span class="t">${th?'♪ '+esc(th.title):'Choose music'}</span><small>${th?esc(th.sub||th.kind):'Plays when their turn starts. Optional.'}</small></span></button>
+    <span class="lbl">Background playlist</span>
+    <button class="chip${bg?' set':''}" id="peB" style="width:100%"><span style="overflow:hidden"><span class="t">${bg?'♪ '+esc(bg.title):'Choose a playlist'}</span><small>${bg?esc(bg.sub||bg.kind):'Plays for the rest of their turn. Optional: without one, the shared background plays.'}</small></span></button>
     <span class="lbl">Saved commanders</span>
     <p class="note" style="margin-top:0">Commanders and partner pairs ${esc(pl.name||'this player')} plays. They show as quick picks in the pod. Games add to this list automatically.</p>
     <div id="peDecks" class="decks"></div>
@@ -1480,6 +1505,7 @@ function renderEditor(){
   const nameOk=()=>{const v=n.value.trim();if(!v){toast('Give the player a name first');n.focus();return false}
     if(Object.values(profiles).some(p=>p!==pl&&p.name.toLowerCase()===v.toLowerCase())){toast('You already have a player called '+v);return false}pl.name=v;return true};
   $('#peM').onclick=()=>{pl.name=n.value.trim();openTheme(themePlayer(pl,isNew),renderEditor)};
+  $('#peB').onclick=()=>{pl.name=n.value.trim();openTheme(themePlayerBg(pl,isNew),renderEditor)};
   $('#peA').onclick=()=>{pl.name=n.value.trim();openArt(artPlayer(pl,isNew),renderEditor)};
   renderPlDecks(pl);
   csAttach($('#peDA'),{commander:true,onPick:cd=>{const k=libFromCard(cd);pickFor(pl,k,cd);pl.decks=pl.decks||[];pl.decks=pl.decks.filter(d=>!(d.cmdr===k&&!d.cmdr2));pl.decks.unshift({cmdr:k,cmdr2:'',t:Date.now()});if(!isNew)saveProfiles();$('#peDA').value='';renderPlDecks(pl);toast('Saved '+(cd.flavor||cd.name))}});
@@ -1565,7 +1591,7 @@ async function importBackup(file){
   let d;try{d=JSON.parse(await file.text())}catch(e){d=null}
   if(!d||d.app!=='battle-music'){toast("That file isn't a Battle Bard backup");return}
   Object.assign(lib,d.lib||{});
-  Object.entries(d.profiles||{}).forEach(([k,p])=>{if(p&&p.name)profiles[k]=Object.assign({art:'',artCard:'',theme:null,decks:[]},p,{id:k})});
+  Object.entries(d.profiles||{}).forEach(([k,p])=>{if(p&&p.name)profiles[k]=Object.assign({art:'',artCard:'',theme:null,bg:null,decks:[]},p,{id:k})});
   if(d.pod&&Array.isArray(d.pod.rows)){
     pod=emptyPod();
     d.pod.rows.slice(0,6).forEach((r,i)=>{pod.rows[i]={pid:profiles[r.pid]?r.pid:'',cmdr:lib[r.cmdr]?r.cmdr:'',cmdr2:lib[r.cmdr2]?r.cmdr2:'',p2:!!(r.p2&&lib[r.cmdr2])}});
@@ -1608,11 +1634,15 @@ const gameTotal=()=>game.clock.totals.reduce((a,b)=>a+b,0)+curElapsed();
 function endTurnClock(){const c=game.clock;c.totals[game.active]=(c.totals[game.active]||0)+curElapsed();c.turnStart=Date.now();c.pausedAt=null}
 function toggleClock(){const c=game.clock;if(c.pausedAt){c.turnStart+=Date.now()-c.pausedAt;c.pausedAt=null}else c.pausedAt=Date.now();saveGame();tickClock()}
 const fmtClock=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+/* a card's clock: on the active card this turn's time with the player's running total beside it (like the hub's turn and
+   game time); on the others just their total */
+function cardClock(t,i){const tot=fmtClock(playerTotal(i)),act=i===game.active,cur=fmtClock(curElapsed());
+  const tm=$('.tm',t);if(tm){tm.innerHTML=IC.clock+'<b>'+(act?cur:tot)+'</b>'+(act?'<small class="tmt">'+tot+'</small>':'');tm.setAttribute('aria-label',act?'This turn '+cur+', total '+tot:'Total turn time '+tot)}
+  const eb=$('.ett',t);if(eb)eb.textContent=act?cur:tot;const es=$('.ets',t);if(es)es.textContent=act?'Total '+tot:''}
 function tickClock(){
   if(!built||!game||!game.clock||$('#game').hidden)return;
   const b=$('#tmB');if(b){b.classList.toggle('paused',!!game.clock.pausedAt);$('#tmT').textContent=fmtClock(curElapsed());$('#tmG').textContent=game.clock.pausedAt?'Paused':'Game '+fmtClock(gameTotal());b.setAttribute('aria-label',game.clock.pausedAt?'Resume turn timer':'Pause turn timer')}
-  const t=$(`.tile[data-i="${game.active}"] .tm`);if(t)t.innerHTML=IC.clock+'<b>'+fmtClock(playerTotal(game.active))+'</b>';
-  {const eb=$(`.tile[data-i="${game.active}"] .ett`);if(eb)eb.textContent=fmtClock(playerTotal(game.active))}
+  const t=$(`.tile[data-i="${game.active}"]`);if(t)cardClock(t,game.active);
 }
 setInterval(tickClock,1000);
 function turnChanged(){saveGame();updateBoard();restartSting();sync();if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}}
@@ -1630,7 +1660,8 @@ function addLife(i,d){
 }
 let built=false;
 function seatPlacement(n,layout){
-  if(layout==='face'&&n===6)return sidesPlacement();
+  if(!layoutOpts(n).some(o=>o[0]===layout))layout='face'; /* e.g. Ends of table saved, then a 5-player game */
+  if(layout==='face'&&n>1&&isPortrait())return facePortrait(n);
   if(layout==='ends'&&(n===4||n===6))return endsPlacement(n);
   if(layout==='head'&&n===5)return headPlacement();
   const top=Math.floor(n/2),bot=n-top,ts=6/top,bs=6/bot,out=[];
@@ -1677,7 +1708,7 @@ function buildBoard(){
   const ends=pl[0]&&pl[0].gr!=null;
   b.style.gridTemplateRows=ends?pl.rowsCss||(n===4?'minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr)':'minmax(0,1fr) minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr)'):'';
   b.innerHTML=game.players.map((p,i)=>{const q=pl[i];
-    return `<div class="tile" data-i="${i}" style="grid-row:${q.gr!=null?q.gr:(q.row===0?1:3)};grid-column:${q.col}/span ${q.span}">
+    return `<div class="tile" data-i="${i}" style="grid-row:${q.gr!=null?q.gr+(q.grs?' / span '+q.grs:''):(q.row===0?1:3)};grid-column:${q.col}/span ${q.span}">
     <div class="inner"><div class="art"></div>
       <div class="who"><b></b><span></span></div>
       <button class="zone minus" aria-label="Lose 1 life"><i>−</i></button><button class="zone plus" aria-label="Gain 1 life"><i>+</i></button>
@@ -1685,7 +1716,7 @@ function buildBoard(){
       <div class="outlbl">Defeat</div>
       <div class="crown" aria-hidden="true"><svg viewBox="0 0 64 42"><path d="M7 33 10 11l12 12L32 4l10 19 12-12 3 22Z" fill="rgba(236,208,143,.14)" stroke="#ecd08f" stroke-width="2" stroke-linejoin="round"/><path d="M7 39h50" stroke="#ecd08f" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="4" r="2.4" fill="#ecd08f"/><circle cx="10" cy="11" r="1.8" fill="#ecd08f"/><circle cx="54" cy="11" r="1.8" fill="#ecd08f"/></svg></div>
       <button class="rotb" aria-label="Rotate this card">${ICON.rot}</button>
-      <div class="ttab"><span class="tm" aria-label="Turn time"></span><button class="endturn" aria-label="End turn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><b class="ett">0:00</b><span class="etl">End turn</span></button></div><div class="tray" role="group" hidden></div><div class="foot"><button class="tag pz" aria-expanded="false"></button><span class="cds"></span></div><span class="np"></span>
+      <div class="ttab"><span class="tm" aria-label="Turn time"></span><button class="endturn" aria-label="End turn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><span class="etw"><b class="ett">0:00</b><small class="ets"></small></span><span class="etl">End turn</span></button></div><div class="tray" role="group" hidden></div><div class="foot"><button class="tag pz" aria-expanded="false"></button><span class="cds"></span><button class="tag mu ico">${IC.music}</button></div><span class="np"></span>
     </div></div>`}).join('')+
     `<div id="hub" style="grid-row:${ends?(pl.hubRow||(n===4?2:3)):2}"><button class="hb" id="undoB" aria-label="Undo">${ICON.undo}</button><button class="tmr" id="tmB"><b id="tmT">0:00</b><small id="tmG"></small></button><button id="passB"><small id="turnN"></small><span>Pass turn</span></button><button class="hb" id="musB" aria-label="Pause music"></button><button class="hb" id="skipB" aria-label="Skip song"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/></svg></button><button class="hb" id="menuB" aria-label="Menu">${ICON.menu}</button><div id="npl"></div><div class="seg laybar" id="layBar" role="group" aria-label="Table layout"></div></div>`;
   built=true;game.players.forEach((_,i)=>applyRot(i));updateBoard();
@@ -1696,7 +1727,8 @@ function buildBoard(){
 const IC={
   psn:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.2"/><path d="M12 2.5v19"/></svg>',
   cmdr:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l10 10M20 4L10 14M7.5 16.5l-3 3M16.5 16.5l3 3M5.5 13.5l5 5M18.5 13.5l-5 5"/></svg>',
-  clock:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>'
+  clock:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>',
+  music:'<svg class="ic mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.8 20 2.6v12.9a3.3 3.3 0 1 1-2-3V7.1l-7 1.4v8.9a3.3 3.3 0 1 1-2-3z"/></svg>'
 };
 /* v3: poison and commander damage open a tray on the card itself, just above the chip tab */
 let tray={i:-1,kind:''},swallowClick=false;
@@ -1865,7 +1897,7 @@ function openProfiles(tab){if(tab)libTab=tab;
   openModal(`<h3>Players &amp; commanders</h3>
     <div class="seg libtabs" role="tablist"><button type="button" data-tab="players" aria-pressed="${libTab==='players'}">Players</button><button type="button" data-tab="cmdrs" aria-pressed="${libTab==='cmdrs'}">Commanders</button><button type="button" data-tab="backup" aria-pressed="${libTab==='backup'}">Backup</button></div>
     <div id="libBody"></div>
-    <div class="mact"><button class="btn" id="doneB">Done</button></div>`);
+    <div class="mact"><button class="btn" id="doneB">Done</button></div>`);$('#mod').classList.add('orn');
   $('#doneB').onclick=closeModal;
   $('.libtabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)openProfiles(b.dataset.tab)};
   const body=$('#libBody');
@@ -1925,8 +1957,9 @@ function updateTile(i){
   {const srcs=Object.entries(p.cd).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
    $('.cds',t).innerHTML=srcs.length?srcs.map(([k,v])=>{const j=parseInt(k,10),q=game.players[j],cm=q?seatCmdrs(q)[k.endsWith('b')?1:0]:null;const nm=cm?chipName(cm.c.name):gname(q);
      return `<button class="tag cd${v>=17?' hot':v>=11?' near':''}" style="--atk:${SEATC[j]||'#8e9099'};--cdv:${Math.min(1,(v-10)/10).toFixed(2)}" aria-label="${esc(nm)}: ${v} commander damage"><i class="sdot"></i>${esc(nm)} ${v}</button>`}).join(''):`<button class="tag cd ico" aria-label="Add commander damage">${IC.cmdr}</button>`}
-  {const th=(c&&c.themed&&c.themed.c.theme)||(pr&&pr.theme);$('.np',t).innerHTML=th?'<span>♪ '+esc(th.title)+'</span>':''}
-  if(game.clock){$('.tm',t).innerHTML=IC.clock+'<b>'+fmtClock(playerTotal(i))+'</b>';const eb=$('.ett',t);if(eb)eb.textContent=fmtClock(playerTotal(i))}
+  {const th=(c&&c.themed&&c.themed.c.theme)||(pr&&pr.theme);$('.np',t).innerHTML=th?'<span>♪ '+esc(th.title)+'</span>':'';
+   const mu=$('.mu',t);mu.classList.toggle('none',!th);mu.setAttribute('aria-label',th?'Play '+th.title:'No theme yet')}
+  if(game.clock)cardClock(t,i);
   renderTray(i);
 }
 function markWinner(){
@@ -1990,7 +2023,7 @@ function bindBoard(){
     if(e.target.closest('.endturn')){if(i===game.active)pass();return}
     if(swallowClick){swallowClick=false;return}
     {const tb=e.target.closest('.tray button');if(tb){trayAct(i,tb);return}if(e.target.closest('.tray'))return}
-    if(e.target.closest('.np')){replayTheme(i);return}
+    if(e.target.closest('.np')||e.target.closest('.mu')){if(e.target.closest('.mu.none')){toast(gname(game.players[i])+' has no theme yet. Add one in Players & commanders.');return}replayTheme(i);return}
     if(e.target.closest('.pz')){toggleTray(i,'pz');return}
     if(e.target.closest('.cd')){toggleTray(i,'cd');return}
     const id=e.target.closest('button')&&e.target.closest('button').id;
